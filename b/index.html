@@ -23,7 +23,7 @@
     <meta name="description" content="vaulted" />
     <style>
       /* Prevent logo flash on load */
-      .home-logo-mark { opacity: 0 !important; animation: logo-fade-in 0.6s ease-out 0.2s forwards !important; }
+      .home-logo-mark { animation: logo-fade-in 0.6s ease-out 0.2s forwards !important; }
       @keyframes logo-fade-in { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 
       /* Smoother sidebar transitions */
@@ -36,27 +36,23 @@
       [role="tab"], button[role="tab"] { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important; }
       [role="tab"]:hover, button[role="tab"]:hover { transform: translateY(-2px) !important; box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important; }
 
-      /* Tab closing animation */
-      [role="tab"][aria-selected="false"], button[role="tab"][aria-selected="false"] { animation: tab-close 0.25s ease-out forwards !important; }
-      @keyframes tab-close { from { opacity: 1; transform: scale(1); max-width: 100%; } to { opacity: 0; transform: scale(0.8); max-width: 0; padding: 0; margin: 0; } }
-
       /* Smooth collapse button transition */
       button[aria-label*="collapse"], button[aria-label*="Collapse"], [data-collapse] { transition: all 0.25s ease !important; }
 
-      /* 1. Game card hover scale-up with glow */
-      .vaulted-card-actions, a[href*="/games/"], .game-card, [class*="card"], [class*="game"] {
+      /* 1. Game card hover scale-up with glow - more specific selector */
+      a[href*="/games/"].game-card {
         transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease !important;
       }
-      .vaulted-card-actions:hover, a[href*="/games/"]:hover, .game-card:hover, [class*="card"]:hover, [class*="game"]:hover {
+      a[href*="/games/"].game-card:hover {
         transform: scale(1.02) !important;
         box-shadow: 0 8px 24px rgba(0,0,0,0.12), 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent) !important;
       }
 
       /* 2. Search bar focus animation */
-      .home-search, input[type="search"], input[type="text"], [class*="search"] {
+      .home-search {
         transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease !important;
       }
-      .home-search:focus-within, input[type="search"]:focus, input[type="text"]:focus, [class*="search"]:focus-within {
+      .home-search:focus-within {
         transform: scale(1.01) !important;
         box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent), 0 8px 24px rgba(0,0,0,0.08) !important;
       }
@@ -70,10 +66,10 @@
       }
 
       /* 4. Favorite button heart burst animation */
-      .vaulted-card-favorite, button[aria-label*="favorite"], button[aria-label*="Favorite"], [class*="favorite"] {
+      .vaulted-card-favorite {
         transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
       }
-      .vaulted-card-favorite:active, button[aria-label*="favorite"]:active, button[aria-label*="Favorite"]:active, [class*="favorite"]:active {
+      .vaulted-card-favorite:active {
         animation: heart-burst 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
       }
       .vaulted-card-favorite.is-favorite {
@@ -97,11 +93,11 @@
       }
       @keyframes loading-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
 
-      /* 6. Staggered fade-in for home hero */
-      .home-title { opacity: 0 !important; animation: hero-fade-in 0.6s ease-out 0.1s forwards !important; }
-      .home-greeting { opacity: 0 !important; animation: hero-fade-in 0.6s ease-out 0.25s forwards !important; }
-      .home-search { opacity: 0 !important; animation: hero-fade-in 0.6s ease-out 0.4s forwards !important; }
-      .home-favorites { opacity: 0 !important; animation: hero-fade-in 0.6s ease-out 0.55s forwards !important; }
+      /* 6. Staggered fade-in for home hero - removed opacity: 0 to prevent hiding */
+      .home-title { animation: hero-fade-in 0.6s ease-out 0.1s forwards !important; }
+      .home-greeting { animation: hero-fade-in 0.6s ease-out 0.25s forwards !important; }
+      .home-search { animation: hero-fade-in 0.6s ease-out 0.4s forwards !important; }
+      .home-favorites { animation: hero-fade-in 0.6s ease-out 0.55s forwards !important; }
       @keyframes hero-fade-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
       /* 7. Modal/overlay transitions */
@@ -123,10 +119,10 @@
       }
 
       /* 9. Card actions spring animation */
-      .vaulted-card-action, [class*="card-action"], [class*="card-button"] {
+      .vaulted-card-action {
         transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease !important;
       }
-      .vaulted-card-action:hover, [class*="card-action"]:hover, [class*="card-button"]:hover {
+      .vaulted-card-action:hover {
         transform: translateY(-2px) scale(1.05) !important;
       }
 
