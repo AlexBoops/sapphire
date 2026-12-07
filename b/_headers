@@ -1,0 +1,26 @@
+# Cache headers for Cloudflare static assets (served from ./b).
+# Rules must not overlap: matching rules are merged, so overlaps would stack values.
+#
+# Only fonts, images and media are cached. Scripts, styles, JSON, index.html, the
+# service worker, build.txt and version.json are deliberately NOT listed: this site
+# rewrites those files in place, so letting browsers keep them (even briefly) can
+# mix an old script or stylesheet with a new page and show a half-old version.
+# They keep Cloudflare's default (always revalidate).
+
+# Fonts: filenames carry a content hash, so they never change in place.
+/assets/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images, icons, flags and media (small files, rarely edited).
+/assets/*.webp
+  Cache-Control: public, max-age=86400
+/assets/*.png
+  Cache-Control: public, max-age=86400
+/assets/*.jpg
+  Cache-Control: public, max-age=86400
+/assets/*.svg
+  Cache-Control: public, max-age=86400
+/assets/*.mp4
+  Cache-Control: public, max-age=86400
+/elements/*
+  Cache-Control: public, max-age=86400
