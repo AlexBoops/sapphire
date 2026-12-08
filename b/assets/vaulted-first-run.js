@@ -209,7 +209,7 @@
     }
     const toolbar = shadow.querySelector(".vaulted-browser-toolbar");
     if (toolbar) {
-      toolbar.style.setProperty("grid-area", "1 / 1 / 2 / 3", "important");
+      toolbar.style.setProperty("grid-area", "1 / 2 / 2 / 3", "important");
       toolbar.style.setProperty("z-index", "20", "important");
       toolbar.style.setProperty("height", toolbarHeight, "important");
       toolbar.style.setProperty("min-height", toolbarHeight, "important");
@@ -219,13 +219,13 @@
       toolbar.style.setProperty("transform", "none", "important");
       toolbar.style.setProperty("border", "0", "important");
       toolbar.style.setProperty("border-radius", "0", "important");
-      toolbar.style.setProperty("background", "rgba(12, 14, 20, 0.58)", "important");
+      toolbar.style.setProperty("background", "color-mix(in srgb,var(--bg-1-base) 18%,transparent)", "important");
       toolbar.style.setProperty("background-image", "none", "important");
       toolbar.style.setProperty("backdrop-filter", "blur(22px) saturate(1.3) brightness(0.92)", "important");
       toolbar.style.setProperty("-webkit-backdrop-filter", "blur(22px) saturate(1.3) brightness(0.92)", "important");
       toolbar.style.setProperty("box-shadow", "none", "important");
     }
-    sidebar.style.setProperty("grid-area", "2 / 1 / 3 / 2", "important");
+    sidebar.style.setProperty("grid-area", "1 / 1 / 3 / 2", "important");
     sidebar.style.setProperty("z-index", "20", "important");
     sidebar.style.setProperty("width", sidebarWidth, "important");
     sidebar.style.setProperty("min-width", sidebarWidth, "important");
@@ -239,7 +239,7 @@
     sidebar.style.setProperty("border-right", "0", "important");
     sidebar.style.setProperty("border-radius", "0", "important");
     sidebar.style.setProperty("box-shadow", "none", "important");
-    sidebar.style.setProperty("background", "rgba(12, 14, 20, 0.58)", "important");
+    sidebar.style.setProperty("background", "color-mix(in srgb,var(--bg-1-base) 18%,transparent)", "important");
     sidebar.style.setProperty("background-image", "none", "important");
     sidebar.style.setProperty("backdrop-filter", "blur(22px) saturate(1.3) brightness(0.92)", "important");
     sidebar.style.setProperty("-webkit-backdrop-filter", "blur(22px) saturate(1.3) brightness(0.92)", "important");
