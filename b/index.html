@@ -134,6 +134,12 @@
       ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
       ::-webkit-scrollbar-corner { background: var(--bg-2-base, #0a0a0a); }
 
+      /* 11. Sidebar layout - extend to top, move top bar right */
+      .glass-shell.vaulted-topnav-shell { padding: 0 !important; }
+      .glass-shell.vaulted-topnav-shell > .vaulted-topnav { height: 100vh !important; }
+      .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1 { display: flex !important; flex-direction: column !important; }
+      .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1 > div:first-child { order: 2 !important; position: fixed !important; top: 0 !important; right: 0 !important; z-index: 9999 !important; padding: 8px 12px !important; background: rgba(0,0,0,0.7) !important; backdrop-filter: blur(20px) !important; border-bottom: 1px solid rgba(255,255,255,0.15) !important; border-left: 1px solid rgba(255,255,255,0.15) !important; border-bottom-left-radius: 12px !important; margin: 8px !important; }
+
       /* Respect reduced motion preference */
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
