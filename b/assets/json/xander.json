@@ -6502,5 +6502,11 @@
     "img": "https://raw.githubusercontent.com/gn-math/covers/main/617.png",
     "url": "https://slidesum.cash/ports/postal2/",
     "store": "xander"
+  },
+  {
+    "name": "Vaulted Sway",
+    "img": "./assets/vault.svg",
+    "url": "https://vaulteddd.pages.dev",
+    "store": "xander"
   }
 ]
