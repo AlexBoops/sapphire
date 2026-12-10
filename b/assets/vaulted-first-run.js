@@ -319,10 +319,12 @@
     const pageInset = pageColumn?.querySelector(".vaulted-page-inset");
     const urlbar = toolbar?.querySelector(".vaulted-urlbar");
     if (pageInset) {
+      pageInset.style.setProperty("display", "flex", "important");
       pageInset.style.setProperty("position", "relative", "important");
+      pageInset.style.setProperty("flex", "1 1 0%", "important");
       pageInset.style.setProperty("z-index", "1", "important");
       pageInset.style.setProperty("width", "100%", "important");
-      pageInset.style.setProperty("height", "100%", "important");
+      pageInset.style.setProperty("height", "auto", "important");
       pageInset.style.setProperty("min-width", "0", "important");
       pageInset.style.setProperty("min-height", "0", "important");
     }
@@ -348,41 +350,10 @@
       pageColumn.style.setProperty("min-width", "0", "important");
     }
     if (pageInset) {
-      pageInset.style.setProperty("position", "absolute", "important");
-      pageInset.style.setProperty("inset", "0", "important");
       pageInset.style.setProperty("margin", "0", "important");
       pageInset.style.setProperty("padding", "0", "important");
-      pageInset.style.setProperty("flex", "none", "important");
       pageInset.style.setProperty("min-width", "0", "important");
       pageInset.style.setProperty("min-height", "0", "important");
-    }
-    if (!shadow.__vaultedShellTrace) {
-      shadow.__vaultedShellTrace = true;
-      const describe = (node) => {
-        if (!node) return null;
-        const rect = node.getBoundingClientRect();
-        const css = getComputedStyle(node);
-        return { cls: String(node.className || node.tagName), x: rect.x, y: rect.y, w: rect.width, h: rect.height, grid: css.gridArea, display: css.display, position: css.position, inline: node.getAttribute("style") };
-      };
-      console.info("[vaulted active shell]", JSON.stringify({
-        shellCount: shadow.querySelectorAll(".glass-shell.vaulted-topnav-shell").length,
-        shellIndex: [...shadow.querySelectorAll(".glass-shell.vaulted-topnav-shell")].indexOf(shell),
-        columns: getComputedStyle(shell).gridTemplateColumns,
-        rows: getComputedStyle(shell).gridTemplateRows,
-        tabCount: sidebar.querySelectorAll(".vaulted-sidebar-tab").length,
-        activeTab: sidebar.querySelector(".vaulted-sidebar-tab.is-active")?.innerText || null,
-        children: [...shell.children].map((node) => describe(node)),
-        pageMatches: shadow.querySelectorAll(".vaulted-page-inset").length,
-        pageColumnChildren: [...(pageColumn?.children || [])].map((node) => ({ cls: String(node.className || node.tagName), text: node.innerText?.slice(0, 100), html: node.outerHTML?.slice(0, 240) })),
-        pageSurface: (() => {
-          const surface = pageInset?.querySelector(".vaulted-page-surface");
-          return surface ? { html: surface.innerHTML.slice(0, 1000), text: surface.innerText.slice(0, 300), rect: describe(surface) } : null;
-        })(),
-        homePage: describe(pageInset?.querySelector(".home-page")),
-        homeTitle: describe(pageInset?.querySelector(".home-title")),
-        homeSearch: describe(pageInset?.querySelector(".home-search")),
-        selected: [describe(sidebar), describe(toolbar), describe(pageColumn), describe(pageInset)],
-      }));
     }
     const scene = shell.querySelector(":scope > .vaulted-home-scene");
     if (scene) {
