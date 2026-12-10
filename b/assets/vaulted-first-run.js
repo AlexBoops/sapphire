@@ -316,6 +316,17 @@
     sidebar.querySelectorAll(".vaulted-side-shortcuts,.vaulted-sidebar-divider,[data-category],.vaulted-sidebar-collapse").forEach((element) => element.style.setProperty("display", "none", "important"));
     const pageInset = shadow.querySelector(".vaulted-page-inset");
     const pageColumn = pageInset?.parentElement;
+    if (shell && !shadow.__vaultedPaintTrace) {
+      shadow.__vaultedPaintTrace = true;
+      console.info("[vaulted paint trace]", JSON.stringify({
+        nodes: [shell, sidebar, shadow.querySelector(".vaulted-browser-toolbar"), pageColumn, pageInset, pageInset?.querySelector(".home-page")].map((node) => {
+          if (!node) return null;
+          const rect = node.getBoundingClientRect();
+          const css = getComputedStyle(node);
+          return { className: String(node.className || node.tagName), x: rect.x, y: rect.y, width: rect.width, height: rect.height, display: css.display, position: css.position, gridArea: css.gridArea, zIndex: css.zIndex, visibility: css.visibility, opacity: css.opacity, overflow: css.overflow };
+        }),
+      }));
+    }
     const urlbar = shadow.querySelector(".vaulted-urlbar");
     if (pageInset) {
       pageInset.style.setProperty("position", "relative", "important");
