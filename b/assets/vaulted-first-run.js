@@ -316,6 +316,15 @@
     sidebar.querySelectorAll(".vaulted-side-shortcuts,.vaulted-sidebar-divider,[data-category],.vaulted-sidebar-collapse").forEach((element) => element.style.setProperty("display", "none", "important"));
     const pageInset = shadow.querySelector(".vaulted-page-inset");
     const pageColumn = pageInset?.parentElement;
+    if (shell && !shadow.__vaultedLayoutTrace) {
+      shadow.__vaultedLayoutTrace = true;
+      console.info("[vaulted layout trace]", JSON.stringify({
+        shell: [...shell.children].map((node) => String(node.className || node.tagName)),
+        sidebarParent: String(sidebar.parentElement?.className || ""),
+        pageParent: String(pageInset?.parentElement?.className || ""),
+        pageParentParent: String(pageInset?.parentElement?.parentElement?.className || ""),
+      }));
+    }
     const urlbar = shadow.querySelector(".vaulted-urlbar");
     if (pageInset) {
       pageInset.style.setProperty("position", "relative", "important");
