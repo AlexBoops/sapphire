@@ -1,4 +1,5 @@
 export const WISP_UPSTREAMS = [
+  "https://lunaar.org/wisp/",
   "https://girlspreples.org/wi/",
   "https://boxcasa.net/wi/",
   "https://api.scvmath.org/wi/",
