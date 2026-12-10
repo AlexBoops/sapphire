@@ -316,21 +316,6 @@
     sidebar.querySelectorAll(".vaulted-side-shortcuts,.vaulted-sidebar-divider,[data-category],.vaulted-sidebar-collapse").forEach((element) => element.style.setProperty("display", "none", "important"));
     const pageInset = shadow.querySelector(".vaulted-page-inset");
     const pageColumn = pageInset?.parentElement;
-    if (shell && !shadow.__vaultedLayoutTrace) {
-      shadow.__vaultedLayoutTrace = true;
-      console.info("[vaulted layout trace]", JSON.stringify({
-        shell: [...shell.children].map((node) => String(node.className || node.tagName)),
-        sidebarParent: String(sidebar.parentElement?.className || ""),
-        pageParent: String(pageInset?.parentElement?.className || ""),
-        pageParentParent: String(pageInset?.parentElement?.parentElement?.className || ""),
-        bounds: [shell, sidebar, pageColumn, pageInset].map((node) => {
-          if (!node) return null;
-          const rect = node.getBoundingClientRect();
-          const css = getComputedStyle(node);
-          return { className: String(node.className || node.tagName), x: rect.x, y: rect.y, width: rect.width, height: rect.height, display: css.display, gridArea: css.gridArea, zIndex: css.zIndex, overflow: css.overflow };
-        }),
-      }));
-    }
     const urlbar = shadow.querySelector(".vaulted-urlbar");
     if (pageInset) {
       pageInset.style.setProperty("position", "relative", "important");
@@ -356,13 +341,17 @@
       pageColumn.style.setProperty("margin", "0", "important");
       pageColumn.style.setProperty("height", "100%", "important");
       pageColumn.style.setProperty("width", "100%", "important");
-      pageColumn.style.setProperty("position", "relative", "important");
+      pageColumn.style.setProperty("display", "flex", "important");
+      pageColumn.style.setProperty("flex-direction", "column", "important");
       pageColumn.style.setProperty("min-height", "0", "important");
       pageColumn.style.setProperty("min-width", "0", "important");
     }
     if (pageInset) {
+      pageInset.style.setProperty("position", "absolute", "important");
+      pageInset.style.setProperty("inset", "0", "important");
       pageInset.style.setProperty("margin", "0", "important");
       pageInset.style.setProperty("padding", "0", "important");
+      pageInset.style.setProperty("flex", "none", "important");
       pageInset.style.setProperty("min-width", "0", "important");
       pageInset.style.setProperty("min-height", "0", "important");
     }
