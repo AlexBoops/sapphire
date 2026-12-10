@@ -2,7 +2,6 @@
 // This intentionally checks for the Wisp server hello frame, not just a
 // successful WebSocket handshake.
 const WISP_ENDPOINTS = [
-  "wss://lunaar.org/wisp/",
   "wss://girlspreples.org/wi/",
   "wss://boxcasa.net/wi/",
   "wss://api.scvmath.org/wi/",

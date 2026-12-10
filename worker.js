@@ -7,7 +7,6 @@ import { relayWisp } from "./functions/_shared/wisp-relay.js";
 
 const APP_ORIGINS = new Set([
   "https://vaultedd.pages.dev",
-  "https://vaulteddd.pages.dev",
   "https://google.maplewoodpublicschools.org",
   "https://studygeometry.cfd",
   "https://xanderis.online",

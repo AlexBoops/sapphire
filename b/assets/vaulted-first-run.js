@@ -160,13 +160,12 @@
     if (!shadow) return;
     const sidebar = shadow.querySelector(".vaulted-topnav");
     if (!sidebar) return;
-    const shell = shadow.querySelector(".glass-shell.vaulted-topnav-shell");
     const settings = readSettings();
     // The app bundle pins a lime :host accent with !important inside the shadow root, which beats
     // inline host styles, so the theme accent has to be re-declared from a later shadow stylesheet.
     const appAccent = document.documentElement.style.getPropertyValue("--accent").trim()
       || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-    const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || resolveAccent(settings) || appAccent);
+    const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || appAccent || resolveAccent(settings));
     let accentRules = shadow.querySelector("style[data-vaulted-theme-accent]");
     if (!accentRules) {
       accentRules = document.createElement("style");
@@ -189,6 +188,7 @@
     const collapsed = sidebar.classList.contains("vaulted-sidebar-collapsed");
     const sidebarWidth = collapsed ? "72px" : "240px";
     const toolbarHeight = matchMedia("(max-width:680px)").matches ? "41px" : "49px";
+    const shell = shadow.querySelector(".glass-shell.vaulted-topnav-shell");
     if (shell) {
       shell.removeAttribute("data-chrome-tone");
       shell.querySelector(":scope > .vaulted-chrome-glass")?.remove();
@@ -284,9 +284,6 @@
         .vaulted-sidebar-tabs { order:0!important; flex:0 1 auto!important; min-height:0!important; max-height:34vh!important; margin:0!important; padding:0!important; overflow-y:auto!important; }
         .vaulted-sidebar-heading { flex:none!important; }
         :host .vaulted-sidebar-collapse { display:none!important; }
-        :host .vaulted-topnav .vaulted-sidebar-tab,
-        :host .vaulted-topnav .vaulted-sidebar-tab:hover,
-        :host .vaulted-topnav .vaulted-sidebar-tab button { transition:none!important; animation:none!important; transform:none!important; }
         :host .vaulted-topnav .vaulted-sidebar-tab.is-active { border-color:color-mix(in srgb,var(--accent) 65%,transparent)!important; border-left:3px solid var(--accent)!important; background:color-mix(in srgb,var(--accent) 32%,rgba(12,14,20,.72))!important; color:#fff!important; box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)!important; }
         :host .vaulted-topnav .vaulted-sidebar-tab.is-active>button:first-child,:host .vaulted-topnav .vaulted-sidebar-tab>button:first-child { border:0!important; outline:0!important; background:transparent!important; box-shadow:none!important; border-radius:0!important; color:inherit!important; }
         .vaulted-topnav { display:flex!important; flex-direction:column!important; align-items:stretch!important; justify-content:flex-start!important; gap:0!important; min-height:0!important; overflow:hidden!important; }
@@ -319,9 +316,9 @@
         .vaulted-logo-glass-host .glass-surface__content { z-index:2!important; }
         :host .home-page .home-title-text.home-title-text { text-shadow:none!important; }
         .home-page .home-title::before { color:#fff!important; -webkit-text-fill-color:#fff!important; opacity:1!important; text-shadow:0 1px 5px #0009!important; }
-        @keyframes vaulted-home-title-drift { 0%,100% { transform:translate3d(0,0,0); } 50% { transform:translate3d(0,-2px,0); } }
+        @keyframes vaulted-home-title-drift { 0%,100% { transform:translate3d(0,0,0); } 50% { transform:translate3d(0,-5px,0); } }
         @keyframes vaulted-home-greeting-drift { 0%,100% { transform:translate3d(0,0,0); } 50% { transform:translate3d(0,-1px,0); } }
-        :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title.home-title { animation:vaulted-home-title-drift 9s ease-in-out infinite!important; will-change:transform!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title.home-title { animation:vaulted-home-title-drift 6s ease-in-out infinite!important; will-change:transform!important; }
         :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting { animation:vaulted-home-greeting-drift 9s ease-in-out -.7s infinite!important; color:#fff!important; -webkit-text-fill-color:#fff!important; -webkit-text-stroke:0!important; background:none!important; background-image:none!important; -webkit-background-clip:border-box!important; background-clip:border-box!important; text-shadow:0 1px 5px #0009!important; filter:none!important; }
         :host(.vaulted-home-active.vaulted-home-active) .home-page .vaulted-greeting-glass-host { display:none!important; }
         @media(prefers-reduced-motion:reduce) { :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title.home-title,:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting { animation:none!important; transform:none!important; will-change:auto!important; } }
@@ -330,6 +327,7 @@
         .vaulted-page-frame { display:none!important; }
         .vaulted-page-surface { border-radius:14px!important; }
         .vaulted-topnav-shell::after { content:none!important; display:none!important; }
+        .vaulted-sidebar-collapse:hover { border-color:var(--accent)!important; }
         .vaulted-urlbar:focus-within,#f.searchbar:focus-within,.home-search:focus-within { border-color:var(--accent)!important; box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)!important; }
         .vaulted-browser-toolbar button:hover { color:var(--accent)!important; }
         :host .vaulted-browser-toolbar.vaulted-browser-toolbar button:not(.vaulted-urlbar button),
