@@ -323,6 +323,12 @@
         sidebarParent: String(sidebar.parentElement?.className || ""),
         pageParent: String(pageInset?.parentElement?.className || ""),
         pageParentParent: String(pageInset?.parentElement?.parentElement?.className || ""),
+        bounds: [shell, sidebar, pageColumn, pageInset].map((node) => {
+          if (!node) return null;
+          const rect = node.getBoundingClientRect();
+          const css = getComputedStyle(node);
+          return { className: String(node.className || node.tagName), x: rect.x, y: rect.y, width: rect.width, height: rect.height, display: css.display, gridArea: css.gridArea, zIndex: css.zIndex, overflow: css.overflow };
+        }),
       }));
     }
     const urlbar = shadow.querySelector(".vaulted-urlbar");
