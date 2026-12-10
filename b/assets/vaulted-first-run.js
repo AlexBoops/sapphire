@@ -315,9 +315,9 @@
     }
     sidebar.querySelectorAll(".vaulted-side-shortcuts,.vaulted-sidebar-divider,[data-category],.vaulted-sidebar-collapse").forEach((element) => element.style.setProperty("display", "none", "important"));
     const pageInset = shadow.querySelector(".vaulted-page-inset");
+    const pageColumn = pageInset?.parentElement;
     const urlbar = shadow.querySelector(".vaulted-urlbar");
     if (pageInset) {
-      pageInset.style.setProperty("grid-area", "page", "important");
       pageInset.style.setProperty("position", "relative", "important");
       pageInset.style.setProperty("z-index", "1", "important");
       pageInset.style.setProperty("width", "100%", "important");
@@ -334,8 +334,8 @@
       urlbar.style.setProperty("-webkit-backdrop-filter", "none", "important");
       urlbar.style.setProperty("color", "#f4f5f8", "important");
     }
-    const pageColumn = pageInset?.parentElement;
-    if (pageColumn && pageColumn !== shell && pageColumn.parentElement === pageInset) {
+    if (pageColumn && pageColumn.parentElement === shell) {
+      pageColumn.style.setProperty("grid-area", "page", "important");
       pageColumn.style.setProperty("position", "relative", "important");
       pageColumn.style.setProperty("z-index", "1", "important");
       pageColumn.style.setProperty("margin", "0", "important");
@@ -343,6 +343,7 @@
       pageColumn.style.setProperty("width", "100%", "important");
       pageColumn.style.setProperty("position", "relative", "important");
       pageColumn.style.setProperty("min-height", "0", "important");
+      pageColumn.style.setProperty("min-width", "0", "important");
     }
     if (pageInset) {
       pageInset.style.setProperty("margin", "0", "important");
