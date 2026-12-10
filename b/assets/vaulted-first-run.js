@@ -378,6 +378,9 @@
           const surface = pageInset?.querySelector(".vaulted-page-surface");
           return surface ? { html: surface.innerHTML.slice(0, 1000), text: surface.innerText.slice(0, 300), rect: describe(surface) } : null;
         })(),
+        homePage: describe(pageInset?.querySelector(".home-page")),
+        homeTitle: describe(pageInset?.querySelector(".home-title")),
+        homeSearch: describe(pageInset?.querySelector(".home-search")),
         selected: [describe(sidebar), describe(toolbar), describe(pageColumn), describe(pageInset)],
       }));
     }
