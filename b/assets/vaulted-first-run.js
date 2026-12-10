@@ -200,8 +200,10 @@
 
   const tintSidebar = () => {
     if (!shadow) return;
-    const sidebar = shadow.querySelector(".vaulted-topnav");
-    if (!sidebar) return;
+    const shell = [...shadow.querySelectorAll(".glass-shell.vaulted-topnav-shell")]
+      .find((candidate) => candidate.querySelector(":scope > .vaulted-topnav"));
+    const sidebar = shell?.querySelector(":scope > .vaulted-topnav");
+    if (!shell || !sidebar) return;
     const settings = readSettings();
     // The app bundle pins a lime :host accent with !important inside the shadow root, which beats
     // inline host styles, so the theme accent has to be re-declared from a later shadow stylesheet.
@@ -229,8 +231,7 @@
     shadow.host.style.setProperty("padding", "0", "important");
     const tabbarHeight = matchMedia("(max-width:680px)").matches ? "38px" : "40px";
     const toolbarHeight = matchMedia("(max-width:680px)").matches ? "41px" : "49px";
-    const shell = shadow.querySelector(".glass-shell.vaulted-topnav-shell");
-    if (shell) {
+    {
       shell.removeAttribute("data-chrome-tone");
       shell.querySelector(":scope > .vaulted-chrome-glass")?.remove();
       shell.style.setProperty("position", "fixed", "important");
@@ -251,7 +252,7 @@
       shell.style.setProperty("box-sizing", "border-box", "important");
       shell.style.setProperty("background", "transparent", "important");
     }
-    const toolbar = shadow.querySelector(".vaulted-browser-toolbar");
+    const toolbar = shell.querySelector(":scope > .vaulted-browser-toolbar");
     if (toolbar) {
       toolbar.style.setProperty("grid-area", "toolbar", "important");
       toolbar.style.setProperty("position", "relative", "important");
@@ -314,20 +315,9 @@
       });
     }
     sidebar.querySelectorAll(".vaulted-side-shortcuts,.vaulted-sidebar-divider,[data-category],.vaulted-sidebar-collapse").forEach((element) => element.style.setProperty("display", "none", "important"));
-    const pageInset = shadow.querySelector(".vaulted-page-inset");
-    const pageColumn = pageInset?.parentElement;
-    if (shell && !shadow.__vaultedPaintTrace) {
-      shadow.__vaultedPaintTrace = true;
-      console.info("[vaulted paint trace]", JSON.stringify({
-        nodes: [shell, sidebar, shadow.querySelector(".vaulted-browser-toolbar"), pageColumn, pageInset, pageInset?.querySelector(".home-page")].map((node) => {
-          if (!node) return null;
-          const rect = node.getBoundingClientRect();
-          const css = getComputedStyle(node);
-          return { className: String(node.className || node.tagName), x: rect.x, y: rect.y, width: rect.width, height: rect.height, display: css.display, position: css.position, gridArea: css.gridArea, zIndex: css.zIndex, visibility: css.visibility, opacity: css.opacity, overflow: css.overflow };
-        }),
-      }));
-    }
-    const urlbar = shadow.querySelector(".vaulted-urlbar");
+    const pageColumn = shell.querySelector(":scope > .flex.flex-col.flex-1");
+    const pageInset = pageColumn?.querySelector(".vaulted-page-inset");
+    const urlbar = toolbar?.querySelector(".vaulted-urlbar");
     if (pageInset) {
       pageInset.style.setProperty("position", "relative", "important");
       pageInset.style.setProperty("z-index", "1", "important");
@@ -366,7 +356,7 @@
       pageInset.style.setProperty("min-width", "0", "important");
       pageInset.style.setProperty("min-height", "0", "important");
     }
-    const scene = shadow.querySelector(".vaulted-home-scene");
+    const scene = shell.querySelector(":scope > .vaulted-home-scene");
     if (scene) {
       scene.style.setProperty("position", "absolute", "important");
       scene.style.setProperty("inset", "0", "important");
