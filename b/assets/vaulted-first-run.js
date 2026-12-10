@@ -356,6 +356,24 @@
       pageInset.style.setProperty("min-width", "0", "important");
       pageInset.style.setProperty("min-height", "0", "important");
     }
+    if (!shadow.__vaultedShellTrace) {
+      shadow.__vaultedShellTrace = true;
+      const describe = (node) => {
+        if (!node) return null;
+        const rect = node.getBoundingClientRect();
+        const css = getComputedStyle(node);
+        return { cls: String(node.className || node.tagName), x: rect.x, y: rect.y, w: rect.width, h: rect.height, grid: css.gridArea, display: css.display, position: css.position, inline: node.getAttribute("style") };
+      };
+      console.info("[vaulted active shell]", JSON.stringify({
+        shellCount: shadow.querySelectorAll(".glass-shell.vaulted-topnav-shell").length,
+        shellIndex: [...shadow.querySelectorAll(".glass-shell.vaulted-topnav-shell")].indexOf(shell),
+        columns: getComputedStyle(shell).gridTemplateColumns,
+        rows: getComputedStyle(shell).gridTemplateRows,
+        children: [...shell.children].map((node) => describe(node)),
+        pageMatches: shadow.querySelectorAll(".vaulted-page-inset").length,
+        selected: [describe(sidebar), describe(toolbar), describe(pageColumn), describe(pageInset)],
+      }));
+    }
     const scene = shell.querySelector(":scope > .vaulted-home-scene");
     if (scene) {
       scene.style.setProperty("position", "absolute", "important");
