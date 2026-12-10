@@ -56,8 +56,6 @@
   let state = { step: 0, accent: WALLPAPER_ACCENTS[WALLPAPERS[0].file], background: WALLPAPERS[0], backgroundTouched: false, engine: "brave" };
   let overlay = null;
   let accentStyleInstalled = false;
-  let collapseObserver = null;
-  let collapseObserverShell = null;
 
   // Keep a reference to the app's closed shadow root so its sidebar can inherit the chosen tint.
   const attachShadow = Element.prototype.attachShadow;
@@ -162,24 +160,13 @@
     if (!shadow) return;
     const sidebar = shadow.querySelector(".vaulted-topnav");
     if (!sidebar) return;
-    const shell = sidebar.closest(".vaulted-topnav-shell");
-    if (shell) {
-      shell.querySelectorAll(".vaulted-sidebar-collapse").forEach((button) => button.remove());
-      if (collapseObserverShell !== shell) {
-        collapseObserver?.disconnect();
-        collapseObserverShell = shell;
-        collapseObserver = new MutationObserver(() => {
-          shell.querySelectorAll(".vaulted-sidebar-collapse").forEach((button) => button.remove());
-        });
-        collapseObserver.observe(shell, { childList: true });
-      }
-    }
+    const shell = shadow.querySelector(".glass-shell.vaulted-topnav-shell");
     const settings = readSettings();
     // The app bundle pins a lime :host accent with !important inside the shadow root, which beats
     // inline host styles, so the theme accent has to be re-declared from a later shadow stylesheet.
     const appAccent = document.documentElement.style.getPropertyValue("--accent").trim()
       || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-    const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || appAccent || resolveAccent(settings));
+    const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || resolveAccent(settings) || appAccent);
     let accentRules = shadow.querySelector("style[data-vaulted-theme-accent]");
     if (!accentRules) {
       accentRules = document.createElement("style");
@@ -294,7 +281,7 @@
         :host, :host * { scrollbar-color: color-mix(in srgb,var(--accent) 64%,transparent) transparent; }
         :host *::-webkit-scrollbar-thumb { background: color-mix(in srgb,var(--accent) 64%,transparent)!important; border-radius:999px!important; }
         :host *::-webkit-scrollbar-thumb:hover { background:var(--accent)!important; }
-        .vaulted-sidebar-tabs { order:0!important; flex:0 1 auto!important; box-sizing:border-box!important; min-height:0!important; max-height:34vh!important; margin:10px 0 12px!important; padding:4px 0 8px!important; overflow-y:auto!important; }
+        .vaulted-sidebar-tabs { order:0!important; flex:0 1 auto!important; min-height:0!important; max-height:34vh!important; margin:0!important; padding:0!important; overflow-y:auto!important; }
         .vaulted-sidebar-heading { flex:none!important; }
         :host .vaulted-sidebar-collapse { display:none!important; }
         :host .vaulted-topnav .vaulted-sidebar-tab,
@@ -324,8 +311,7 @@
         .vaulted-home-scene { background:transparent!important; background-image:none!important; }
         .vaulted-logo-glass-host { --vaulted-logo-mask:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)) drop-shadow(0 3px 7px rgba(0,0,0,.26))!important; }
         .vaulted-logo-glass-host>.glass-surface { isolation:isolate!important; }
-        :host .home-page .vaulted-logo-glass-host .glass-surface__canvas { display:none!important; }
-        :host .home-page .vaulted-logo-glass-host .glass-surface { background:rgba(255,255,255,.06)!important; }
+        :host .home-page .vaulted-logo-glass-host .glass-surface__canvas { filter:hue-rotate(var(--vaulted-logo-hue,0deg)) saturate(.92) brightness(1.22) contrast(.84) blur(.8px)!important; }
         .vaulted-logo-glass-host .glass-surface::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.28) 55%,rgba(255,255,255,.38) 100%)!important; -webkit-mask-image:var(--vaulted-logo-mask); mask-image:var(--vaulted-logo-mask); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-position:center; mask-position:center; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
         .vaulted-logo-glass-host .glass-surface::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:var(--accent); opacity:.08; mix-blend-mode:color; -webkit-mask-image:var(--vaulted-logo-mask); mask-image:var(--vaulted-logo-mask); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-position:center; mask-position:center; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
         .vaulted-logo-glass-host .glass-surface__glow { background:rgba(255,255,255,.24)!important; }

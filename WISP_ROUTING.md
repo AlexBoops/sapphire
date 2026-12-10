@@ -2,7 +2,7 @@
 
 Vaulted's proxy connects to its own `/wisp/` route. The relay tries `lunaar.org/wisp/` first, then tries the configured Wisp fallbacks. It rejects requests whose `Origin` differs from the Vaulted URL receiving the request, and it forwards the accepted origin upstream.
 
-The Cloudflare Workers entry point is `worker.js`; `wrangler.toml` runs it first only for `/wisp/*`. For a Cloudflare Pages deployment, `functions/wisp/[[path]].js` handles the same route. The client uses the current host's `/wisp/` URL, except when loaded from jsDelivr, where it uses `vaultedd.pages.dev/wisp/`.
+The Cloudflare Workers entry point is `worker.js`; `wrangler.toml` runs it first only for `/wisp/*`. For a Cloudflare Pages deployment, `functions/wisp/[[path]].js` handles the same route. Both `vaultedd.pages.dev` and `vaulteddd.pages.dev` use their current host's `/wisp/` URL. When loaded from jsDelivr, the client uses `vaultedd.pages.dev/wisp/`.
 
 The preferred upstream is `https://lunaar.org/wisp/`; fallback endpoints remain configured in the relay and discovery worker. Upstreams are configured in `functions/_shared/wisp-relay.js`; the discovery list is in `b/wisp-shared-worker.js`.
 
