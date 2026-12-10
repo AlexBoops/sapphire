@@ -281,7 +281,8 @@
         :host, :host * { scrollbar-color: color-mix(in srgb,var(--accent) 64%,transparent) transparent; }
         :host *::-webkit-scrollbar-thumb { background: color-mix(in srgb,var(--accent) 64%,transparent)!important; border-radius:999px!important; }
         :host *::-webkit-scrollbar-thumb:hover { background:var(--accent)!important; }
-        .vaulted-sidebar-tabs { order:0!important; flex:0 1 auto!important; min-height:0!important; max-height:34vh!important; margin:12px 0 0!important; padding:0!important; overflow-y:auto!important; }
+        .vaulted-sidebar-tabs { order:0!important; flex:0 1 auto!important; min-height:0!important; max-height:34vh!important; margin:20px 0 0!important; padding:0!important; overflow-y:auto!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav.vaulted-topnav>.vaulted-sidebar-tabs { margin-top:20px!important; }
         .vaulted-sidebar-heading { flex:none!important; }
         :host .glass-shell.vaulted-topnav-shell>.vaulted-sidebar-collapse { display:none!important; }
         :host .vaulted-topnav .vaulted-sidebar-tab.is-active { border-color:color-mix(in srgb,var(--accent) 65%,transparent)!important; border-left:3px solid var(--accent)!important; background:color-mix(in srgb,var(--accent) 32%,rgba(12,14,20,.72))!important; color:#fff!important; box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)!important; }
