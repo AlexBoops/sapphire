@@ -369,8 +369,15 @@
         shellIndex: [...shadow.querySelectorAll(".glass-shell.vaulted-topnav-shell")].indexOf(shell),
         columns: getComputedStyle(shell).gridTemplateColumns,
         rows: getComputedStyle(shell).gridTemplateRows,
+        tabCount: sidebar.querySelectorAll(".vaulted-sidebar-tab").length,
+        activeTab: sidebar.querySelector(".vaulted-sidebar-tab.is-active")?.innerText || null,
         children: [...shell.children].map((node) => describe(node)),
         pageMatches: shadow.querySelectorAll(".vaulted-page-inset").length,
+        pageColumnChildren: [...(pageColumn?.children || [])].map((node) => ({ cls: String(node.className || node.tagName), text: node.innerText?.slice(0, 100), html: node.outerHTML?.slice(0, 240) })),
+        pageSurface: (() => {
+          const surface = pageInset?.querySelector(".vaulted-page-surface");
+          return surface ? { html: surface.innerHTML.slice(0, 1000), text: surface.innerText.slice(0, 300), rect: describe(surface) } : null;
+        })(),
         selected: [describe(sidebar), describe(toolbar), describe(pageColumn), describe(pageInset)],
       }));
     }
