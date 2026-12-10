@@ -156,6 +156,48 @@
     tintSidebar();
   };
 
+  const syncHomeFeatureTiles = () => {
+    if (!shadow) return;
+    const category = shadow.querySelector('.vaulted-topnav [data-category="Explore"]');
+    const links = shadow.querySelector(".home-page .home-feature-links");
+    if (!category || !links) return;
+    const sources = [...category.querySelectorAll(".vaulted-nav-item > button")];
+    if (!sources.length) return;
+    const labelFor = (button) => (button.getAttribute("aria-label") || button.title || button.textContent || "").replace(/\s*\(sign in required\)$/i, "").trim();
+    const signature = sources.map(labelFor).join("|");
+    const existing = links.querySelectorAll(".vaulted-home-feature-tile");
+    if (links.dataset.vaultedFeatureSignature === signature && existing.length === sources.length) return;
+    existing.forEach((tile) => tile.remove());
+    links.dataset.vaultedFeatureSignature = signature;
+    for (const source of sources) {
+      const label = labelFor(source);
+      if (!label) continue;
+      const tile = source.cloneNode(true);
+      tile.classList.add("vaulted-home-feature-tile");
+      tile.dataset.vaultedFeature = label.toLowerCase();
+      tile.setAttribute("aria-label", label);
+      tile.title = label;
+      tile.removeAttribute("aria-current");
+      tile.addEventListener("click", (event) => {
+        event.preventDefault();
+        const current = [...category.querySelectorAll(".vaulted-nav-item > button")].find((button) => labelFor(button) === label);
+        current?.click();
+      });
+      links.append(tile);
+    }
+  };
+
+  const bindHomeFeatureRefresh = () => {
+    if (!shadow || shadow.__vaultedHomeFeatureRefresh) return;
+    shadow.__vaultedHomeFeatureRefresh = true;
+    shadow.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target?.closest(".vaulted-sidebar-tabs, .vaulted-nav-item, .vaulted-toolbar-history, .vaulted-home-feature-tile")) return;
+      setTimeout(syncHomeFeatureTiles, 0);
+      setTimeout(syncHomeFeatureTiles, 250);
+    }, true);
+  };
+
   const tintSidebar = () => {
     if (!shadow) return;
     const sidebar = shadow.querySelector(".vaulted-topnav");
@@ -185,8 +227,7 @@
     shadow.host.style.setProperty("height", "100dvh", "important");
     shadow.host.style.setProperty("margin", "0", "important");
     shadow.host.style.setProperty("padding", "0", "important");
-    const collapsed = sidebar.classList.contains("vaulted-sidebar-collapsed");
-    const sidebarWidth = collapsed ? "72px" : "240px";
+    const tabbarHeight = matchMedia("(max-width:680px)").matches ? "38px" : "40px";
     const toolbarHeight = matchMedia("(max-width:680px)").matches ? "41px" : "49px";
     const shell = shadow.querySelector(".glass-shell.vaulted-topnav-shell");
     if (shell) {
@@ -195,8 +236,8 @@
       shell.style.setProperty("position", "fixed", "important");
       shell.style.setProperty("inset", "0", "important");
       shell.style.setProperty("display", "grid", "important");
-      shell.style.setProperty("grid-template-rows", `${toolbarHeight} minmax(0,1fr)`, "important");
-      shell.style.setProperty("grid-template-columns", `${sidebarWidth} minmax(0,1fr)`, "important");
+      shell.style.setProperty("grid-template-rows", `${tabbarHeight} ${toolbarHeight} minmax(0,1fr)`, "important");
+      shell.style.setProperty("grid-template-columns", "minmax(0,1fr)", "important");
       shell.style.setProperty("width", "100%", "important");
       shell.style.setProperty("height", "100dvh", "important");
       shell.style.setProperty("margin", "0", "important");
@@ -209,7 +250,8 @@
     }
     const toolbar = shadow.querySelector(".vaulted-browser-toolbar");
     if (toolbar) {
-      toolbar.style.setProperty("grid-area", "1 / 2 / 2 / 3", "important");
+      toolbar.style.setProperty("grid-area", "2 / 1 / 3 / 2", "important");
+      toolbar.style.setProperty("width", "100%", "important");
       toolbar.style.setProperty("z-index", "20", "important");
       toolbar.style.setProperty("height", toolbarHeight, "important");
       toolbar.style.setProperty("min-height", toolbarHeight, "important");
@@ -225,14 +267,22 @@
       toolbar.style.setProperty("-webkit-backdrop-filter", "blur(22px) saturate(1.3) brightness(0.92)", "important");
       toolbar.style.setProperty("box-shadow", "none", "important");
     }
-    sidebar.style.setProperty("grid-area", "1 / 1 / 3 / 2", "important");
+    sidebar.style.setProperty("grid-area", "1 / 1 / 2 / 2", "important");
     sidebar.style.setProperty("z-index", "20", "important");
-    sidebar.style.setProperty("width", sidebarWidth, "important");
-    sidebar.style.setProperty("min-width", sidebarWidth, "important");
-    sidebar.style.setProperty("max-width", sidebarWidth, "important");
-    sidebar.style.setProperty("flex-basis", sidebarWidth, "important");
+    sidebar.style.setProperty("display", "flex", "important");
+    sidebar.style.setProperty("flex-direction", "row", "important");
+    sidebar.style.setProperty("align-items", "center", "important");
+    sidebar.style.setProperty("width", "100%", "important");
+    sidebar.style.setProperty("min-width", "0", "important");
+    sidebar.style.setProperty("max-width", "none", "important");
+    sidebar.style.setProperty("height", tabbarHeight, "important");
+    sidebar.style.setProperty("min-height", tabbarHeight, "important");
+    sidebar.style.setProperty("max-height", tabbarHeight, "important");
+    sidebar.style.setProperty("flex-basis", "100%", "important");
     sidebar.style.setProperty("align-self", "stretch", "important");
+    sidebar.style.setProperty("padding", "0 10px", "important");
     sidebar.style.setProperty("margin", "0", "important");
+    sidebar.style.setProperty("overflow", "hidden", "important");
     sidebar.style.setProperty("transform", "none", "important");
     sidebar.style.setProperty("opacity", "1", "important");
     sidebar.style.setProperty("border", "0", "important");
@@ -243,9 +293,22 @@
     sidebar.style.setProperty("background-image", "none", "important");
     sidebar.style.setProperty("backdrop-filter", "blur(22px) saturate(1.3) brightness(0.92)", "important");
     sidebar.style.setProperty("-webkit-backdrop-filter", "blur(22px) saturate(1.3) brightness(0.92)", "important");
+    const tabList = sidebar.querySelector(".vaulted-sidebar-tabs");
+    if (tabList) {
+      for (const [property, value] of Object.entries({ display: "flex", flexDirection: "row", alignItems: "center", flex: "1 1 auto", width: "100%", height: "100%", minWidth: "0", minHeight: "0", maxHeight: "none", margin: "0", padding: "0 6px", overflowX: "auto", overflowY: "hidden", border: "0" })) tabList.style.setProperty(property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`), value, "important");
+      const heading = tabList.querySelector(".vaulted-sidebar-heading");
+      if (heading) for (const [property, value] of Object.entries({ display: "flex", flex: "0 0 auto", alignItems: "center", gap: "8px", width: "auto", minHeight: "0", margin: "0 8px 0 0", padding: "0" })) heading.style.setProperty(property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`), value, "important");
+      tabList.querySelectorAll(":scope > .vaulted-sidebar-tab").forEach((tab) => {
+        for (const [property, value] of Object.entries({ display: "flex", flex: "0 0 min(210px, 32vw)", width: "min(210px, 32vw)", minWidth: "125px", maxWidth: "210px", height: "32px", minHeight: "32px", margin: "0" })) tab.style.setProperty(property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`), value, "important");
+        const mainButton = tab.querySelector("button:first-child");
+        if (mainButton) { mainButton.style.setProperty("flex", "1 1 auto", "important"); mainButton.style.setProperty("min-width", "0", "important"); }
+      });
+    }
+    sidebar.querySelectorAll(".vaulted-side-shortcuts,.vaulted-sidebar-divider,[data-category],.vaulted-sidebar-collapse").forEach((element) => element.style.setProperty("display", "none", "important"));
     const pageInset = shadow.querySelector(".vaulted-page-inset");
     const urlbar = shadow.querySelector(".vaulted-urlbar");
     if (urlbar) {
+      for (const [property, value] of Object.entries({ position: "relative", left: "auto", top: "auto", transform: "none", flex: "1 1 auto", width: "auto", minWidth: "80px", maxWidth: "none" })) urlbar.style.setProperty(property.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`), value, "important");
       urlbar.style.setProperty("background", "rgba(255, 255, 255, 0.08)", "important");
       urlbar.style.setProperty("background-image", "none", "important");
       urlbar.style.setProperty("border-color", "rgba(255, 255, 255, 0.14)", "important");
@@ -255,13 +318,16 @@
     }
     const pageColumn = pageInset?.parentElement;
     if (pageColumn && pageColumn.parentElement === shell) {
-      pageColumn.style.setProperty("grid-area", "2 / 2 / 3 / 3", "important");
+      pageColumn.style.setProperty("grid-area", "3 / 1 / 4 / 2", "important");
       pageColumn.style.setProperty("margin", "0", "important");
       pageColumn.style.setProperty("height", "100%", "important");
+      pageColumn.style.setProperty("width", "100%", "important");
+      pageColumn.style.setProperty("position", "relative", "important");
       pageColumn.style.setProperty("min-height", "0", "important");
     }
     if (pageInset) {
-      pageInset.style.setProperty("grid-area", "2 / 2 / 3 / 3", "important");
+      pageInset.style.setProperty("width", "100%", "important");
+      pageInset.style.setProperty("height", "100%", "important");
       pageInset.style.setProperty("position", "relative", "important");
       pageInset.style.setProperty("z-index", "5", "important");
       pageInset.style.setProperty("margin", "0", "important");
@@ -281,8 +347,24 @@
         :host, :host * { scrollbar-color: color-mix(in srgb,var(--accent) 64%,transparent) transparent; }
         :host *::-webkit-scrollbar-thumb { background: color-mix(in srgb,var(--accent) 64%,transparent)!important; border-radius:999px!important; }
         :host *::-webkit-scrollbar-thumb:hover { background:var(--accent)!important; }
-        .vaulted-sidebar-tabs { order:0!important; flex:0 1 auto!important; min-height:0!important; max-height:34vh!important; margin:0!important; padding:0!important; overflow-y:auto!important; }
-        :host .vaulted-topnav.vaulted-topnav.vaulted-topnav.vaulted-topnav>div[data-category="Explore"] { position:relative!important; top:40px!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav.vaulted-topnav { display:flex!important; flex-direction:row!important; align-items:center!important; justify-content:stretch!important; gap:0!important; width:100%!important; height:100%!important; min-height:0!important; max-height:none!important; padding:0 10px!important; overflow:hidden!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav>.vaulted-sidebar-tabs { display:flex!important; flex:1 1 auto!important; flex-direction:row!important; align-items:center!important; gap:10px!important; width:100%!important; height:100%!important; min-width:0!important; min-height:0!important; max-height:none!important; margin:0!important; padding:0 6px!important; overflow-x:auto!important; overflow-y:hidden!important; border:0!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-heading { display:flex!important; flex:0 0 auto!important; align-items:center!important; gap:8px!important; width:auto!important; min-height:0!important; margin:0 8px 0 0!important; padding:0!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-tabs>.vaulted-sidebar-tab { flex:0 0 min(210px,32vw)!important; width:min(210px,32vw)!important; min-width:125px!important; max-width:210px!important; height:32px!important; min-height:32px!important; margin:0!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-sidebar-tabs>.vaulted-sidebar-tab>button:first-child { flex:1 1 auto!important; min-width:0!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav>.vaulted-side-shortcuts,
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav>.vaulted-sidebar-divider,
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav>div[data-category] { display:none!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-topnav.vaulted-topnav>.vaulted-sidebar-collapse { display:none!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .vaulted-browser-toolbar .vaulted-urlbar.vaulted-urlbar.vaulted-urlbar { position:relative!important; left:auto!important; top:auto!important; transform:none!important; flex:1 1 auto!important; width:auto!important; min-width:80px!important; max-width:none!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links.home-feature-links { display:grid!important; grid-template-columns:repeat(3,minmax(88px,112px))!important; justify-content:center!important; gap:12px!important; width:min(360px,calc(100vw - 32px))!important; max-width:100%!important; margin:20px auto 0!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links>button:not(.vaulted-home-feature-tile) { display:none!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links>.vaulted-home-feature-tile { display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important; gap:9px!important; width:100%!important; height:84px!important; min-height:84px!important; padding:10px!important; border:1px solid color-mix(in srgb,var(--accent) 20%,transparent)!important; border-radius:14px!important; background:color-mix(in srgb,var(--bg-1-base) 75%,transparent)!important; color:var(--bright-text)!important; box-shadow:0 8px 20px rgba(0,0,0,.16)!important; text-align:center!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links>.vaulted-home-feature-tile svg { width:22px!important; height:22px!important; flex:none!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links>.vaulted-home-feature-tile img { width:22px!important; height:22px!important; flex:none!important; object-fit:contain!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links>.vaulted-home-feature-tile>span { width:100%!important; overflow:hidden!important; color:inherit!important; font-size:11px!important; line-height:1.15!important; text-overflow:ellipsis!important; text-align:center!important; }
+        :host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="settings"] { position:fixed!important; right:22px!important; bottom:20px!important; z-index:120!important; display:flex!important; flex-direction:row!important; gap:8px!important; width:112px!important; height:44px!important; min-height:44px!important; padding:0 12px!important; border-radius:12px!important; }
+        @media(max-width:600px){:host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links.home-feature-links{grid-template-columns:repeat(3,minmax(72px,92px))!important;gap:8px!important}:host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links>.vaulted-home-feature-tile{height:76px!important;min-height:76px!important}:host(.vaulted-home-active.vaulted-home-active) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="settings"]{right:12px!important;bottom:12px!important}}
         .vaulted-sidebar-heading { flex:none!important; }
         :host .glass-shell.vaulted-topnav-shell>.vaulted-sidebar-collapse { display:none!important; }
         :host .vaulted-topnav .vaulted-sidebar-tab.is-active { border-color:color-mix(in srgb,var(--accent) 65%,transparent)!important; border-left:3px solid var(--accent)!important; background:color-mix(in srgb,var(--accent) 32%,rgba(12,14,20,.72))!important; color:#fff!important; box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent)!important; }
@@ -343,6 +425,9 @@
       shadow.append(accentRules);
       accentStyleInstalled = true;
     }
+    bindHomeFeatureRefresh();
+    syncHomeFeatureTiles();
+    setTimeout(syncHomeFeatureTiles, 180);
   };
 
   const savePreferences = () => {
