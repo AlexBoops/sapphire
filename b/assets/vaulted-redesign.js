@@ -66,6 +66,7 @@
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile { --shortcut-icon:#82d6ca;position:relative!important;display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:7px!important;box-sizing:border-box!important;width:max-content!important;min-width:0!important;height:30px!important;min-height:30px!important;margin:0!important;padding:0 13px!important;overflow:hidden!important;border:1px solid color-mix(in srgb,var(--bright-text) 9%,transparent)!important;border-radius:999px!important;background:rgba(10,11,15,.78)!important;color:var(--bright-text)!important;box-shadow:none!important;text-align:center!important;white-space:nowrap!important;transition:none!important;transform:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile:hover { border-color:color-mix(in srgb,var(--accent) 40%,transparent)!important;background:rgba(10,11,15,.9)!important;box-shadow:none!important;transform:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="games"] { --shortcut-icon:#ffb45e; }
+      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="cloud-gaming"] { --shortcut-icon:#8fe0ff; }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="apps"] { --shortcut-icon:#70b9ff; }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature^="solar"] { --shortcut-icon:#f4d46a; }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="extensions"] { --shortcut-icon:#c49cff; }
@@ -259,8 +260,32 @@
       setImportant(currentHome, "height", "100%");
       setImportant(currentHome, "min-height", "0");
       setImportant(currentHome, "overflow", "hidden");
+      ensureCloudGamingShortcut(currentHome);
       syncTabs();
     };
+
+    function ensureCloudGamingShortcut(home) {
+      const links = home?.querySelector(".home-feature-links");
+      if (!links || links.querySelector('[data-vaulted-feature="cloud-gaming"]')) return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "vaulted-home-feature-tile";
+      button.dataset.vaultedFeature = "cloud-gaming";
+      button.setAttribute("aria-label", "Cloud Gaming");
+      button.title = "Cloud Gaming · GeForce NOW";
+      button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 17.5H6a4 4 0 1 1 .8-7.9A6 6 0 0 1 18 11a3.5 3.5 0 0 1-.5 7h-2"/><path d="M8 15h5m-2.5-2.5v5"/><circle cx="17" cy="14" r=".7" fill="currentColor" stroke="none"/></svg><span>Cloud Gaming</span>';
+      button.addEventListener("click", () => {
+        if (!sourceNewTab) return;
+        sourceNewTab.click();
+        setTimeout(() => {
+          addressInput.value = "https://play.geforcenow.com/";
+          submitAddress();
+        }, 120);
+      });
+      const games = links.querySelector('[data-vaulted-feature="games"]');
+      if (games) games.insertAdjacentElement("afterend", button);
+      else links.append(button);
+    }
 
     root.host.dataset.vaultedRedesign = "active";
     applyLayout();
