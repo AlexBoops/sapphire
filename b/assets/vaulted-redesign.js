@@ -32,10 +32,11 @@
       :host([data-vaulted-redesign="active"]) .vaulted-shell-wallpaper { position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important; }
       :host([data-vaulted-redesign="active"]) .vaulted-home-scene { position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important; }
       :host([data-vaulted-redesign="active"]) .vaulted-topnav,:host([data-vaulted-redesign="active"]) .vaulted-browser-toolbar,:host([data-vaulted-redesign="active"]) .vaulted-sidebar-collapse { display:none!important; }
-      :host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1 { position:absolute!important;inset:90px 0 0!important;z-index:1!important;display:block!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;margin:0!important;overflow:hidden!important; }
-      :host([data-vaulted-redesign="active"]) .vaulted-page-inset { position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important; }
-      :host([data-vaulted-redesign="active"]) .vaulted-page-inset > .relative.flex.min-h-0.flex-1,:host([data-vaulted-redesign="active"]) .vaulted-page-surface { position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:auto!important; }
-      :host([data-vaulted-redesign="active"]) .vaulted-page-inset .home-page { position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;overflow:auto!important;z-index:2!important; }
+      :host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1 { position:absolute!important;inset:90px 0 0!important;z-index:1!important;display:flex!important;flex-direction:column!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;margin:0!important;overflow:hidden!important; }
+      :host([data-vaulted-redesign="active"]) .vaulted-page-inset { position:relative!important;inset:auto!important;display:flex!important;flex:1 1 0%!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important; }
+      :host([data-vaulted-redesign="active"]) .vaulted-page-inset > .relative.flex.min-h-0.flex-1 { position:relative!important;inset:auto!important;display:flex!important;flex:1 1 0%!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important; }
+      :host([data-vaulted-redesign="active"]) .vaulted-page-surface { position:relative!important;inset:auto!important;display:flex!important;flex:1 1 0%!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:hidden!important; }
+      :host([data-vaulted-redesign="active"]) .vaulted-page-inset .home-page { position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important; }
       :host([data-vaulted-redesign="active"]) .vaulted-redesign { position:fixed!important;inset:0!important;z-index:1000!important;display:grid!important;grid-template-rows:40px 50px minmax(0,1fr)!important;pointer-events:none!important;color:var(--bright-text,#f4f5f8);font:500 13px/1.2 Inter,ui-sans-serif,system-ui,sans-serif; }
       :host([data-vaulted-redesign="active"]) .vrd-tabs,:host([data-vaulted-redesign="active"]) .vrd-toolbar { display:flex;align-items:center;gap:8px;min-width:0;padding:0 12px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 58%,transparent);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);pointer-events:auto; }
       :host([data-vaulted-redesign="active"]) .vrd-tabs { gap:6px;padding-left:10px; }
@@ -204,7 +205,8 @@
       setImportant(app.querySelector(":scope > .vaulted-sidebar-collapse"), "display", "none");
       setImportant(pageColumn, "position", "absolute");
       setImportant(pageColumn, "inset", innerWidth <= 600 ? "82px 0 0" : "90px 0 0");
-      setImportant(pageColumn, "display", "block");
+      setImportant(pageColumn, "display", "flex");
+      setImportant(pageColumn, "flex-direction", "column");
       setImportant(pageColumn, "width", "100%");
       setImportant(pageColumn, "height", "auto");
       setImportant(pageColumn, "min-height", "0");
@@ -214,21 +216,30 @@
       const currentPageSurface = currentPageContent?.querySelector(":scope > .vaulted-page-surface")
         || pageColumn.querySelector(".vaulted-page-surface");
       const currentHome = pageColumn.querySelector(".home-page");
-      for (const element of [currentPageInset, currentPageContent, currentPageSurface]) {
-        setImportant(element, "position", "absolute");
-        setImportant(element, "inset", "0");
-        setImportant(element, "display", "block");
+      setImportant(currentPageInset, "position", "relative");
+      setImportant(currentPageInset, "inset", "auto");
+      setImportant(currentPageInset, "display", "flex");
+      setImportant(currentPageInset, "flex", "1 1 0%");
+      setImportant(currentPageInset, "width", "100%");
+      setImportant(currentPageInset, "height", "auto");
+      setImportant(currentPageInset, "min-height", "0");
+      setImportant(currentPageInset, "overflow", "hidden");
+      for (const element of [currentPageContent, currentPageSurface]) {
+        setImportant(element, "position", "relative");
+        setImportant(element, "inset", "auto");
+        setImportant(element, "display", "flex");
+        setImportant(element, "flex", "1 1 0%");
         setImportant(element, "width", "100%");
         setImportant(element, "height", "100%");
         setImportant(element, "min-height", "0");
         setImportant(element, "overflow", "hidden");
       }
-      setImportant(currentHome, "position", "absolute");
-      setImportant(currentHome, "inset", "0");
+      setImportant(currentHome, "position", "relative");
+      setImportant(currentHome, "inset", "auto");
       setImportant(currentHome, "width", "100%");
       setImportant(currentHome, "height", "100%");
       setImportant(currentHome, "min-height", "0");
-      setImportant(currentHome, "z-index", "2");
+      setImportant(currentHome, "overflow", "hidden");
       syncTabs();
     };
 
