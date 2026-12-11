@@ -661,12 +661,6 @@
 .home-page .home-clock .home-status-online svg{flex:none;color:var(--accent-2);opacity:.82}
 @media(max-width:640px){.home-page .home-clock.glass-surface{width:190px!important;padding:11px 12px!important}}
 
-/* Holiday string-light frame for the home search field. */
-.home-page .home-search{position:relative!important;isolation:isolate;overflow:visible!important}
-.home-page .home-search::before{content:"";position:absolute;z-index:3;pointer-events:none;inset:-7px -11px -7px -13px;border-radius:inherit;background:url("./search-snowflake-lights.png") center/100% 250% no-repeat;opacity:.92}
-.home-page .home-search>*{position:relative;z-index:4}
-.home-page .home-search:focus-within::before{opacity:1}
-@media(max-width:640px){.home-page .home-search::before{inset:-6px -8px -6px -10px;background-size:100% 230%}}
 .home-page .home-clock{bottom:14px!important}
 @media(max-width:640px){.home-page .home-clock{bottom:12px!important}}
 .home-page .home-clock{bottom:14px!important;transform:none!important}
@@ -2936,3 +2930,21 @@
 :host(.vaulted-home-active.vaulted-home-active.vaulted-home-active) .vaulted-page-inset{grid-area:auto!important;position:relative!important;width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;flex:1 1 0%!important}
 :host(.vaulted-home-active.vaulted-home-active.vaulted-home-active) .vaulted-page-inset .home-page{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;z-index:20!important}
 :host(.vaulted-home-active.vaulted-home-active.vaulted-home-active) .glass-shell.glass-shell.glass-shell.vaulted-topnav-shell>.vaulted-home-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important}
+
+/* Keep the centered home composition authoritative over older split layouts. */
+.vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-hero.home-hero,
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-hero.home-hero {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;
+  align-content:center!important;align-items:center!important;justify-items:center!important;gap:0!important;
+  width:100%!important;min-height:100%!important;height:100%!important;margin:0!important;
+  padding:20px 24px 52px!important;text-align:center!important;
+}
+.vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-title.home-title,
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title.home-title { grid-column:1!important;grid-row:1!important;justify-self:center!important;text-align:center!important; }
+.vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-greeting.home-greeting,
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting { grid-column:1!important;grid-row:2!important;justify-self:center!important;margin:10px auto 0!important;text-align:center!important; }
+.vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-search.electric-search-border,
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.electric-search-border { grid-column:1!important;grid-row:3!important;justify-self:center!important;margin:30px auto 0!important; }
+.vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-feature-links.home-feature-links,
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-feature-links.home-feature-links { grid-column:1!important;grid-row:4!important; }
+.home-page .home-search::before { content:none!important;display:none!important;background:none!important; }
