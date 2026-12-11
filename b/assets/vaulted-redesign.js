@@ -71,8 +71,7 @@
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="settings"] { --shortcut-icon:#88b9ff;position:fixed!important;right:22px!important;bottom:20px!important;z-index:120!important;display:flex!important;flex-direction:row!important;gap:8px!important;height:36px!important;min-height:36px!important;padding:0 13px!important;border-radius:999px!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile svg,:host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile img { width:15px!important;height:15px!important;flex:none!important;object-fit:contain!important;color:var(--shortcut-icon)!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile>span { position:static!important;top:auto!important;left:auto!important;display:inline!important;width:auto!important;max-width:none!important;overflow:visible!important;color:inherit!important;font-size:11px!important;font-weight:650!important;line-height:1!important;text-align:center!important;white-space:nowrap!important;transform:none!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .vaulted-logo-glass-host,:host([data-vaulted-redesign="active"]) .home-page .vaulted-greeting-glass-host { display:none!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-title-text { color:#fff!important;background:none!important;background-image:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 10px #0009!important; }
+      :host([data-vaulted-redesign="active"]) .home-page .vaulted-greeting-glass-host { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-greeting { color:#fff!important;background:none!important;background-image:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 5px #0009!important; }
       @media(max-width:600px){:host([data-vaulted-redesign="active"]) .home-page .home-feature-links{justify-content:start!important;gap:6px!important}:host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile{height:29px!important;min-height:29px!important;padding:0 10px!important;font-size:10px!important}:host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="settings"]{right:12px!important;bottom:12px!important}}
       @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:82px 0 0!important}:host([data-vaulted-redesign="active"]) .vaulted-redesign{grid-template-rows:36px 46px minmax(0,1fr)!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{padding:0 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}}
@@ -255,24 +254,6 @@
       setImportant(currentHome, "height", "100%");
       setImportant(currentHome, "min-height", "0");
       setImportant(currentHome, "overflow", "hidden");
-      const logoText = currentHome?.querySelector(".home-title-text");
-      const logoCanvas = currentHome?.querySelector(".vaulted-logo-glass-host");
-      setImportant(logoCanvas, "display", "none");
-      setImportant(logoCanvas, "visibility", "hidden");
-      setImportant(logoCanvas, "opacity", "0");
-      setImportant(logoText, "display", "inline-block");
-      setImportant(logoText, "visibility", "visible");
-      setImportant(logoText, "opacity", "1");
-      setImportant(logoText, "color", "#fff");
-      setImportant(logoText, "-webkit-text-fill-color", "#fff");
-      setImportant(logoText, "-webkit-text-stroke", "0 transparent");
-      setImportant(logoText, "background", "none");
-      setImportant(logoText, "background-image", "none");
-      setImportant(logoText, "background-clip", "border-box");
-      setImportant(logoText, "-webkit-background-clip", "border-box");
-      setImportant(logoText, "filter", "none");
-      setImportant(logoText, "mix-blend-mode", "normal");
-      setImportant(logoText, "text-shadow", "0 2px 10px #0009");
       syncTabs();
     };
 
