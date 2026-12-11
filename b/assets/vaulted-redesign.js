@@ -255,6 +255,24 @@
       setImportant(currentHome, "height", "100%");
       setImportant(currentHome, "min-height", "0");
       setImportant(currentHome, "overflow", "hidden");
+      const logoText = currentHome?.querySelector(".home-title-text");
+      const logoCanvas = currentHome?.querySelector(".vaulted-logo-glass-host");
+      setImportant(logoCanvas, "display", "none");
+      setImportant(logoCanvas, "visibility", "hidden");
+      setImportant(logoCanvas, "opacity", "0");
+      setImportant(logoText, "display", "inline-block");
+      setImportant(logoText, "visibility", "visible");
+      setImportant(logoText, "opacity", "1");
+      setImportant(logoText, "color", "#fff");
+      setImportant(logoText, "-webkit-text-fill-color", "#fff");
+      setImportant(logoText, "-webkit-text-stroke", "0 transparent");
+      setImportant(logoText, "background", "none");
+      setImportant(logoText, "background-image", "none");
+      setImportant(logoText, "background-clip", "border-box");
+      setImportant(logoText, "-webkit-background-clip", "border-box");
+      setImportant(logoText, "filter", "none");
+      setImportant(logoText, "mix-blend-mode", "normal");
+      setImportant(logoText, "text-shadow", "0 2px 10px #0009");
       syncTabs();
     };
 
