@@ -355,23 +355,6 @@
       pageInset.style.setProperty("min-width", "0", "important");
       pageInset.style.setProperty("min-height", "0", "important");
     }
-    if (!shadow.__vaultedPaintTrace) {
-      shadow.__vaultedPaintTrace = true;
-      const inspect = (node) => {
-        if (!node) return null;
-        const rect = node.getBoundingClientRect();
-        const css = getComputedStyle(node);
-        return { cls: String(node.className || node.tagName), x: rect.x, y: rect.y, w: rect.width, h: rect.height, display: css.display, position: css.position, z: css.zIndex, opacity: css.opacity, visibility: css.visibility, overflow: css.overflow, clip: css.clipPath, transform: css.transform, animation: css.animationName };
-      };
-      const home = pageInset?.querySelector(".home-page");
-      const ancestors = [];
-      for (let node = home, i = 0; node && i < 6; node = node.parentElement, i++) ancestors.push(inspect(node));
-      console.info("[vaulted paint visibility]", JSON.stringify({
-        ancestors,
-        title: inspect(home?.querySelector(".home-title")),
-        search: inspect(home?.querySelector(".home-search")),
-      }));
-    }
     const scene = shell.querySelector(":scope > .vaulted-home-scene");
     if (scene) {
       scene.style.setProperty("position", "absolute", "important");
