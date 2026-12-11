@@ -61,7 +61,7 @@
   const attachShadow = Element.prototype.attachShadow;
   Element.prototype.attachShadow = function (options) {
     const root = attachShadow.call(this, options);
-    if (this.id === "_jig29al") shadow = root;
+    if (this.id === "_jig29al") { shadow = root; window.__vaultedShadowRoot = root; }
     return root;
   };
 
@@ -200,6 +200,25 @@
 
   const tintSidebar = () => {
     if (!shadow) return;
+    if (window.__vaultedRedesignEnabled) {
+      const settings = readSettings();
+      const appAccent = document.documentElement.style.getPropertyValue("--accent").trim()
+        || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+      const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || appAccent || resolveAccent(settings));
+      let accentRules = shadow.querySelector("style[data-vaulted-theme-accent]");
+      if (!accentRules) {
+        accentRules = document.createElement("style");
+        accentRules.setAttribute("data-vaulted-theme-accent", "");
+      }
+      const accentCss = activeAccent
+        ? `:host,:host(.vaulted-home-active){--accent:${activeAccent}!important;--accent-2:color-mix(in srgb,${activeAccent} 72%,black)!important;--accent-glow:color-mix(in srgb,${activeAccent} 32%,transparent)!important;--border:color-mix(in srgb,${activeAccent} 19%,transparent)!important;--border-2:color-mix(in srgb,${activeAccent} 14%,transparent)!important}`
+        : "";
+      if (accentRules.textContent !== accentCss) accentRules.textContent = accentCss;
+      if (accentRules !== shadow.lastElementChild) shadow.append(accentRules);
+      bindHomeFeatureRefresh();
+      syncHomeFeatureTiles();
+      return;
+    }
     const shell = [...shadow.querySelectorAll(".glass-shell.vaulted-topnav-shell")]
       .find((candidate) => candidate.querySelector(":scope > .vaulted-topnav"));
     const sidebar = shell?.querySelector(":scope > .vaulted-topnav");
