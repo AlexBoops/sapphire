@@ -2,15 +2,22 @@
 // This intentionally checks for the Wisp server hello frame, not just a
 // successful WebSocket handshake.
 const WISP_ENDPOINTS = [
+  "wss://lunaar.org/wisp/",
+  "wss://pgis-wisp.joytree.site/",
   "wss://girlspreples.org/wi/",
   "wss://boxcasa.net/wi/",
   "wss://api.scvmath.org/wi/",
+  "wss://kristenblackburnvolleyballcamps.com/socket/",
+  "wss://southpadreislandkiteboarding.com/socket/",
   "wss://shop.kristenblackburnvolleyballcamps.com/wi/",
   "wss://learn.southpadreislandkiteboarding.com/wi/",
   "wss://bananadogstore.com/socket/",
   "wss://aplusmartialarts-templehills.com/socket/",
   "wss://actingoutdoor.com/socket/",
   "wss://restorecounselingcenter.org/socket/",
+  "wss://fern.best/socket/",
+  "wss://fern.best/wisp/",
+  "wss://wisp.mercurywork.shop/",
 ];
 
 const PROBE_TIMEOUT_MS = 6000;

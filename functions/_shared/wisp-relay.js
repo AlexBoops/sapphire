@@ -1,13 +1,20 @@
 export const WISP_UPSTREAMS = [
+  "https://lunaar.org/wisp/",
+  "https://pgis-wisp.joytree.site/",
   "https://girlspreples.org/wi/",
   "https://boxcasa.net/wi/",
   "https://api.scvmath.org/wi/",
+  "https://kristenblackburnvolleyballcamps.com/socket/",
+  "https://southpadreislandkiteboarding.com/socket/",
   "https://shop.kristenblackburnvolleyballcamps.com/wi/",
   "https://learn.southpadreislandkiteboarding.com/wi/",
   "https://bananadogstore.com/socket/",
   "https://aplusmartialarts-templehills.com/socket/",
   "https://actingoutdoor.com/socket/",
   "https://restorecounselingcenter.org/socket/",
+  "https://fern.best/socket/",
+  "https://fern.best/wisp/",
+  "https://wisp.mercurywork.shop/",
 ];
 
 export async function relayWisp(request) {
