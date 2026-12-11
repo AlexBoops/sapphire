@@ -2943,8 +2943,11 @@
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title.home-title { grid-column:1!important;grid-row:1!important;justify-self:center!important;text-align:center!important; }
 .vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-greeting.home-greeting,
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting { grid-column:1!important;grid-row:2!important;justify-self:center!important;margin:10px auto 0!important;text-align:center!important; }
-.vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-search.electric-search-border,
-:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.electric-search-border { grid-column:1!important;grid-row:3!important;justify-self:center!important;margin:30px auto 0!important; }
+.vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-search.home-search,
+:host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-search.home-search {
+  grid-column:1!important;grid-row:3!important;justify-self:center!important;
+  width:min(680px,calc(100% - 32px))!important;max-width:680px!important;margin:30px auto 0!important;
+}
 .vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-feature-links.home-feature-links,
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-feature-links.home-feature-links { grid-column:1!important;grid-row:4!important; }
 .home-page .home-search::before { content:none!important;display:none!important;background:none!important; }
