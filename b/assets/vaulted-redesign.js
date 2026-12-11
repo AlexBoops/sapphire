@@ -62,35 +62,23 @@
       :host([data-vaulted-redesign="active"]) .vrd-address:focus-within { border-color:var(--accent,#67c9c1); }
       :host([data-vaulted-redesign="active"]) .vrd-page-space { pointer-events:none; }
       :host([data-vaulted-redesign="active"]) .vrd-bottom { grid-row:4;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;min-width:0;padding:0 14px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 82%,transparent);border-top:1px solid color-mix(in srgb,var(--bright-text,#fff) 10%,transparent);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);pointer-events:auto; }
-      :host([data-vaulted-redesign="active"]) .vrd-quick-access { display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden; }
-      :host([data-vaulted-redesign="active"]) .vrd-quick-label { flex:none;color:color-mix(in srgb,var(--bright-text,#fff) 72%,transparent);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap; }
-      :host([data-vaulted-redesign="active"]) .vrd-quick-list { display:flex;align-items:center;gap:5px;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none; }
-      :host([data-vaulted-redesign="active"]) .vrd-quick-button { display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 10%,transparent);border-radius:9px;background:color-mix(in srgb,var(--bright-text,#fff) 6%,transparent);cursor:pointer; }
-      :host([data-vaulted-redesign="active"]) .vrd-quick-button:hover { background:color-mix(in srgb,var(--bright-text,#fff) 13%,transparent);border-color:color-mix(in srgb,var(--bright-text,#fff) 22%,transparent); }
-      :host([data-vaulted-redesign="active"]) .vrd-quick-button img,:host([data-vaulted-redesign="active"]) .vrd-quick-button svg { display:block;width:19px;height:19px;object-fit:contain; }
       :host([data-vaulted-redesign="active"]) .vrd-bottom-credit { grid-column:2;color:color-mix(in srgb,var(--bright-text,#fff) 58%,transparent);font-size:11px;font-weight:550;text-align:center;white-space:nowrap; }
-      :host([data-vaulted-redesign="active"]) .vrd-settings { grid-column:3;justify-self:end;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 10%,transparent);border-radius:999px;background:color-mix(in srgb,var(--bg-2-base,#29313a) 65%,transparent);color:var(--bright-text,#fff);cursor:pointer;font:600 11px/1 Inter,ui-sans-serif,system-ui,sans-serif; }
-      :host([data-vaulted-redesign="active"]) .vrd-settings:hover { background:color-mix(in srgb,var(--bg-2-base,#29313a) 88%,transparent); }
-      :host([data-vaulted-redesign="active"]) .vrd-settings svg { width:15px;height:15px;flex:none; }
+      :host([data-vaulted-redesign="active"]) .vrd-bottom-nav { grid-column:3;justify-self:end;display:flex;align-items:center;gap:4px;min-width:0;max-width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none; }
+      :host([data-vaulted-redesign="active"]) .vrd-nav-button { display:flex;flex:0 0 54px;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;padding:2px 1px;border:0;border-radius:0;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 68%,transparent);cursor:pointer;font:600 9px/1 Inter,ui-sans-serif,system-ui,sans-serif;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-nav-button:hover { color:var(--bright-text,#fff);background:color-mix(in srgb,var(--bright-text,#fff) 7%,transparent); }
+      :host([data-vaulted-redesign="active"]) .vrd-nav-button svg,:host([data-vaulted-redesign="active"]) .vrd-nav-button img { width:15px;height:15px;flex:none;object-fit:contain; }
+      :host([data-vaulted-redesign="active"]) .vrd-home-shortcuts { display:grid;grid-template-columns:repeat(6,64px);justify-content:center;gap:12px 16px;width:max-content;max-width:calc(100% - 24px);margin:16px auto 0;padding:0; }
+      :host([data-vaulted-redesign="active"]) .vrd-home-shortcut { display:flex;flex-direction:column;align-items:center;gap:7px;width:64px;padding:0;border:0;background:transparent;color:var(--bright-text,#f4f5f8);cursor:pointer;font:600 11px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;text-align:center; }
+      :host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon { display:grid;place-items:center;box-sizing:border-box;width:64px;height:64px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 12%,transparent);border-radius:15px;background:color-mix(in srgb,var(--bg-2-base,#182437) 86%,transparent); }
+      :host([data-vaulted-redesign="active"]) .vrd-home-shortcut:hover .vrd-home-shortcut-icon { border-color:color-mix(in srgb,var(--accent,#67c9c1) 48%,transparent);background:color-mix(in srgb,var(--bg-2-base,#182437) 96%,transparent); }
+      :host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon img,:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon svg { display:block;width:34px;height:34px;object-fit:contain; }
+      :host([data-vaulted-redesign="active"]) .vrd-home-shortcut-label { display:block;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-credit { display:none!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links { display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:max-content!important;max-width:calc(100% - 24px)!important;margin:20px auto 0!important;padding:4px 2px!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>button:not(.vaulted-home-feature-tile) { display:none!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile { --shortcut-icon:#82d6ca;position:relative!important;display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:7px!important;box-sizing:border-box!important;width:max-content!important;min-width:0!important;height:30px!important;min-height:30px!important;margin:0!important;padding:0 13px!important;overflow:hidden!important;border:1px solid color-mix(in srgb,var(--bright-text) 9%,transparent)!important;border-radius:999px!important;background:rgba(10,11,15,.78)!important;color:var(--bright-text)!important;box-shadow:none!important;text-align:center!important;white-space:nowrap!important;transition:none!important;transform:none!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile:hover { border-color:color-mix(in srgb,var(--accent) 40%,transparent)!important;background:rgba(10,11,15,.9)!important;box-shadow:none!important;transform:none!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="games"] { --shortcut-icon:#ffb45e; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="apps"] { --shortcut-icon:#70b9ff; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature^="solar"] { --shortcut-icon:#f4d46a; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="extensions"] { --shortcut-icon:#c49cff; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="changelog"] { --shortcut-icon:#ff929b; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="profile"] { --shortcut-icon:#70d5b4; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="settings"] { --shortcut-icon:#88b9ff;position:fixed!important;right:22px!important;bottom:20px!important;z-index:120!important;display:flex!important;flex-direction:row!important;gap:8px!important;height:36px!important;min-height:36px!important;padding:0 13px!important;border-radius:999px!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="settings"] { display:none!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile svg,:host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile img { width:15px!important;height:15px!important;flex:none!important;object-fit:contain!important;color:var(--shortcut-icon)!important; }
-      :host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile>span { position:static!important;top:auto!important;left:auto!important;display:inline!important;width:auto!important;max-width:none!important;overflow:visible!important;color:inherit!important;font-size:11px!important;font-weight:650!important;line-height:1!important;text-align:center!important;white-space:nowrap!important;transform:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .vaulted-greeting-glass-host { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-greeting { color:#fff!important;background:none!important;background-image:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 5px #0009!important; }
-      @media(max-width:600px){:host([data-vaulted-redesign="active"]) .home-page .home-feature-links{justify-content:start!important;gap:6px!important}:host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile{height:29px!important;min-height:29px!important;padding:0 10px!important;font-size:10px!important}:host([data-vaulted-redesign="active"]) .home-page .home-feature-links>.vaulted-home-feature-tile[data-vaulted-feature="settings"]{right:12px!important;bottom:12px!important}}
-      @media(max-width:700px){:host([data-vaulted-redesign="active"]) .vrd-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,auto);gap:5px;padding:0 6px}:host([data-vaulted-redesign="active"]) .vrd-quick-access{gap:6px}:host([data-vaulted-redesign="active"]) .vrd-quick-label{font-size:8px;letter-spacing:.05em}:host([data-vaulted-redesign="active"]) .vrd-quick-list{gap:3px}:host([data-vaulted-redesign="active"]) .vrd-quick-button{width:28px;height:28px;border-radius:8px}:host([data-vaulted-redesign="active"]) .vrd-quick-button img,:host([data-vaulted-redesign="active"]) .vrd-quick-button svg{width:17px;height:17px}:host([data-vaulted-redesign="active"]) .vrd-bottom-credit{font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-settings{height:30px;padding:0 8px;font-size:10px}}
+      @media(max-width:1000px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(6,56px);gap:10px 8px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut{width:56px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon{width:56px;height:56px}}
+      @media(max-width:700px){:host([data-vaulted-redesign="active"]) .vrd-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2px;padding:0 4px}:host([data-vaulted-redesign="active"]) .vrd-bottom-nav{gap:0}:host([data-vaulted-redesign="active"]) .vrd-nav-button{flex-basis:42px;font-size:8px}:host([data-vaulted-redesign="active"]) .vrd-bottom-credit{font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(4,56px);gap:10px 8px}}
       @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:82px 0 50px!important}:host([data-vaulted-redesign="active"]) .vaulted-redesign{grid-template-rows:36px 46px minmax(0,1fr) 50px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{padding:0 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}}
     `;
     root.append(style);
@@ -146,61 +134,32 @@
     if (splitControl) toolbar.append(makeButton(splitControl, "Split view", "vrd-button"));
     const bottomBar = document.createElement("div");
     bottomBar.className = "vrd-bottom";
-    const quickAccess = document.createElement("div");
-    quickAccess.className = "vrd-quick-access";
-    const quickLabel = document.createElement("span");
-    quickLabel.className = "vrd-quick-label";
-    quickLabel.textContent = "Quick access";
-    const quickList = document.createElement("div");
-    quickList.className = "vrd-quick-list";
-    const quickApps = [
-      { label: "YouTube", url: "https://www.youtube.com", icon: "./assets/app-icons/youtube.svg" },
-      { label: "TikTok", url: "https://www.tiktok.com", icon: "./assets/app-icons/tiktok-color.svg" },
-      { label: "GeForce Now", url: "https://play.geforcenow.com", icon: "./assets/app-icons/geforcenow.png" },
-      { label: "Kick", url: "https://kick.com", mark: '<span style="font:900 17px/1 system-ui,sans-serif;color:#53fc18">K</span>' },
-      { label: "Twitch", url: "https://www.twitch.tv", mark: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="#9146ff"><path d="M4 3h18v13l-5 5h-4l-3 3H7v-3H3V6zm2 2v14h4v3l3-3h4l3-3V5zm5 3h2v6h-2zm5 0h2v6h-2z"/></svg>' },
-      { label: "Snapchat", url: "https://www.snapchat.com", icon: "./assets/app-icons/snapchat.svg" },
-      { label: "Instagram", url: "https://www.instagram.com", mark: '<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="vrd-ig" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb000"/><stop offset=".5" stop-color="#ff315e"/><stop offset="1" stop-color="#a32bff"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#vrd-ig)"/><rect x="6" y="6" width="12" height="12" rx="4" fill="none" stroke="white" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="white" stroke-width="1.8"/><circle cx="17" cy="7" r="1.2" fill="white"/></svg>' },
-      { label: "Discord", url: "https://discord.com/app", icon: "./assets/app-icons/discord.svg" },
-    ];
-    for (const appLink of quickApps) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "vrd-quick-button";
-      button.title = appLink.label;
-      button.setAttribute("aria-label", appLink.label);
-      if (appLink.icon) {
-        const icon = document.createElement("img");
-        icon.src = appLink.icon;
-        icon.alt = "";
-        button.append(icon);
-      } else button.innerHTML = appLink.mark;
-      button.addEventListener("click", () => {
-        const original = [...sourceNav.querySelectorAll(".vaulted-side-shortcuts > button")]
-          .find((item) => item.getAttribute("aria-label") === `Open ${appLink.label}`);
-        if (original) original.click();
-        else { addressInput.value = appLink.url; submitAddress(); }
-      });
-      quickList.append(button);
-    }
-    quickAccess.append(quickLabel, quickList);
+    const emptyLeft = document.createElement("div");
+    emptyLeft.setAttribute("aria-hidden", "true");
     const credit = document.createElement("span");
     credit.className = "vrd-bottom-credit";
     credit.textContent = "Site made by Xander Cruz <3";
-    const settingsOriginal = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")]
-      .find((item) => (item.querySelector("span")?.textContent || item.getAttribute("aria-label") || item.title).trim().toLowerCase() === "settings");
-    const settingsButton = document.createElement("button");
-    settingsButton.type = "button";
-    settingsButton.className = "vrd-settings";
-    settingsButton.title = "Settings";
-    settingsButton.setAttribute("aria-label", "Settings");
-    const settingsIcon = settingsOriginal?.querySelector("svg,img");
-    if (settingsIcon) settingsButton.append(settingsIcon.cloneNode(true));
-    const settingsText = document.createElement("span");
-    settingsText.textContent = "Settings";
-    settingsButton.append(settingsText);
-    settingsButton.addEventListener("click", () => settingsOriginal?.click());
-    bottomBar.append(quickAccess, credit, settingsButton);
+    const bottomNav = document.createElement("nav");
+    bottomNav.className = "vrd-bottom-nav";
+    bottomNav.setAttribute("aria-label", "Vaulted features");
+    const featureButtons = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")];
+    for (const original of featureButtons) {
+      const label = (original.querySelector("span")?.textContent || original.getAttribute("aria-label") || original.title).trim();
+      if (!label) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "vrd-nav-button";
+      button.title = label;
+      button.setAttribute("aria-label", label);
+      const icon = original.querySelector("svg,img");
+      if (icon) button.append(icon.cloneNode(true));
+      const text = document.createElement("span");
+      text.textContent = label;
+      button.append(text);
+      button.addEventListener("click", () => original.click());
+      bottomNav.append(button);
+    }
+    bottomBar.append(emptyLeft, credit, bottomNav);
     layer.append(tabBar, toolbar, bottomBar);
     root.append(layer);
 
@@ -214,6 +173,56 @@
       if (icon) button.append(icon.cloneNode(true)); else button.textContent = label;
       button.addEventListener("click", () => original.click());
       return button;
+    }
+
+    function ensureHomeShortcuts() {
+      const home = pageColumn.querySelector(".home-page");
+      const search = home?.querySelector(".home-search");
+      if (!home || !search || home.querySelector(":scope > .vrd-home-shortcuts")) return;
+      const shortcuts = document.createElement("div");
+      shortcuts.className = "vrd-home-shortcuts";
+      shortcuts.setAttribute("aria-label", "Favorite sites and apps");
+      const entries = [
+        { label: "YouTube", url: "https://www.youtube.com", icon: "./assets/app-icons/youtube.svg" },
+        { label: "TikTok", url: "https://www.tiktok.com", icon: "./assets/app-icons/tiktok-color.svg" },
+        { label: "GeForce Now", url: "https://play.geforcenow.com", icon: "./assets/app-icons/geforcenow.png" },
+        { label: "Roblox [opmBlox]", url: "https://nowgg.fun/apps/a/19900/b.html", icon: "./assets/media/games/truffled/roblox-a40f9aa8.webp" },
+        { label: "Roblox [BACKUP]", url: "https://websitesball.com/", icon: "./assets/media/games/roblox.webp" },
+        { label: "Geometry Dash", url: "https://truffled.lol/games/geo/index.html", icon: "./assets/media/games/truffled/gd-f8e1c4d3.webp" },
+        { label: "Kick", url: "https://kick.com", mark: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="#101311"/><path d="M11 10h8v7l6-7h7l-8 10 8 10h-7l-6-7v7h-8z" fill="#53fc18"/></svg>' },
+        { label: "Twitch", url: "https://www.twitch.tv", mark: '<svg viewBox="0 0 40 40" aria-hidden="true" fill="#9146ff"><path d="M8 5h29v21l-8 8h-7l-5 5h-6v-5H5V10zm4 4v21h7v5l5-5h5l4-4V9zm7 5h3v8h-3zm8 0h3v8h-3z"/></svg>' },
+        { label: "Snapchat", url: "https://www.snapchat.com", icon: "./assets/app-icons/snapchat.svg" },
+        { label: "Instagram", url: "https://www.instagram.com", mark: '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="vrd-ig-home" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb000"/><stop offset=".5" stop-color="#ff315e"/><stop offset="1" stop-color="#a32bff"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="9" fill="url(#vrd-ig-home)"/><rect x="9" y="9" width="22" height="22" rx="7" fill="none" stroke="white" stroke-width="2.5"/><circle cx="20" cy="20" r="5" fill="none" stroke="white" stroke-width="2.5"/><circle cx="28" cy="12" r="1.8" fill="white"/></svg>' },
+        { label: "Discord", url: "https://discord.com/app", icon: "./assets/app-icons/discord.svg" },
+        { label: "Music", url: "https://open.spotify.com", icon: "./assets/app-icons/spotify.svg" },
+      ];
+      for (const entry of entries) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "vrd-home-shortcut";
+        button.title = entry.label;
+        button.setAttribute("aria-label", entry.label);
+        const iconBox = document.createElement("span");
+        iconBox.className = "vrd-home-shortcut-icon";
+        if (entry.icon) {
+          const icon = document.createElement("img");
+          icon.src = entry.icon;
+          icon.alt = "";
+          iconBox.append(icon);
+        } else iconBox.innerHTML = entry.mark;
+        const label = document.createElement("span");
+        label.className = "vrd-home-shortcut-label";
+        label.textContent = entry.label;
+        button.append(iconBox, label);
+        button.addEventListener("click", () => {
+          const original = [...sourceNav.querySelectorAll(".vaulted-side-shortcuts > button")]
+            .find((item) => item.getAttribute("aria-label") === `Open ${entry.label}`);
+          if (original) original.click();
+          else { addressInput.value = entry.url; submitAddress(); }
+        });
+        shortcuts.append(button);
+      }
+      search.insertAdjacentElement("afterend", shortcuts);
     }
 
     function syncTabs() {
@@ -330,6 +339,7 @@
       setImportant(currentHome, "height", "100%");
       setImportant(currentHome, "min-height", "0");
       setImportant(currentHome, "overflow", "hidden");
+      ensureHomeShortcuts();
       syncTabs();
     };
 
