@@ -39,22 +39,25 @@
       :host([data-vaulted-redesign="active"]) .vaulted-page-inset .home-page { position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important; }
       :host([data-vaulted-redesign="active"]) .vaulted-redesign { position:fixed!important;inset:0!important;z-index:1000!important;display:grid!important;grid-template-rows:40px 50px minmax(0,1fr)!important;pointer-events:none!important;color:var(--bright-text,#f4f5f8);font:500 13px/1.2 Inter,ui-sans-serif,system-ui,sans-serif; }
       :host([data-vaulted-redesign="active"]) .vrd-tabs,:host([data-vaulted-redesign="active"]) .vrd-toolbar { display:flex;align-items:center;gap:8px;min-width:0;padding:0 12px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 58%,transparent);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);pointer-events:auto; }
-      :host([data-vaulted-redesign="active"]) .vrd-tabs { gap:6px;padding-left:10px; }
-      :host([data-vaulted-redesign="active"]) .vrd-tablist { display:flex;flex-flow:row nowrap;align-items:center;gap:8px;flex:1;min-width:0;height:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none; }
-      :host([data-vaulted-redesign="active"]) .vrd-tab { position:relative;display:grid;place-items:center;flex:0 0 34px;width:34px;min-width:34px;height:34px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 13%,transparent);border-radius:50%;background:color-mix(in srgb,var(--bg-2-base,#29313a) 55%,transparent);color:inherit; }
-      :host([data-vaulted-redesign="active"]) .vrd-tab[aria-selected="true"] { background:color-mix(in srgb,var(--accent,#67c9c1) 24%,var(--bg-2-base,#29313a));border-color:var(--accent,#67c9c1);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#67c9c1) 20%,transparent); }
-      :host([data-vaulted-redesign="active"]) .vrd-tab-main { display:grid;place-items:center;width:100%;height:100%;min-width:0;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;font:inherit; }
+      :host([data-vaulted-redesign="active"]) .vrd-tabs { gap:4px;padding:0 10px; }
+      :host([data-vaulted-redesign="active"]) .vrd-tablist { display:flex;flex-flow:row nowrap;align-items:center;gap:2px;flex:0 1 auto;min-width:0;max-width:calc(100% - 38px);height:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none; }
+      :host([data-vaulted-redesign="active"]) .vrd-tab { position:relative;display:flex;align-items:center;flex:0 1 220px;width:220px;min-width:112px;max-width:220px;height:36px;border:1px solid transparent;border-bottom-color:transparent;border-radius:12px 12px 0 0;background:transparent;color:inherit; }
+      :host([data-vaulted-redesign="active"]) .vrd-tab[aria-selected="true"] { background:color-mix(in srgb,var(--bg-2-base,#29313a) 78%,transparent);border-color:color-mix(in srgb,var(--bright-text,#fff) 11%,transparent);border-bottom-color:transparent; }
+      :host([data-vaulted-redesign="active"]) .vrd-tab-main { display:flex;align-items:center;gap:9px;flex:1;min-width:0;width:100%;height:100%;padding:0 10px;border:0;border-radius:12px 0 0 0;background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit; }
       :host([data-vaulted-redesign="active"]) .vrd-tab,:host([data-vaulted-redesign="active"]) .vrd-tab-main,:host([data-vaulted-redesign="active"]) .vrd-tab-close { transition:none!important;animation:none!important;transform:none!important; }
       :host([data-vaulted-redesign="active"]) .vrd-tab:hover,:host([data-vaulted-redesign="active"]) .vrd-tab-main:hover { transform:none!important;box-shadow:none!important; }
-      :host([data-vaulted-redesign="active"]) .vrd-tab-label { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
-      :host([data-vaulted-redesign="active"]) .vrd-tab-main img,:host([data-vaulted-redesign="active"]) .vrd-tab-main .vaulted-sidebar-tab-favicon { width:16px;height:16px;flex:none;object-fit:contain; }
-      :host([data-vaulted-redesign="active"]) .vrd-tab-close { position:absolute;top:-3px;right:-3px;display:none;place-items:center;width:14px;height:14px;padding:0;border:1px solid var(--bg-1-base,#10141b);border-radius:50%;background:var(--bg-2-base,#29313a);color:inherit;font:700 11px/1 system-ui,sans-serif;cursor:pointer; }
-      :host([data-vaulted-redesign="active"]) .vrd-tab:hover .vrd-tab-close,:host([data-vaulted-redesign="active"]) .vrd-tab:focus-within .vrd-tab-close { display:grid; }
+      :host([data-vaulted-redesign="active"]) .vrd-tab-label { display:block;min-width:0;overflow:hidden;color:inherit;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:550; }
+      :host([data-vaulted-redesign="active"]) .vrd-tab-main img,:host([data-vaulted-redesign="active"]) .vrd-tab-main svg,:host([data-vaulted-redesign="active"]) .vrd-tab-main .vaulted-sidebar-tab-favicon { width:14px;height:14px;flex:none;object-fit:contain; }
+      :host([data-vaulted-redesign="active"]) .vrd-tab-close { display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;margin-right:5px;padding:0;border:0;border-radius:7px;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 65%,transparent);font:500 15px/1 system-ui,sans-serif;cursor:pointer; }
+      :host([data-vaulted-redesign="active"]) .vrd-tab-close:hover { background:color-mix(in srgb,var(--bright-text,#fff) 10%,transparent);color:var(--bright-text,#fff); }
       :host([data-vaulted-redesign="active"]) .vrd-button,:host([data-vaulted-redesign="active"]) .vrd-new-tab { display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none;height:32px;padding:0 11px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;cursor:pointer; }
-      :host([data-vaulted-redesign="active"]) .vrd-new-tab { height:28px;border-radius:999px;background:var(--accent,#67c9c1);color:var(--bg-1-base,#10141b);font-weight:700; }
+      :host([data-vaulted-redesign="active"]) .vrd-new-tab { width:30px;height:30px;padding:0;border-radius:8px;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 75%,transparent);font-size:19px;font-weight:400;line-height:1; }
       :host([data-vaulted-redesign="active"]) .vrd-button:hover,:host([data-vaulted-redesign="active"]) .vrd-new-tab:hover { filter:brightness(1.08); }
+      :host([data-vaulted-redesign="active"]) .vrd-new-tab:hover { background:color-mix(in srgb,var(--bright-text,#fff) 10%,transparent); }
       :host([data-vaulted-redesign="active"]) .vrd-button svg,:host([data-vaulted-redesign="active"]) .vrd-tab svg { width:16px;height:16px;flex:none; }
       :host([data-vaulted-redesign="active"]) .vrd-address { display:flex;align-items:center;flex:1;min-width:80px;height:36px;padding:0 13px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 15%,transparent);border-radius:12px;background:color-mix(in srgb,var(--bg-2-base,#29313a) 62%,transparent); }
+      :host([data-vaulted-redesign="active"]) .vrd-address-lock { display:grid;place-items:center;flex:none;margin-right:9px;color:color-mix(in srgb,var(--bright-text,#fff) 55%,transparent); }
+      :host([data-vaulted-redesign="active"]) .vrd-address-lock svg { width:13px;height:13px; }
       :host([data-vaulted-redesign="active"]) .vrd-address input { width:100%;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:inherit; }
       :host([data-vaulted-redesign="active"]) .vrd-address:focus-within { border-color:var(--accent,#67c9c1); }
       :host([data-vaulted-redesign="active"]) .vrd-page-space { pointer-events:none; }
@@ -91,7 +94,9 @@
     const newTab = document.createElement("button");
     newTab.type = "button";
     newTab.className = "vrd-new-tab";
-    newTab.textContent = "+ New tab";
+    newTab.textContent = "+";
+    newTab.title = "New tab";
+    newTab.setAttribute("aria-label", "New tab");
     newTab.addEventListener("click", () => sourceNewTab?.click());
     tabBar.append(newTab);
 
@@ -104,10 +109,12 @@
       const original = sourceToolbar.querySelector(`[aria-label="${ariaLabel}"]`);
       if (original) toolbar.append(makeButton(original, title, "vrd-button"));
     }
-    const homeControl = sourceToolbar.querySelector(".vaulted-toolbar-home");
-    if (homeControl) toolbar.append(makeButton(homeControl, "Home", "vrd-button"));
     const address = document.createElement("label");
     address.className = "vrd-address";
+    const addressLock = document.createElement("span");
+    addressLock.className = "vrd-address-lock";
+    addressLock.setAttribute("aria-hidden", "true");
+    addressLock.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
     const addressInput = document.createElement("input");
     addressInput.type = "text";
     addressInput.autocomplete = "off";
@@ -115,7 +122,7 @@
     addressInput.setAttribute("aria-label", "Search or enter URL");
     addressInput.placeholder = "Search or enter URL";
     addressInput.value = sourceInput?.value || "";
-    address.append(addressInput);
+    address.append(addressLock, addressInput);
     toolbar.append(address);
     for (const ariaLabel of ["Bookmark this page", "Open in a new window", "Fullscreen"]) {
       const original = sourceToolbar.querySelector(`[aria-label="${ariaLabel}"]`);
@@ -140,12 +147,7 @@
 
     function syncTabs() {
       const liveTabs = [...sourceTabs.querySelectorAll(":scope > .vaulted-sidebar-tab")];
-      const visibleTabs = liveTabs.filter((tab) => {
-        const title = tab.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
-        const mainButton = tab.querySelector(":scope > button:first-child");
-        const isBuiltInHome = title === "Home" && Boolean(mainButton?.querySelector("svg")) && !mainButton?.querySelector("img");
-        return !isBuiltInHome;
-      });
+      const visibleTabs = liveTabs;
       const signature = visibleTabs.map((tab) => `${tab.dataset.tabId}:${tab.querySelector(".vaulted-sidebar-tab-title")?.textContent}:${tab.getAttribute("aria-selected")}`).join("|");
       if (tabList.dataset.signature === signature) return;
       tabList.dataset.signature = signature;
@@ -153,7 +155,10 @@
       for (const tab of visibleTabs) {
         const sourceMain = tab.querySelector(":scope > button:first-child");
         const sourceClose = tab.querySelector(":scope > .vaulted-sidebar-tab-close");
-        const title = tab.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim() || "Tab";
+        const sourceTitle = tab.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim() || "Tab";
+        const sourceIcon = sourceMain?.querySelector("svg,img");
+        const isBuiltInHome = sourceTitle === "Home" && Boolean(sourceIcon?.tagName.toLowerCase() === "svg");
+        const title = isBuiltInHome ? "New Tab" : sourceTitle;
         const item = document.createElement("div");
         item.className = "vrd-tab";
         item.setAttribute("aria-selected", tab.getAttribute("aria-selected") === "true" ? "true" : "false");
