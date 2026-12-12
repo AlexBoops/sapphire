@@ -189,15 +189,11 @@
         { label: "YouTube", url: "https://www.youtube.com", icon: "./assets/app-icons/youtube.svg" },
         { label: "TikTok", url: "https://www.tiktok.com", icon: "./assets/app-icons/tiktok-color.svg" },
         { label: "GeForce Now", url: "https://play.geforcenow.com", icon: "./assets/app-icons/geforcenow.png" },
-        { label: "Roblox [opmBlox]", url: "https://nowgg.fun/apps/a/19900/b.html", icon: "./assets/media/games/truffled/roblox-a40f9aa8.webp" },
-        { label: "Roblox [BACKUP]", url: "https://websitesball.com/", icon: "./assets/media/games/roblox.webp" },
-        { label: "Geometry Dash", url: "https://truffled.lol/games/geo/index.html", icon: "./assets/media/games/truffled/gd-f8e1c4d3.webp" },
         { label: "Kick", url: "https://kick.com", mark: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="8" fill="#101311"/><path d="M11 10h8v7l6-7h7l-8 10 8 10h-7l-6-7v7h-8z" fill="#53fc18"/></svg>' },
         { label: "Twitch", url: "https://www.twitch.tv", mark: '<svg viewBox="0 0 40 40" aria-hidden="true" fill="#9146ff"><path d="M8 5h29v21l-8 8h-7l-5 5h-6v-5H5V10zm4 4v21h7v5l5-5h5l4-4V9zm7 5h3v8h-3zm8 0h3v8h-3z"/></svg>' },
         { label: "Snapchat", url: "https://www.snapchat.com", icon: "./assets/app-icons/snapchat.svg" },
         { label: "Instagram", url: "https://www.instagram.com", mark: '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="vrd-ig-home" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb000"/><stop offset=".5" stop-color="#ff315e"/><stop offset="1" stop-color="#a32bff"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="9" fill="url(#vrd-ig-home)"/><rect x="9" y="9" width="22" height="22" rx="7" fill="none" stroke="white" stroke-width="2.5"/><circle cx="20" cy="20" r="5" fill="none" stroke="white" stroke-width="2.5"/><circle cx="28" cy="12" r="1.8" fill="white"/></svg>' },
         { label: "Discord", url: "https://discord.com/app", icon: "./assets/app-icons/discord.svg" },
-        { label: "Music", url: "https://open.spotify.com", icon: "./assets/app-icons/spotify.svg" },
       ];
       for (const entry of entries) {
         const button = document.createElement("button");
