@@ -178,7 +178,10 @@
     function ensureHomeShortcuts() {
       const home = pageColumn.querySelector(".home-page");
       const search = home?.querySelector(".home-search");
-      if (!home || !search || home.querySelector(":scope > .vrd-home-shortcuts")) return;
+      // The grid is inserted beside .home-search inside .home-hero, not as a
+      // direct child of .home-page. Check the whole home subtree to keep the
+      // mutation observer from reinserting it indefinitely.
+      if (!home || !search || home.querySelector(".vrd-home-shortcuts")) return;
       const shortcuts = document.createElement("div");
       shortcuts.className = "vrd-home-shortcuts";
       shortcuts.setAttribute("aria-label", "Favorite sites and apps");
