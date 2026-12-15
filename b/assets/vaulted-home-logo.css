@@ -3018,3 +3018,10 @@
 .vault-games-library.games-page .vault-games-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,140px),1fr)) !important; gap: 14px !important; }
 .vault-games-library.games-page .vault-game-motion-wrapper,
 .vault-games-library.games-page .vault-game-card { aspect-ratio: 1 !important; }
+
+
+/* Home layout: greeting, transparent search, then site shortcuts. */
+:host(.vaulted-home-active) .home-page .home-greeting { display:block!important;grid-column:1!important;grid-row:2!important;justify-self:center!important;align-self:start!important;margin:12px auto 0!important;opacity:1!important;visibility:visible!important; }
+:host(.vaulted-home-active) .home-page .home-search { grid-column:1!important;grid-row:3!important;margin:20px auto 0!important;background:color-mix(in srgb,var(--bg-base) 9%,transparent)!important;border-color:color-mix(in srgb,var(--bright-text) 18%,transparent)!important;box-shadow:0 5px 18px #0002!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important; }
+:host(.vaulted-home-active) .home-page .home-search .sb-input { background:transparent!important; }
+:host(.vaulted-home-active) .home-page .home-hero .vrd-home-shortcuts { display:grid!important;grid-column:1!important;grid-row:4!important;justify-self:center!important;margin:14px auto 0!important; }
