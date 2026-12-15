@@ -199,17 +199,26 @@
         || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
       const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || appAccent || resolveAccent(settings));
       const homeWordmark = shadow.querySelector(".home-page .home-title-text");
-      if (homeWordmark && activeAccent) { homeWordmark.style.setProperty("background-image", `linear-gradient(180deg,color-mix(in srgb,var(--bright-text,#fff) 68%,${activeAccent} 32%),color-mix(in srgb,${activeAccent} 78%,#18251d 22%))`, "important"); homeWordmark.style.setProperty("background-clip", "text", "important"); homeWordmark.style.setProperty("-webkit-background-clip", "text", "important"); homeWordmark.style.setProperty("color", "transparent", "important"); homeWordmark.style.setProperty("-webkit-text-fill-color", "transparent", "important"); }
+      const homeTitle = shadow.querySelector(".home-page .home-title");
+      const homeGreeting = shadow.querySelector(".home-page .home-greeting");
+      const homeHero = shadow.querySelector(".home-page .home-hero");
+      if (homeWordmark && activeAccent) {
+        homeWordmark.style.setProperty("background-image", `linear-gradient(180deg,color-mix(in srgb,white 24%,${activeAccent}),${activeAccent})`, "important");
+        for (const [property, value] of [["background-clip","text"],["-webkit-background-clip","text"],["color","transparent"],["-webkit-text-fill-color","transparent"],["filter","none"],["text-shadow","none"]]) homeWordmark.style.setProperty(property, value, "important");
+      }
+      if (homeHero) for (const [property,value] of [["left","0"],["width","100%"],["justify-items","center"]]) homeHero.style.setProperty(property,value,"important");
+      if (homeTitle) for (const [property,value] of [["position","relative"],["left","0"],["width","100%"],["display","flex"],["justify-content","center"],["align-items","center"],["margin","0"],["padding","0"],["line-height","1"],["text-align","center"]]) homeTitle.style.setProperty(property,value,"important");
+      if (homeGreeting) for (const [property,value] of [["grid-row","2"],["margin","24px auto 0"],["width","fit-content"],["justify-self","center"],["text-align","center"],["translate","none"],["transform","none"]]) homeGreeting.style.setProperty(property,value,"important");
       let accentRules = shadow.querySelector("style[data-vaulted-theme-accent]");
       if (!accentRules) {
         accentRules = document.createElement("style");
         accentRules.setAttribute("data-vaulted-theme-accent", "");
       }
       const accentCss = `${activeAccent ? `:host,:host(.vaulted-home-active){--accent:${activeAccent}!important;--accent-2:color-mix(in srgb,${activeAccent} 72%,black)!important;--accent-glow:color-mix(in srgb,${activeAccent} 32%,transparent)!important;--border:color-mix(in srgb,${activeAccent} 19%,transparent)!important;--border-2:color-mix(in srgb,${activeAccent} 14%,transparent)!important}` : ""}
-        :host(.vaulted-home-active) .home-page .home-hero{position:relative!important;left:calc((100vw - 100%)/2)!important}
+        :host(.vaulted-home-active) .home-page .home-hero{position:relative!important;left:0!important;width:100%!important;transform:none!important;justify-items:center!important}
         :host(.vaulted-home-active) .home-page .home-title{width:100%!important;display:flex!important;justify-content:center!important}
         :host(.vaulted-home-active) .home-page .home-title-text{display:inline-block!important;translate:0 0!important;animation:none!important}
-        :host(.vaulted-home-active) .home-page .home-greeting{translate:0 0!important;margin-top:12px!important;line-height:1.4!important}`;
+        :host(.vaulted-home-active) .home-page .home-greeting{translate:none!important;transform:none!important;margin-top:24px!important;line-height:1.4!important;justify-self:center!important;text-align:center!important}`;
       if (accentRules.textContent !== accentCss) accentRules.textContent = accentCss;
       if (accentRules !== shadow.lastElementChild) shadow.append(accentRules);
       bindHomeFeatureRefresh();
@@ -227,7 +236,16 @@
       || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
     const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || appAccent || resolveAccent(settings));
     const homeWordmark = shadow.querySelector(".home-page .home-title-text");
-    if (homeWordmark && activeAccent) { homeWordmark.style.setProperty("background-image", `linear-gradient(180deg,color-mix(in srgb,var(--bright-text,#fff) 68%,${activeAccent} 32%),color-mix(in srgb,${activeAccent} 78%,#18251d 22%))`, "important"); homeWordmark.style.setProperty("background-clip", "text", "important"); homeWordmark.style.setProperty("-webkit-background-clip", "text", "important"); homeWordmark.style.setProperty("color", "transparent", "important"); homeWordmark.style.setProperty("-webkit-text-fill-color", "transparent", "important"); }
+    const homeTitle = shadow.querySelector(".home-page .home-title");
+    const homeGreeting = shadow.querySelector(".home-page .home-greeting");
+    const homeHero = shadow.querySelector(".home-page .home-hero");
+    if (homeWordmark && activeAccent) {
+      homeWordmark.style.setProperty("background-image", `linear-gradient(180deg,color-mix(in srgb,white 24%,${activeAccent}),${activeAccent})`, "important");
+      for (const [property, value] of [["background-clip","text"],["-webkit-background-clip","text"],["color","transparent"],["-webkit-text-fill-color","transparent"],["filter","none"],["text-shadow","none"]]) homeWordmark.style.setProperty(property, value, "important");
+    }
+    if (homeHero) for (const [property,value] of [["left","0"],["width","100%"],["justify-items","center"]]) homeHero.style.setProperty(property,value,"important");
+    if (homeTitle) for (const [property,value] of [["position","relative"],["left","0"],["width","100%"],["display","flex"],["justify-content","center"],["align-items","center"],["margin","0"],["padding","0"],["line-height","1"],["text-align","center"]]) homeTitle.style.setProperty(property,value,"important");
+    if (homeGreeting) for (const [property,value] of [["grid-row","2"],["margin","24px auto 0"],["width","fit-content"],["justify-self","center"],["text-align","center"],["translate","none"],["transform","none"]]) homeGreeting.style.setProperty(property,value,"important");
     let accentRules = shadow.querySelector("style[data-vaulted-theme-accent]");
     if (!accentRules) {
       accentRules = document.createElement("style");
@@ -235,10 +253,10 @@
     }
     if (accentRules !== shadow.lastElementChild) shadow.append(accentRules);
     const accentCss = `${activeAccent ? `:host,:host(.vaulted-home-active){--accent:${activeAccent}!important;--accent-2:color-mix(in srgb,${activeAccent} 72%,black)!important;--accent-glow:color-mix(in srgb,${activeAccent} 32%,transparent)!important;--border:color-mix(in srgb,${activeAccent} 19%,transparent)!important;--border-2:color-mix(in srgb,${activeAccent} 14%,transparent)!important}` : ""}
-      :host(.vaulted-home-active) .home-page .home-hero{position:relative!important;left:calc((100vw - 100%)/2)!important}
+      :host(.vaulted-home-active) .home-page .home-hero{position:relative!important;left:0!important;width:100%!important;transform:none!important;justify-items:center!important}
       :host(.vaulted-home-active) .home-page .home-title{width:100%!important;display:flex!important;justify-content:center!important}
       :host(.vaulted-home-active) .home-page .home-title-text{display:inline-block!important;translate:0 0!important;animation:none!important}
-        :host(.vaulted-home-active) .home-page .home-greeting{translate:0 0!important;margin-top:12px!important;line-height:1.4!important}`;
+        :host(.vaulted-home-active) .home-page .home-greeting{translate:none!important;transform:none!important;margin-top:24px!important;line-height:1.4!important;justify-self:center!important;text-align:center!important}`;
     if (accentRules.textContent !== accentCss) accentRules.textContent = accentCss;
     const glassHost = sidebar.querySelector(":scope > .vaulted-reactbits-glass-host");
     if (glassHost) { window.VaultedReactBitsSurfaces?.unmount?.(glassHost); glassHost.remove(); }
