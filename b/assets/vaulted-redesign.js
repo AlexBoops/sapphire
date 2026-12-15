@@ -28,7 +28,8 @@
     const style = document.createElement("style");
     style.dataset.vaultedRedesign = "styles";
     style.textContent = `
-      :host([data-vaulted-redesign="active"]) > .glass-shell.vaulted-topnav-shell { position:fixed!important;inset:0!important;display:block!important;width:100vw!important;height:100dvh!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;background:transparent!important; }
+       :host([data-vaulted-redesign="active"]) > .glass-shell.vaulted-topnav-shell { position:fixed!important;inset:0!important;display:block!important;width:100vw!important;height:100dvh!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;background:transparent!important; }
+       :host([data-vaulted-redesign="active"]) > .glass-shell.vaulted-topnav-shell::before,:host([data-vaulted-redesign="active"]) > .glass-shell.vaulted-topnav-shell::after { content:none!important;display:none!important;background:none!important; }
       :host([data-vaulted-redesign="active"]) .vaulted-shell-wallpaper { position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important; }
       :host([data-vaulted-redesign="active"]) .vaulted-home-scene { position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important; }
       :host([data-vaulted-redesign="active"]) .vaulted-topnav,:host([data-vaulted-redesign="active"]) .vaulted-browser-toolbar,:host([data-vaulted-redesign="active"]) .vaulted-sidebar-collapse { display:none!important; }
@@ -63,7 +64,7 @@
       :host([data-vaulted-redesign="active"]) .vrd-address input::placeholder { color:color-mix(in srgb,var(--bright-text,#fff) 48%,transparent);opacity:1; }
       :host([data-vaulted-redesign="active"]) .vrd-address:focus-within { border-color:color-mix(in srgb,#9db5e8 45%,var(--accent,#67c9c1) 55%);background:color-mix(in srgb,#1b2942 92%,var(--bg-2-base,#29313a) 8%); }
       :host([data-vaulted-redesign="active"]) .vrd-page-space { pointer-events:none; }
-      :host([data-vaulted-redesign="active"]) .vrd-site-nav { position:absolute;top:50px;left:50%;z-index:15;display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:150px;height:38px;padding:6px 12px;overflow:hidden;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent);box-shadow:0 8px 24px #0004;backdrop-filter:blur(22px) saturate(1.22);-webkit-backdrop-filter:blur(22px) saturate(1.22);pointer-events:auto;transition:width .42s cubic-bezier(.22,.8,.2,1),height .42s cubic-bezier(.22,.8,.2,1),gap .3s cubic-bezier(.22,.8,.2,1),padding .42s cubic-bezier(.22,.8,.2,1),border-radius .42s cubic-bezier(.22,.8,.2,1),box-shadow .42s cubic-bezier(.22,.8,.2,1); }
+       :host([data-vaulted-redesign="active"]) .vrd-site-nav { position:absolute;top:8px;left:50%;z-index:15;display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:150px;height:38px;padding:6px 12px;overflow:hidden;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent);box-shadow:0 8px 24px #0004;backdrop-filter:blur(22px) saturate(1.22);-webkit-backdrop-filter:blur(22px) saturate(1.22);pointer-events:auto;transition:width .48s cubic-bezier(.22,.8,.2,1),height .48s cubic-bezier(.22,.8,.2,1),gap .38s cubic-bezier(.22,.8,.2,1),padding .48s cubic-bezier(.22,.8,.2,1),border-radius .48s cubic-bezier(.22,.8,.2,1),box-shadow .48s cubic-bezier(.22,.8,.2,1),top .48s cubic-bezier(.22,.8,.2,1);will-change:width,height; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded { gap:5px;width:min(560px,calc(100vw - 24px));height:116px;padding:10px 14px 12px;border-radius:25px;box-shadow:0 16px 40px #0005; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { display:flex;align-items:center;justify-content:space-between;flex:none;width:100%;min-height:24px;padding:0 3px 2px;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand { display:flex;align-items:center;gap:8px;min-width:0;color:var(--bright-text,#fff); }
@@ -85,13 +86,32 @@
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcut:hover .vrd-home-shortcut-icon { border-color:color-mix(in srgb,var(--accent,#67c9c1) 48%,var(--bright-text,#fff) 10%);background:linear-gradient(145deg,color-mix(in srgb,var(--bg-2-base,#24334a) 96%,transparent),color-mix(in srgb,var(--bg-1-base,#10141b) 94%,transparent));box-shadow:inset 0 1px color-mix(in srgb,var(--bright-text,#fff) 12%,transparent),0 7px 18px #0004; }
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon img,:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon svg { display:block;width:34px;height:34px;object-fit:contain; }
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcut-label { display:block;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+       :host([data-vaulted-redesign="active"]) .games-page.vault-games-library { box-sizing:border-box!important;width:min(calc(100% - 48px),80rem)!important;max-width:80rem!important;margin-inline:auto!important; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-backdrop { position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:22px;background:#05091299;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto;opacity:0;animation:vrd-settings-in .2s ease-out forwards; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-panel { display:flex;flex-direction:column;width:min(680px,calc(100vw - 32px));max-height:min(760px,calc(100dvh - 40px));overflow:hidden;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 14%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 96%,transparent);color:var(--bright-text,#f4f5f8);box-shadow:0 28px 90px #0009;transform:translateY(12px) scale(.98);animation:vrd-settings-panel-in .34s cubic-bezier(.2,.8,.2,1) forwards; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-head { display:flex;align-items:center;justify-content:space-between;padding:19px 22px 14px;border-bottom:1px solid color-mix(in srgb,var(--bright-text,#fff) 10%,transparent); }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-title { margin:0;font-size:18px;font-weight:650; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-close { display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:inherit;font-size:22px;cursor:pointer; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-close:hover,:host([data-vaulted-redesign="active"]) .vrd-settings-tab:hover { background:color-mix(in srgb,var(--bright-text,#fff) 9%,transparent); }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-tabrow { display:flex;gap:8px;padding:12px 22px 0; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-tab { padding:9px 14px;border:0;border-radius:10px;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 68%,transparent);font:550 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-tab[aria-selected="true"] { background:color-mix(in srgb,var(--accent,#67c9c1) 20%,transparent);color:var(--bright-text,#fff); }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-content { overflow:auto;padding:20px 22px 24px; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-row { display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--bright-text,#fff) 8%,transparent); }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-row:last-child { border-bottom:0; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-label { font-size:13px;font-weight:550; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-hint { margin-top:4px;color:color-mix(in srgb,var(--bright-text,#fff) 55%,transparent);font-size:11px; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-control { box-sizing:border-box;min-width:180px;max-width:58%;height:36px;padding:0 10px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 16%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg-2-base,#29313a) 90%,transparent);color:inherit;font:500 12px Inter,ui-sans-serif,system-ui,sans-serif; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-control[type="range"] { min-width:120px;padding:0;border:0;background:transparent;accent-color:var(--accent,#67c9c1); }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-upload { flex:none;height:36px;padding:0 13px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 15%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg-2-base,#29313a) 90%,transparent);color:inherit;font:550 12px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer; }
+       @keyframes vrd-settings-in { to { opacity:1 } } @keyframes vrd-settings-panel-in { to { transform:translateY(0) scale(1) } }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-credit { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .vaulted-greeting-glass-host { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-greeting { color:#fff!important;background:none!important;background-image:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 5px #0009!important; }
       @media(max-width:1000px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(6,60px);gap:10px 7px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut{width:60px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon{width:54px;height:54px;border-radius:14px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon img,:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon svg{width:30px;height:30px}}
       @media(max-width:700px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(4,56px);gap:10px 8px}}
-      @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:0 0 84px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{bottom:46px;height:38px;padding:1px 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{height:46px;gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-tablist{max-width:calc(100% - 32px)}:host([data-vaulted-redesign="active"]) .vrd-tab{min-width:90px}:host([data-vaulted-redesign="active"]) .vrd-new-tab{width:24px;height:30px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:42px;width:150px;height:38px;padding:6px 10px;border-radius:22px}:host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded{width:calc(100vw - 18px);height:116px;padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}}
+       @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:0 0 84px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{bottom:46px;height:38px;padding:1px 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{height:46px;gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-tablist{max-width:calc(100% - 32px)}:host([data-vaulted-redesign="active"]) .vrd-tab{min-width:90px}:host([data-vaulted-redesign="active"]) .vrd-new-tab{width:24px;height:30px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:6px;width:150px;height:38px;padding:6px 10px;border-radius:22px}:host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded{width:calc(100vw - 18px);height:116px;padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-row{align-items:flex-start;flex-direction:column;gap:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-control{width:100%;max-width:100%}}
     `;
     root.append(style);
     const syncPagePosition = () => {
@@ -154,6 +174,14 @@
     }
     const splitControl = sourceToolbar.querySelector('[aria-label="Split view"]');
     if (splitControl) toolbar.append(makeButton(splitControl, "Split view", "vrd-button"));
+    const settingsToolbarButton = document.createElement("button");
+    settingsToolbarButton.type = "button";
+    settingsToolbarButton.className = "vrd-button";
+    settingsToolbarButton.title = "Settings";
+    settingsToolbarButton.setAttribute("aria-label", "Settings");
+    settingsToolbarButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1) scale(1.08)"/></svg>';
+    settingsToolbarButton.addEventListener("click", openSettings);
+    toolbar.append(settingsToolbarButton);
     const siteNav = document.createElement("section");
     siteNav.className = "vrd-site-nav";
     siteNav.setAttribute("aria-label", "Vaulted navigation");
@@ -204,9 +232,10 @@
       text.textContent = label;
       button.append(text);
       button.addEventListener("click", () => {
-        brandName.textContent = label;
         siteNav.classList.remove("vrd-expanded");
         brandRow.setAttribute("aria-expanded", "false");
+        if (label.toLowerCase() === "settings") { openSettings(); return; }
+        brandName.textContent = label;
         original.click();
       });
       siteLinks.append(button);
@@ -220,6 +249,127 @@
     siteNav.append(brandRow, siteLinks);
     layer.append(tabBar, toolbar, siteNav);
     root.append(layer);
+
+    function openSettings() {
+      if (root.querySelector(":scope > .vrd-settings-backdrop")) return;
+      const backdrop = document.createElement("div");
+      backdrop.className = "vrd-settings-backdrop";
+      backdrop.setAttribute("role", "presentation");
+      const panel = document.createElement("section");
+      panel.className = "vrd-settings-panel";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("aria-label", "Settings");
+      const header = document.createElement("header");
+      header.className = "vrd-settings-head";
+      const heading = document.createElement("h2");
+      heading.className = "vrd-settings-title";
+      heading.textContent = "Settings";
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "vrd-settings-close";
+      close.setAttribute("aria-label", "Close settings");
+      close.textContent = "×";
+      const dismiss = () => { backdrop.remove(); document.removeEventListener("keydown", onKeyDown, true); };
+      const onKeyDown = (event) => { if (event.key === "Escape") dismiss(); };
+      close.addEventListener("click", dismiss);
+      backdrop.addEventListener("click", (event) => { if (event.target === backdrop) dismiss(); });
+      document.addEventListener("keydown", onKeyDown, true);
+      header.append(heading, close);
+      const tabRow = document.createElement("div");
+      tabRow.className = "vrd-settings-tabrow";
+      const appearanceTab = document.createElement("button");
+      appearanceTab.type = "button";
+      appearanceTab.className = "vrd-settings-tab";
+      appearanceTab.setAttribute("role", "tab");
+      appearanceTab.setAttribute("aria-selected", "true");
+      appearanceTab.textContent = "Appearance";
+      tabRow.append(appearanceTab);
+      const content = document.createElement("div");
+      content.className = "vrd-settings-content";
+
+      const readSettings = () => {
+        try { return JSON.parse(localStorage.getItem("cherri_settings") || "{}"); }
+        catch { return {}; }
+      };
+      const row = (labelText, hintText) => {
+        const wrap = document.createElement("div");
+        wrap.className = "vrd-settings-row";
+        const info = document.createElement("div");
+        const label = document.createElement("div");
+        label.className = "vrd-settings-label";
+        label.textContent = labelText;
+        info.append(label);
+        if (hintText) { const hint = document.createElement("div"); hint.className = "vrd-settings-hint"; hint.textContent = hintText; info.append(hint); }
+        wrap.append(info);
+        content.append(wrap);
+        return wrap;
+      };
+      const settings = readSettings();
+      const background = { type: "none", value: "", blur: 0, opacity: 100, ...(settings.background || {}) };
+      const typeRow = row("New tab background", "Choose a solid color or use an image URL/upload.");
+      const typeSelect = document.createElement("select");
+      typeSelect.className = "vrd-settings-control";
+      for (const [value, label] of [["none", "Default"], ["color", "Color"], ["image", "Image"]]) {
+        const option = document.createElement("option"); option.value = value; option.textContent = label; typeSelect.append(option);
+      }
+      typeSelect.value = ["none", "color", "image"].includes(background.type) ? background.type : "none";
+      typeRow.append(typeSelect);
+      const colorRow = row("Background color");
+      const colorInput = document.createElement("input"); colorInput.type = "color"; colorInput.className = "vrd-settings-control"; colorInput.value = /^#[0-9a-f]{6}$/i.test(background.value) ? background.value : "#10141b"; colorRow.append(colorInput);
+      const imageRow = row("Image URL", "Paste an image URL or upload an image (up to 3 MB).");
+      const imageInput = document.createElement("input"); imageInput.type = "url"; imageInput.className = "vrd-settings-control"; imageInput.placeholder = "https://…"; imageInput.value = background.type === "image" && !background.value.startsWith("data:") ? background.value : ""; imageRow.append(imageInput);
+      const uploadRow = row("Upload image");
+      const fileInput = document.createElement("input"); fileInput.type = "file"; fileInput.accept = "image/*"; fileInput.hidden = true;
+      const uploadButton = document.createElement("button"); uploadButton.type = "button"; uploadButton.className = "vrd-settings-upload"; uploadButton.textContent = "Choose image"; uploadButton.addEventListener("click", () => fileInput.click());
+      uploadRow.append(uploadButton, fileInput);
+      const blurRow = row("Background blur", "0 px");
+      const blurInput = document.createElement("input"); blurInput.type = "range"; blurInput.min = "0"; blurInput.max = "40"; blurInput.value = String(Math.max(0, Math.min(40, Number(background.blur) || 0))); blurInput.className = "vrd-settings-control"; blurRow.append(blurInput);
+      const opacityRow = row("Background opacity", `${Math.max(0, Math.min(100, Number(background.opacity) || 0))}%`);
+      const opacityInput = document.createElement("input"); opacityInput.type = "range"; opacityInput.min = "0"; opacityInput.max = "100"; opacityInput.value = String(Math.max(0, Math.min(100, Number(background.opacity) || 0))); opacityInput.className = "vrd-settings-control"; opacityRow.append(opacityInput);
+      const syncBackgroundFields = () => {
+        const image = typeSelect.value === "image", color = typeSelect.value === "color", custom = image || color;
+        colorRow.hidden = !color; imageRow.hidden = !image; uploadRow.hidden = !image; blurRow.hidden = !custom; opacityRow.hidden = !custom;
+      };
+      const saveBackground = (valueOverride) => {
+        const current = readSettings();
+        let nextBg = { type: typeSelect.value, value: typeSelect.value === "color" ? colorInput.value : typeSelect.value === "image" ? (valueOverride ?? (imageInput.value.trim() || (background.type === "image" ? background.value : ""))) : "", blur: Number(blurInput.value), opacity: Number(opacityInput.value) };
+        let liveBackgroundValue = nextBg.value;
+        if (nextBg.type === "image" && nextBg.value.startsWith("data:")) {
+          try {
+            localStorage.setItem("cherri_wallpaper", nextBg.value);
+            nextBg.value = `data:,device-wallpaper-${Date.now().toString(36)}${Math.random().toString(36).slice(2,8)}`;
+          } catch { return; }
+        } else if (!nextBg.value || !nextBg.value.startsWith("data:,device-wallpaper-")) {
+          try { localStorage.removeItem("cherri_wallpaper"); } catch {}
+        } else {
+          try { liveBackgroundValue = localStorage.getItem("cherri_wallpaper") || nextBg.value; } catch {}
+        }
+        const next = { ...current, background: nextBg };
+        try {
+          localStorage.setItem("cherri_settings", JSON.stringify(next));
+          window.dispatchEvent(new CustomEvent("cherri:settings", { detail: { ...next, background: { ...nextBg, value: liveBackgroundValue } } }));
+        } catch {}
+      };
+      typeSelect.addEventListener("change", () => { syncBackgroundFields(); saveBackground(); });
+      colorInput.addEventListener("input", () => saveBackground());
+      imageInput.addEventListener("change", () => saveBackground());
+      blurInput.addEventListener("input", () => { blurRow.firstChild.lastChild.textContent = `${blurInput.value} px`; saveBackground(); });
+      opacityInput.addEventListener("input", () => { opacityRow.firstChild.lastChild.textContent = `${opacityInput.value}%`; saveBackground(); });
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files?.[0];
+        if (!file) return;
+        if (file.size > 3 * 1024 * 1024) { uploadButton.textContent = "Image must be under 3 MB"; return; }
+        const reader = new FileReader();
+        reader.onload = () => { typeSelect.value = "image"; imageInput.value = ""; syncBackgroundFields(); saveBackground(String(reader.result)); uploadButton.textContent = file.name; };
+        reader.readAsDataURL(file);
+      });
+      syncBackgroundFields();
+      panel.append(header, tabRow, content);
+      backdrop.append(panel);
+      root.append(backdrop);
+      close.focus();
+    }
 
     function makeButton(original, label, className) {
       const button = document.createElement("button");
