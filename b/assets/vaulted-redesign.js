@@ -68,8 +68,8 @@
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded { gap:5px;width:min(560px,calc(100vw - 24px));height:116px;padding:10px 14px 12px;border-radius:25px;box-shadow:0 16px 40px #0005; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { display:flex;align-items:center;justify-content:space-between;flex:none;width:100%;min-height:24px;padding:0 3px 2px;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand { display:flex;align-items:center;gap:8px;min-width:0;color:var(--bright-text,#fff); }
-      :host([data-vaulted-redesign="active"]) .vrd-brand-mark { display:grid;place-items:center;width:21px;height:21px;flex:none; }
-      :host([data-vaulted-redesign="active"]) .vrd-brand-mark img { display:block;width:21px;height:21px;object-fit:contain; }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-mark { display:block;flex:none;color:var(--bright-text,#fff);font:760 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.075em; }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-divider { color:color-mix(in srgb,var(--bright-text,#fff) 28%,transparent);font-size:12px;line-height:1; }
       :host([data-vaulted-redesign="active"]) .vrd-brand-name { overflow:hidden;font:550 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap; }
       :host([data-vaulted-redesign="active"]) .vrd-site-clock { color:color-mix(in srgb,var(--bright-text,#fff) 64%,transparent);font:500 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:lowercase;white-space:nowrap;opacity:0;transition:opacity .14s ease; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-clock { opacity:1; }
@@ -154,15 +154,16 @@
     brand.className = "vrd-site-brand";
     const brandMark = document.createElement("span");
     brandMark.className = "vrd-brand-mark";
-    brandMark.setAttribute("aria-hidden", "true");
-    const brandImage = document.createElement("img");
-    brandImage.src = "./favicon.svg";
-    brandImage.alt = "";
-    brandMark.append(brandImage);
+    brandMark.textContent = "vaulted";
+    brandMark.setAttribute("aria-label", "Vaulted");
+    const brandDivider = document.createElement("span");
+    brandDivider.className = "vrd-brand-divider";
+    brandDivider.setAttribute("aria-hidden", "true");
+    brandDivider.textContent = "·";
     const brandName = document.createElement("span");
     brandName.className = "vrd-brand-name";
     brandName.textContent = "Home";
-    brand.append(brandMark, brandName);
+    brand.append(brandMark, brandDivider, brandName);
     const clock = document.createElement("time");
     clock.className = "vrd-site-clock";
     const updateClock = () => {
