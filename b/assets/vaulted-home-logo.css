@@ -2986,3 +2986,6 @@
 
 /* Restore a visible two-stop accent gradient on the Vaulted home wordmark. */
 :host(.vaulted-home-active) .home-page .home-title-text,:host(.vaulted-home-active.vaulted-home-active) .home-page .home-title-text{background-image:linear-gradient(180deg,color-mix(in srgb,white 52%,var(--accent)),color-mix(in srgb,var(--accent) 82%,#102018))!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+
+/* Use the bundled rounded Lexend face for the Vaulted wordmark. */
+:host(.vaulted-home-active) .home-page .home-title-text{font-family:Lexend,ui-sans-serif,system-ui,sans-serif!important;font-weight:900!important;letter-spacing:-.055em!important}
