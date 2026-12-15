@@ -64,14 +64,17 @@
       :host([data-vaulted-redesign="active"]) .vrd-address input::placeholder { color:color-mix(in srgb,var(--bright-text,#fff) 48%,transparent);opacity:1; }
       :host([data-vaulted-redesign="active"]) .vrd-address:focus-within { border-color:color-mix(in srgb,#9db5e8 45%,var(--accent,#67c9c1) 55%);background:color-mix(in srgb,#1b2942 92%,var(--bg-2-base,#29313a) 8%); }
       :host([data-vaulted-redesign="active"]) .vrd-page-space { pointer-events:none; }
-      :host([data-vaulted-redesign="active"]) .vrd-site-nav { position:absolute;top:50px;left:50%;z-index:15;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;width:min(560px,calc(100vw - 24px));padding:10px 14px 12px;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--bright-text,#fff) 7%,transparent);border-radius:25px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent);box-shadow:0 16px 40px #0005;backdrop-filter:blur(22px) saturate(1.22);-webkit-backdrop-filter:blur(22px) saturate(1.22);pointer-events:auto; }
-      :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { display:flex;align-items:center;justify-content:space-between;min-height:24px;padding:0 3px 2px; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav { position:absolute;top:50px;left:50%;z-index:15;display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:150px;height:38px;padding:6px 12px;overflow:hidden;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent);box-shadow:0 8px 24px #0004;backdrop-filter:blur(22px) saturate(1.22);-webkit-backdrop-filter:blur(22px) saturate(1.22);pointer-events:auto;transition:width .22s ease,height .22s ease,padding .22s ease,border-radius .22s ease,box-shadow .22s ease; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded { gap:5px;width:min(560px,calc(100vw - 24px));height:116px;padding:10px 14px 12px;border-radius:25px;box-shadow:0 16px 40px #0005; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { display:flex;align-items:center;justify-content:space-between;flex:none;width:100%;min-height:24px;padding:0 3px 2px;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand { display:flex;align-items:center;gap:8px;min-width:0;color:var(--bright-text,#fff); }
-      :host([data-vaulted-redesign="active"]) .vrd-brand-mark { display:grid;place-items:center;width:19px;height:19px;flex:none;color:var(--accent,#d5ff70); }
-      :host([data-vaulted-redesign="active"]) .vrd-brand-mark svg { display:block;width:18px;height:18px; }
-      :host([data-vaulted-redesign="active"]) .vrd-brand-name { overflow:hidden;font:650 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;text-overflow:ellipsis;white-space:nowrap; }
-      :host([data-vaulted-redesign="active"]) .vrd-site-clock { color:color-mix(in srgb,var(--bright-text,#fff) 64%,transparent);font:500 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:lowercase;white-space:nowrap; }
-      :host([data-vaulted-redesign="active"]) .vrd-site-links { display:flex;align-items:center;gap:2px;min-width:0;min-height:58px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none; }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-mark { display:grid;place-items:center;width:21px;height:21px;flex:none; }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-mark img { display:block;width:21px;height:21px;object-fit:contain; }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-name { overflow:hidden;font:550 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-clock { color:color-mix(in srgb,var(--bright-text,#fff) 64%,transparent);font:500 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:lowercase;white-space:nowrap;opacity:0;transition:opacity .14s ease; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-clock { opacity:1; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-links { display:flex;align-items:center;gap:2px;flex:none;width:100%;height:0;min-width:0;min-height:0;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;scrollbar-width:none;transition:height .2s ease,opacity .14s ease; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-links,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-links { height:58px;min-height:58px;overflow-x:auto;overflow-y:hidden;visibility:visible;opacity:1;pointer-events:auto; }
       :host([data-vaulted-redesign="active"]) .vrd-site-link { display:flex;flex:1 0 53px;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:49px;height:56px;padding:3px 5px;border:0;border-radius:13px;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 62%,transparent);cursor:pointer;font:550 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-align:center;white-space:nowrap; }
       :host([data-vaulted-redesign="active"]) .vrd-site-link:hover,:host([data-vaulted-redesign="active"]) .vrd-site-link[aria-current="page"] { background:color-mix(in srgb,var(--bright-text,#fff) 8%,transparent);color:var(--bright-text,#fff); }
       :host([data-vaulted-redesign="active"]) .vrd-site-link svg,:host([data-vaulted-redesign="active"]) .vrd-site-link img { display:block;width:17px;height:17px;flex:none;object-fit:contain; }
@@ -87,7 +90,7 @@
       :host([data-vaulted-redesign="active"]) .home-page .home-greeting { color:#fff!important;background:none!important;background-image:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 5px #0009!important; }
       @media(max-width:1000px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(6,60px);gap:10px 7px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut{width:60px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon{width:54px;height:54px;border-radius:14px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon img,:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon svg{width:30px;height:30px}}
       @media(max-width:700px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(4,56px);gap:10px 8px}}
-      @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:36px 0 46px!important}:host([data-vaulted-redesign="active"]) .vaulted-redesign{grid-template-rows:36px minmax(0,1fr) 46px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{padding:0 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:42px;width:calc(100vw - 18px);padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}}
+      @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:36px 0 46px!important}:host([data-vaulted-redesign="active"]) .vaulted-redesign{grid-template-rows:36px minmax(0,1fr) 46px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{padding:0 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:42px;width:150px;height:38px;padding:6px 10px;border-radius:22px}:host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded{width:calc(100vw - 18px);height:116px;padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}}
     `;
     root.append(style);
 
@@ -143,17 +146,22 @@
     const siteNav = document.createElement("section");
     siteNav.className = "vrd-site-nav";
     siteNav.setAttribute("aria-label", "Vaulted navigation");
-    const brandRow = document.createElement("div");
+    const brandRow = document.createElement("button");
+    brandRow.type = "button";
     brandRow.className = "vrd-site-brand-row";
+    brandRow.setAttribute("aria-expanded", "false");
     const brand = document.createElement("div");
     brand.className = "vrd-site-brand";
     const brandMark = document.createElement("span");
     brandMark.className = "vrd-brand-mark";
     brandMark.setAttribute("aria-hidden", "true");
-    brandMark.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5v9L12 22l-8-4.5z"/><path d="m8 10 4 2.2 4-2.2M12 12.2V20"/></svg>';
+    const brandImage = document.createElement("img");
+    brandImage.src = "./favicon.svg";
+    brandImage.alt = "";
+    brandMark.append(brandImage);
     const brandName = document.createElement("span");
     brandName.className = "vrd-brand-name";
-    brandName.textContent = "vaulted";
+    brandName.textContent = "Home";
     brand.append(brandMark, brandName);
     const clock = document.createElement("time");
     clock.className = "vrd-site-clock";
@@ -164,6 +172,10 @@
     updateClock();
     window.setInterval(updateClock, 15000);
     brandRow.append(brand, clock);
+    brandRow.addEventListener("click", () => {
+      const expanded = siteNav.classList.toggle("vrd-expanded");
+      brandRow.setAttribute("aria-expanded", expanded ? "true" : "false");
+    });
     const siteLinks = document.createElement("nav");
     siteLinks.className = "vrd-site-links";
     siteLinks.setAttribute("aria-label", "Vaulted sections");
@@ -180,7 +192,12 @@
       const text = document.createElement("span");
       text.textContent = label;
       button.append(text);
-      button.addEventListener("click", () => original.click());
+      button.addEventListener("click", () => {
+        brandName.textContent = label;
+        siteNav.classList.remove("vrd-expanded");
+        brandRow.setAttribute("aria-expanded", "false");
+        original.click();
+      });
       siteLinks.append(button);
     };
     addSiteLink("Home", homeOriginal);
@@ -260,6 +277,13 @@
     function syncTabs() {
       const liveTabs = [...sourceTabs.querySelectorAll(":scope > .vaulted-sidebar-tab")];
       const visibleTabs = liveTabs;
+      const activeTab = visibleTabs.find((tab) => tab.getAttribute("aria-selected") === "true");
+      const activeTitle = activeTab?.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
+      const activeId = activeTab?.dataset.tabId || "";
+      if (activeTitle && activeId !== brandName.dataset.sourceTabId) {
+        brandName.dataset.sourceTabId = activeId;
+        brandName.textContent = activeTitle === "New Tab" ? "Home" : activeTitle;
+      }
       const signature = visibleTabs.map((tab) => `${tab.dataset.tabId}:${tab.querySelector(".vaulted-sidebar-tab-title")?.textContent}:${tab.getAttribute("aria-selected")}`).join("|");
       if (tabList.dataset.signature === signature) return;
       tabList.dataset.signature = signature;
