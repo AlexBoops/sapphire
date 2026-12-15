@@ -3012,3 +3012,9 @@
 /* Restore search above the social shortcuts; tighten the reference spacing. */
 :host(.vaulted-home-active) .home-page .home-search{grid-column:1!important;grid-row:3!important;margin:22px auto 0!important;width:min(620px,calc(100% - 32px))!important}
 :host(.vaulted-home-active) .home-page .home-feature-links{grid-column:1!important;grid-row:4!important;margin-top:12px!important}
+
+
+/* Match the virtualized Games grid to the available width and use square artwork tiles. */
+.vault-games-library.games-page .vault-games-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,140px),1fr)) !important; gap: 14px !important; }
+.vault-games-library.games-page .vault-game-motion-wrapper,
+.vault-games-library.games-page .vault-game-card { aspect-ratio: 1 !important; }
