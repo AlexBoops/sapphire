@@ -64,10 +64,17 @@
       :host([data-vaulted-redesign="active"]) .vrd-page-space { pointer-events:none; }
       :host([data-vaulted-redesign="active"]) .vrd-bottom { grid-row:4;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;min-width:0;padding:0 14px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 82%,transparent);border-top:1px solid color-mix(in srgb,var(--bright-text,#fff) 10%,transparent);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);pointer-events:auto; }
       :host([data-vaulted-redesign="active"]) .vrd-bottom-credit { grid-column:2;color:color-mix(in srgb,var(--bright-text,#fff) 58%,transparent);font-size:11px;font-weight:550;text-align:center;white-space:nowrap; }
-      :host([data-vaulted-redesign="active"]) .vrd-bottom-nav { grid-column:3;justify-self:end;display:flex;align-items:center;gap:4px;min-width:0;max-width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none; }
-      :host([data-vaulted-redesign="active"]) .vrd-nav-button { display:flex;flex:0 0 54px;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:100%;padding:2px 1px;border:0;border-radius:0;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 68%,transparent);cursor:pointer;font:600 9px/1 Inter,ui-sans-serif,system-ui,sans-serif;white-space:nowrap; }
-      :host([data-vaulted-redesign="active"]) .vrd-nav-button:hover { color:var(--bright-text,#fff);background:color-mix(in srgb,var(--bright-text,#fff) 7%,transparent); }
-      :host([data-vaulted-redesign="active"]) .vrd-nav-button svg,:host([data-vaulted-redesign="active"]) .vrd-nav-button img { width:15px;height:15px;flex:none;object-fit:contain; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav { position:absolute;top:100px;left:50%;z-index:15;display:flex;flex-direction:column;gap:5px;box-sizing:border-box;width:min(560px,calc(100vw - 24px));padding:10px 14px 12px;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--bright-text,#fff) 7%,transparent);border-radius:25px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent);box-shadow:0 16px 40px #0005;backdrop-filter:blur(22px) saturate(1.22);-webkit-backdrop-filter:blur(22px) saturate(1.22);pointer-events:auto; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { display:flex;align-items:center;justify-content:space-between;min-height:24px;padding:0 3px 2px; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-brand { display:flex;align-items:center;gap:8px;min-width:0;color:var(--bright-text,#fff); }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-mark { display:grid;place-items:center;width:19px;height:19px;flex:none;color:var(--accent,#d5ff70); }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-mark svg { display:block;width:18px;height:18px; }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-name { overflow:hidden;font:650 13px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;text-overflow:ellipsis;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-clock { color:color-mix(in srgb,var(--bright-text,#fff) 64%,transparent);font:500 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:lowercase;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-links { display:flex;align-items:center;gap:2px;min-width:0;min-height:58px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link { display:flex;flex:1 0 53px;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:49px;height:56px;padding:3px 5px;border:0;border-radius:13px;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 62%,transparent);cursor:pointer;font:550 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-align:center;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link:hover,:host([data-vaulted-redesign="active"]) .vrd-site-link[aria-current="page"] { background:color-mix(in srgb,var(--bright-text,#fff) 8%,transparent);color:var(--bright-text,#fff); }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link svg,:host([data-vaulted-redesign="active"]) .vrd-site-link img { display:block;width:17px;height:17px;flex:none;object-fit:contain; }
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcuts { display:grid;grid-template-columns:repeat(6,68px);justify-content:center;gap:13px 17px;width:max-content;max-width:calc(100% - 24px);margin:16px auto 0;padding:2px; }
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcut { display:flex;flex-direction:column;align-items:center;gap:7px;width:68px;padding:0;border:0;background:transparent;color:var(--bright-text,#f4f5f8);cursor:pointer;font:600 11px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;text-align:center; }
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon { display:grid;place-items:center;box-sizing:border-box;width:62px;height:62px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 14%,transparent);border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--bg-2-base,#24334a) 84%,transparent),color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent));box-shadow:inset 0 1px color-mix(in srgb,var(--bright-text,#fff) 8%,transparent),0 5px 14px #0003;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .16s ease,background .16s ease,box-shadow .16s ease; }
@@ -79,8 +86,8 @@
       :host([data-vaulted-redesign="active"]) .home-page .vaulted-greeting-glass-host { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-greeting { color:#fff!important;background:none!important;background-image:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 5px #0009!important; }
       @media(max-width:1000px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(6,60px);gap:10px 7px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut{width:60px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon{width:54px;height:54px;border-radius:14px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon img,:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon svg{width:30px;height:30px}}
-      @media(max-width:700px){:host([data-vaulted-redesign="active"]) .vrd-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2px;padding:0 4px}:host([data-vaulted-redesign="active"]) .vrd-bottom-nav{gap:0}:host([data-vaulted-redesign="active"]) .vrd-nav-button{flex-basis:42px;font-size:8px}:host([data-vaulted-redesign="active"]) .vrd-bottom-credit{font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(4,56px);gap:10px 8px}}
-      @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:82px 0 50px!important}:host([data-vaulted-redesign="active"]) .vaulted-redesign{grid-template-rows:36px 46px minmax(0,1fr) 50px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{padding:0 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}}
+      @media(max-width:700px){:host([data-vaulted-redesign="active"]) .vrd-bottom{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2px;padding:0 4px}:host([data-vaulted-redesign="active"]) .vrd-bottom-credit{font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(4,56px);gap:10px 8px}}
+      @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:82px 0 50px!important}:host([data-vaulted-redesign="active"]) .vaulted-redesign{grid-template-rows:36px 46px minmax(0,1fr) 50px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{padding:0 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:90px;width:calc(100vw - 18px);padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}}
     `;
     root.append(style);
 
@@ -137,19 +144,46 @@
     bottomBar.className = "vrd-bottom";
     const emptyLeft = document.createElement("div");
     emptyLeft.setAttribute("aria-hidden", "true");
+    const emptyRight = document.createElement("div");
+    emptyRight.setAttribute("aria-hidden", "true");
     const credit = document.createElement("span");
     credit.className = "vrd-bottom-credit";
     credit.textContent = "Site made by Xander Cruz <3";
-    const bottomNav = document.createElement("nav");
-    bottomNav.className = "vrd-bottom-nav";
-    bottomNav.setAttribute("aria-label", "Vaulted features");
-    const featureButtons = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")];
-    for (const original of featureButtons) {
-      const label = (original.querySelector("span")?.textContent || original.getAttribute("aria-label") || original.title).trim();
-      if (!label) continue;
+    bottomBar.append(emptyLeft, credit, emptyRight);
+
+    const siteNav = document.createElement("section");
+    siteNav.className = "vrd-site-nav";
+    siteNav.setAttribute("aria-label", "Vaulted navigation");
+    const brandRow = document.createElement("div");
+    brandRow.className = "vrd-site-brand-row";
+    const brand = document.createElement("div");
+    brand.className = "vrd-site-brand";
+    const brandMark = document.createElement("span");
+    brandMark.className = "vrd-brand-mark";
+    brandMark.setAttribute("aria-hidden", "true");
+    brandMark.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5v9L12 22l-8-4.5z"/><path d="m8 10 4 2.2 4-2.2M12 12.2V20"/></svg>';
+    const brandName = document.createElement("span");
+    brandName.className = "vrd-brand-name";
+    brandName.textContent = "vaulted";
+    brand.append(brandMark, brandName);
+    const clock = document.createElement("time");
+    clock.className = "vrd-site-clock";
+    const updateClock = () => {
+      clock.dateTime = new Date().toISOString();
+      clock.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date());
+    };
+    updateClock();
+    window.setInterval(updateClock, 15000);
+    brandRow.append(brand, clock);
+    const siteLinks = document.createElement("nav");
+    siteLinks.className = "vrd-site-links";
+    siteLinks.setAttribute("aria-label", "Vaulted sections");
+    const homeOriginal = sourceToolbar.querySelector('[aria-label="Home"]');
+    const addSiteLink = (label, original) => {
+      if (!original) return;
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "vrd-nav-button";
+      button.className = "vrd-site-link";
       button.title = label;
       button.setAttribute("aria-label", label);
       const icon = original.querySelector("svg,img");
@@ -158,10 +192,16 @@
       text.textContent = label;
       button.append(text);
       button.addEventListener("click", () => original.click());
-      bottomNav.append(button);
+      siteLinks.append(button);
+    };
+    addSiteLink("Home", homeOriginal);
+    const featureButtons = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")];
+    for (const original of featureButtons) {
+      const label = (original.querySelector("span")?.textContent || original.getAttribute("aria-label") || original.title).trim();
+      if (label) addSiteLink(label, original);
     }
-    bottomBar.append(emptyLeft, credit, bottomNav);
-    layer.append(tabBar, toolbar, bottomBar);
+    siteNav.append(brandRow, siteLinks);
+    layer.append(tabBar, toolbar, siteNav, bottomBar);
     root.append(layer);
 
     function makeButton(original, label, className) {
