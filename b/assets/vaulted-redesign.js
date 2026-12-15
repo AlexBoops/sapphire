@@ -66,7 +66,7 @@
       :host([data-vaulted-redesign="active"]) .vrd-address input::placeholder { color:color-mix(in srgb,var(--bright-text,#fff) 48%,transparent);opacity:1; }
       :host([data-vaulted-redesign="active"]) .vrd-address:focus-within { border-color:color-mix(in srgb,#9db5e8 45%,var(--accent,#67c9c1) 55%);background:color-mix(in srgb,#1b2942 92%,var(--bg-2-base,#29313a) 8%); }
       :host([data-vaulted-redesign="active"]) .vrd-page-space { pointer-events:none; }
-       :host([data-vaulted-redesign="active"]) .vrd-site-nav { position:absolute;top:8px;left:50%;z-index:15;display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:150px;height:38px;padding:6px 12px;overflow:hidden;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent);box-shadow:0 8px 24px #0004;backdrop-filter:blur(22px) saturate(1.22);-webkit-backdrop-filter:blur(22px) saturate(1.22);pointer-events:auto;transition:width .48s cubic-bezier(.22,.8,.2,1),height .48s cubic-bezier(.22,.8,.2,1),gap .38s cubic-bezier(.22,.8,.2,1),padding .48s cubic-bezier(.22,.8,.2,1),border-radius .48s cubic-bezier(.22,.8,.2,1),box-shadow .48s cubic-bezier(.22,.8,.2,1),top .48s cubic-bezier(.22,.8,.2,1);will-change:width,height; }
+       :host([data-vaulted-redesign="active"]) .vrd-site-nav { position:absolute;top:8px;left:50%;z-index:15;display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:150px;height:38px;padding:6px 12px;overflow:hidden;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent);box-shadow:0 8px 24px #0004;backdrop-filter:blur(22px) saturate(1.22);-webkit-backdrop-filter:blur(22px) saturate(1.22);pointer-events:auto;transition:width .38s cubic-bezier(.2,.8,.2,1),height .38s cubic-bezier(.2,.8,.2,1),gap .34s cubic-bezier(.2,.8,.2,1),padding .38s cubic-bezier(.2,.8,.2,1),border-radius .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s cubic-bezier(.2,.8,.2,1),top .38s cubic-bezier(.2,.8,.2,1);will-change:width,height; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded { gap:5px;width:min(560px,calc(100vw - 24px));height:116px;padding:10px 14px 12px;border-radius:25px;box-shadow:0 16px 40px #0005; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { display:flex;align-items:center;justify-content:space-between;flex:none;width:100%;min-height:24px;padding:0 3px 2px;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand { display:flex;align-items:center;gap:8px;min-width:0;color:var(--bright-text,#fff); }
@@ -76,8 +76,8 @@
       :host([data-vaulted-redesign="active"]) .vrd-brand-name { overflow:hidden;font:550 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap; }
       :host([data-vaulted-redesign="active"]) .vrd-site-clock { color:color-mix(in srgb,var(--bright-text,#fff) 64%,transparent);font:500 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:lowercase;white-space:nowrap;opacity:0;transition:opacity .22s ease; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-clock { opacity:1; }
-      :host([data-vaulted-redesign="active"]) .vrd-site-links { display:flex;align-items:center;gap:2px;flex:none;width:100%;height:0;min-width:0;min-height:0;overflow:hidden;visibility:hidden;opacity:0;pointer-events:none;scrollbar-width:none;transition:height .32s cubic-bezier(.22,.8,.2,1),opacity .2s ease,visibility 0s linear .2s; }
-      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-links,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-links { height:58px;min-height:58px;overflow-x:auto;overflow-y:hidden;visibility:visible;opacity:1;pointer-events:auto;transition:height .32s cubic-bezier(.22,.8,.2,1),opacity .2s ease,visibility 0s; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-links { display:flex;align-items:center;gap:2px;flex:none;width:100%;height:0;min-width:0;min-height:0;overflow:hidden;visibility:hidden;opacity:0;transform:translateY(-5px);pointer-events:none;scrollbar-width:none;transition:height .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-links,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-links { height:58px;min-height:58px;overflow-x:auto;overflow-y:hidden;visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;transition:height .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s; }
       @media(prefers-reduced-motion:reduce){:host([data-vaulted-redesign="active"]) .vrd-site-nav,:host([data-vaulted-redesign="active"]) .vrd-site-links,:host([data-vaulted-redesign="active"]) .vrd-site-clock{transition:none!important}}
       :host([data-vaulted-redesign="active"]) .vrd-site-link { display:flex;flex:1 0 53px;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:49px;height:56px;padding:3px 5px;border:0;border-radius:13px;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 62%,transparent);cursor:pointer;font:550 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-align:center;white-space:nowrap; }
       :host([data-vaulted-redesign="active"]) .vrd-site-link:hover,:host([data-vaulted-redesign="active"]) .vrd-site-link[aria-current="page"] { background:color-mix(in srgb,var(--bright-text,#fff) 8%,transparent);color:var(--bright-text,#fff); }
@@ -89,7 +89,7 @@
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon img,:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon svg { display:block;width:34px;height:34px;object-fit:contain; }
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcut-label { display:block;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
        :host([data-vaulted-redesign="active"]) .games-page.vault-games-library { box-sizing:border-box!important;width:min(calc(100% - 64px),100rem)!important;max-width:100rem!important;margin-inline:auto!important; }
-       :host([data-vaulted-redesign="active"]) .vrd-settings-backdrop { position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:22px;background:#05091299;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto;opacity:0;animation:vrd-settings-in .2s ease-out forwards; }
+       :host([data-vaulted-redesign="active"]) .vrd-settings-backdrop { position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px;background:#05091299;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto;opacity:0;animation:vrd-settings-in .2s ease-out forwards; }
        :host([data-vaulted-redesign="active"]) .vrd-settings-panel { display:flex;flex-direction:column;width:min(680px,calc(100vw - 32px));max-height:min(760px,calc(100dvh - 40px));overflow:hidden;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 14%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 96%,transparent);color:var(--bright-text,#f4f5f8);box-shadow:0 28px 90px #0009;transform:translateY(12px) scale(.98);animation:vrd-settings-panel-in .34s cubic-bezier(.2,.8,.2,1) forwards; }
        :host([data-vaulted-redesign="active"]) .vrd-settings-head { display:flex;align-items:center;justify-content:space-between;padding:19px 22px 14px;border-bottom:1px solid color-mix(in srgb,var(--bright-text,#fff) 10%,transparent); }
        :host([data-vaulted-redesign="active"]) .vrd-settings-title { margin:0;font-size:18px;font-weight:650; }
@@ -252,6 +252,7 @@
     layer.append(tabBar, toolbar, siteNav);
     root.append(layer);
 
+    const originalSettingsButton = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")].find((button) => (button.querySelector("span")?.textContent || button.getAttribute("aria-label") || button.title).trim().toLowerCase() === "settings");
     function openSettings() {
       if (root.querySelector(":scope > .vrd-settings-backdrop")) return;
       const backdrop = document.createElement("div");
@@ -280,6 +281,16 @@
       header.append(heading, close);
       const tabRow = document.createElement("div");
       tabRow.className = "vrd-settings-tabrow";
+      const allSettings = document.createElement("button");
+      allSettings.type = "button";
+      allSettings.className = "vrd-settings-tab";
+      allSettings.textContent = "All settings";
+      allSettings.title = "Open every original settings option";
+      allSettings.addEventListener("click", () => {
+        dismiss();
+        originalSettingsButton?.click();
+      });
+      tabRow.append(allSettings);
       const appearanceTab = document.createElement("button");
       appearanceTab.type = "button";
       appearanceTab.className = "vrd-settings-tab";
