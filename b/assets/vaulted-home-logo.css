@@ -2959,3 +2959,7 @@
 /* Use a theme-matched gradient fill on the Home wordmark instead of liquid glass. */
 .home-page .home-title-text,:host(.vaulted-home-active) .home-page .home-title-text{font-weight:800!important;background-image:linear-gradient(180deg,color-mix(in srgb,var(--bright-text) 92%,var(--accent) 8%),color-mix(in srgb,var(--text-muted) 72%,var(--accent) 28%))!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:none!important;text-shadow:none!important}
 .home-page .vaulted-logo-glass-host{display:none!important}
+
+/* Remove the home date/time line; keep the wordmark centered without reserved space. */
+.home-page .home-title{padding-top:0!important}
+.home-page .home-title::before{content:none!important;display:none!important}
