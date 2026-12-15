@@ -45,7 +45,7 @@
   "slovenia-hilltop-3840x2160-23639.jpg": "#9b8dde",
   "thick-forest-misty-3840x2160-26360.jpg": "#d6a86f",
 };
-  let shadow = null;
+  let shadow = window.__vaultedShadowRoot || null;
   let state = { step: 0, accent: WALLPAPER_ACCENTS[WALLPAPERS[0].file], background: WALLPAPERS[0], backgroundTouched: false, engine: "brave" };
   let overlay = null;
   let accentStyleInstalled = false;
