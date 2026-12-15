@@ -74,7 +74,15 @@
       :host([data-vaulted-redesign="active"]) .vrd-brand-mark img { display:block;width:21px;height:21px;object-fit:contain; }
       :host([data-vaulted-redesign="active"]) .vrd-brand-divider { color:color-mix(in srgb,var(--bright-text,#fff) 28%,transparent);font-size:12px;line-height:1; }
       :host([data-vaulted-redesign="active"]) .vrd-brand-name { overflow:hidden;font:550 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-wordmark { display:none;overflow:hidden;font:650 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;text-overflow:ellipsis;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-nav-badge { display:block;color:color-mix(in srgb,var(--bright-text,#fff) 78%,transparent);font:700 16px/1 Inter,ui-sans-serif,system-ui,sans-serif; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-brand-name,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-brand-name { display:none; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-brand-wordmark,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-brand-wordmark { display:inline; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-nav-badge,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-nav-badge { display:none; }
       :host([data-vaulted-redesign="active"]) .vrd-site-clock { color:color-mix(in srgb,var(--bright-text,#fff) 64%,transparent);font:500 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:lowercase;white-space:nowrap;opacity:0;transition:opacity .22s ease; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { position:relative; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-clock { position:absolute;right:3px; }
+      :host([data-vaulted-redesign="active"]) .vrd-nav-badge { position:absolute;right:3px; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-clock { opacity:1; }
       :host([data-vaulted-redesign="active"]) .vrd-site-links { display:flex;align-items:center;gap:2px;flex:none;width:100%;height:0;min-width:0;min-height:0;overflow:hidden;visibility:hidden;opacity:0;transform:translateY(-5px);pointer-events:none;scrollbar-width:none;transition:height .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-links,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-links { height:58px;min-height:58px;overflow-x:auto;overflow-y:hidden;visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;transition:height .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s; }
@@ -176,14 +184,6 @@
     }
     const splitControl = sourceToolbar.querySelector('[aria-label="Split view"]');
     if (splitControl) toolbar.append(makeButton(splitControl, "Split view", "vrd-button"));
-    const settingsToolbarButton = document.createElement("button");
-    settingsToolbarButton.type = "button";
-    settingsToolbarButton.className = "vrd-button";
-    settingsToolbarButton.title = "Settings";
-    settingsToolbarButton.setAttribute("aria-label", "Settings");
-    settingsToolbarButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" transform="translate(-1 -1) scale(1.08)"/></svg>';
-    settingsToolbarButton.addEventListener("click", openSettings);
-    toolbar.append(settingsToolbarButton);
     const siteNav = document.createElement("section");
     siteNav.className = "vrd-site-nav";
     siteNav.setAttribute("aria-label", "Vaulted navigation");
@@ -203,7 +203,10 @@
     const brandName = document.createElement("span");
     brandName.className = "vrd-brand-name";
     brandName.textContent = "Home";
-    brand.append(brandMark, brandName);
+    const brandWordmark = document.createElement("span");
+    brandWordmark.className = "vrd-brand-wordmark";
+    brandWordmark.textContent = "vaulted";
+    brand.append(brandMark, brandName, brandWordmark);
     const clock = document.createElement("time");
     clock.className = "vrd-site-clock";
     const updateClock = () => {
@@ -212,7 +215,11 @@
     };
     updateClock();
     window.setInterval(updateClock, 15000);
-    brandRow.append(brand, clock);
+    const navBadge = document.createElement("span");
+    navBadge.className = "vrd-nav-badge";
+    navBadge.setAttribute("aria-hidden", "true");
+    navBadge.textContent = "✳";
+    brandRow.append(brand, navBadge, clock);
     brandRow.addEventListener("click", () => {
       const expanded = siteNav.classList.toggle("vrd-expanded");
       brandRow.setAttribute("aria-expanded", expanded ? "true" : "false");
