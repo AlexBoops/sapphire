@@ -66,6 +66,8 @@
       :host([data-vaulted-redesign="active"]) .vrd-address input::placeholder { color:color-mix(in srgb,var(--bright-text,#fff) 48%,transparent);opacity:1; }
       :host([data-vaulted-redesign="active"]) .vrd-address:focus-within { border-color:color-mix(in srgb,#9db5e8 45%,var(--accent,#67c9c1) 55%);background:color-mix(in srgb,#1b2942 92%,var(--bg-2-base,#29313a) 8%); }
       :host([data-vaulted-redesign="active"]) .vrd-page-space { pointer-events:none; }
+      :host([data-vaulted-redesign="active"]) .vaulted-page-frame { display:none!important; }
+      :host([data-vaulted-redesign="active"]) .vaulted-page-surface { border-radius:0!important;clip-path:none!important;transform:none!important;backface-visibility:visible!important; }
        :host([data-vaulted-redesign="active"]) .vrd-site-nav { position:absolute;top:8px;left:50%;z-index:15;display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:150px;height:38px;padding:6px 12px;overflow:hidden;transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent);box-shadow:0 8px 24px #0004;backdrop-filter:blur(22px) saturate(1.22);-webkit-backdrop-filter:blur(22px) saturate(1.22);pointer-events:auto;transition:width .38s cubic-bezier(.2,.8,.2,1),height .38s cubic-bezier(.2,.8,.2,1),gap .34s cubic-bezier(.2,.8,.2,1),padding .38s cubic-bezier(.2,.8,.2,1),border-radius .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s cubic-bezier(.2,.8,.2,1),top .38s cubic-bezier(.2,.8,.2,1);will-change:width,height; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded { gap:5px;width:min(560px,calc(100vw - 24px));height:116px;padding:10px 14px 12px;border-radius:25px;box-shadow:0 16px 40px #0005; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { display:flex;align-items:center;justify-content:space-between;flex:none;width:100%;min-height:24px;padding:0 3px 2px;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left; }
@@ -261,134 +263,9 @@
 
     const originalSettingsButton = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")].find((button) => (button.querySelector("span")?.textContent || button.getAttribute("aria-label") || button.title).trim().toLowerCase() === "settings");
     function openSettings() {
-      if (root.querySelector(":scope > .vrd-settings-backdrop")) return;
-      const backdrop = document.createElement("div");
-      backdrop.className = "vrd-settings-backdrop";
-      backdrop.setAttribute("role", "presentation");
-      const panel = document.createElement("section");
-      panel.className = "vrd-settings-panel";
-      panel.setAttribute("role", "dialog");
-      panel.setAttribute("aria-modal", "true");
-      panel.setAttribute("aria-label", "Settings");
-      const header = document.createElement("header");
-      header.className = "vrd-settings-head";
-      const heading = document.createElement("h2");
-      heading.className = "vrd-settings-title";
-      heading.textContent = "Settings";
-      const close = document.createElement("button");
-      close.type = "button";
-      close.className = "vrd-settings-close";
-      close.setAttribute("aria-label", "Close settings");
-      close.textContent = "×";
-      const dismiss = () => { backdrop.remove(); document.removeEventListener("keydown", onKeyDown, true); };
-      const onKeyDown = (event) => { if (event.key === "Escape") dismiss(); };
-      close.addEventListener("click", dismiss);
-      backdrop.addEventListener("click", (event) => { if (event.target === backdrop) dismiss(); });
-      document.addEventListener("keydown", onKeyDown, true);
-      header.append(heading, close);
-      const tabRow = document.createElement("div");
-      tabRow.className = "vrd-settings-tabrow";
-      const allSettings = document.createElement("button");
-      allSettings.type = "button";
-      allSettings.className = "vrd-settings-tab";
-      allSettings.textContent = "All settings";
-      allSettings.title = "Open every original settings option";
-      allSettings.addEventListener("click", () => {
-        dismiss();
-        originalSettingsButton?.click();
-      });
-      tabRow.append(allSettings);
-      const appearanceTab = document.createElement("button");
-      appearanceTab.type = "button";
-      appearanceTab.className = "vrd-settings-tab";
-      appearanceTab.setAttribute("role", "tab");
-      appearanceTab.setAttribute("aria-selected", "true");
-      appearanceTab.textContent = "Appearance";
-      tabRow.append(appearanceTab);
-      const content = document.createElement("div");
-      content.className = "vrd-settings-content";
-
-      const readSettings = () => {
-        try { return JSON.parse(localStorage.getItem("cherri_settings") || "{}"); }
-        catch { return {}; }
-      };
-      const row = (labelText, hintText) => {
-        const wrap = document.createElement("div");
-        wrap.className = "vrd-settings-row";
-        const info = document.createElement("div");
-        const label = document.createElement("div");
-        label.className = "vrd-settings-label";
-        label.textContent = labelText;
-        info.append(label);
-        if (hintText) { const hint = document.createElement("div"); hint.className = "vrd-settings-hint"; hint.textContent = hintText; info.append(hint); }
-        wrap.append(info);
-        content.append(wrap);
-        return wrap;
-      };
-      const settings = readSettings();
-      const background = { type: "none", value: "", blur: 0, opacity: 100, ...(settings.background || {}) };
-      const typeRow = row("New tab background", "Choose a solid color or use an image URL/upload.");
-      const typeSelect = document.createElement("select");
-      typeSelect.className = "vrd-settings-control";
-      for (const [value, label] of [["none", "Default"], ["color", "Color"], ["image", "Image"]]) {
-        const option = document.createElement("option"); option.value = value; option.textContent = label; typeSelect.append(option);
-      }
-      typeSelect.value = ["none", "color", "image"].includes(background.type) ? background.type : "none";
-      typeRow.append(typeSelect);
-      const colorRow = row("Background color");
-      const colorInput = document.createElement("input"); colorInput.type = "color"; colorInput.className = "vrd-settings-control"; colorInput.value = /^#[0-9a-f]{6}$/i.test(background.value) ? background.value : "#10141b"; colorRow.append(colorInput);
-      const imageRow = row("Image URL", "Paste an image URL or upload an image (up to 3 MB).");
-      const imageInput = document.createElement("input"); imageInput.type = "url"; imageInput.className = "vrd-settings-control"; imageInput.placeholder = "https://…"; imageInput.value = background.type === "image" && !background.value.startsWith("data:") ? background.value : ""; imageRow.append(imageInput);
-      const uploadRow = row("Upload image");
-      const fileInput = document.createElement("input"); fileInput.type = "file"; fileInput.accept = "image/*"; fileInput.hidden = true;
-      const uploadButton = document.createElement("button"); uploadButton.type = "button"; uploadButton.className = "vrd-settings-upload"; uploadButton.textContent = "Choose image"; uploadButton.addEventListener("click", () => fileInput.click());
-      uploadRow.append(uploadButton, fileInput);
-      const blurRow = row("Background blur", "0 px");
-      const blurInput = document.createElement("input"); blurInput.type = "range"; blurInput.min = "0"; blurInput.max = "40"; blurInput.value = String(Math.max(0, Math.min(40, Number(background.blur) || 0))); blurInput.className = "vrd-settings-control"; blurRow.append(blurInput);
-      const opacityRow = row("Background opacity", `${Math.max(0, Math.min(100, Number(background.opacity) || 0))}%`);
-      const opacityInput = document.createElement("input"); opacityInput.type = "range"; opacityInput.min = "0"; opacityInput.max = "100"; opacityInput.value = String(Math.max(0, Math.min(100, Number(background.opacity) || 0))); opacityInput.className = "vrd-settings-control"; opacityRow.append(opacityInput);
-      const syncBackgroundFields = () => {
-        const image = typeSelect.value === "image", color = typeSelect.value === "color", custom = image || color;
-        colorRow.hidden = !color; imageRow.hidden = !image; uploadRow.hidden = !image; blurRow.hidden = !custom; opacityRow.hidden = !custom;
-      };
-      const saveBackground = (valueOverride) => {
-        const current = readSettings();
-        let nextBg = { type: typeSelect.value, value: typeSelect.value === "color" ? colorInput.value : typeSelect.value === "image" ? (valueOverride ?? (imageInput.value.trim() || (background.type === "image" ? background.value : ""))) : "", blur: Number(blurInput.value), opacity: Number(opacityInput.value) };
-        let liveBackgroundValue = nextBg.value;
-        if (nextBg.type === "image" && nextBg.value.startsWith("data:")) {
-          try {
-            localStorage.setItem("cherri_wallpaper", nextBg.value);
-            nextBg.value = `data:,device-wallpaper-${Date.now().toString(36)}${Math.random().toString(36).slice(2,8)}`;
-          } catch { return; }
-        } else if (!nextBg.value || !nextBg.value.startsWith("data:,device-wallpaper-")) {
-          try { localStorage.removeItem("cherri_wallpaper"); } catch {}
-        } else {
-          try { liveBackgroundValue = localStorage.getItem("cherri_wallpaper") || nextBg.value; } catch {}
-        }
-        const next = { ...current, background: nextBg };
-        try {
-          localStorage.setItem("cherri_settings", JSON.stringify(next));
-          window.dispatchEvent(new CustomEvent("cherri:settings", { detail: { ...next, background: { ...nextBg, value: liveBackgroundValue } } }));
-        } catch {}
-      };
-      typeSelect.addEventListener("change", () => { syncBackgroundFields(); saveBackground(); });
-      colorInput.addEventListener("input", () => saveBackground());
-      imageInput.addEventListener("change", () => saveBackground());
-      blurInput.addEventListener("input", () => { blurRow.firstChild.lastChild.textContent = `${blurInput.value} px`; saveBackground(); });
-      opacityInput.addEventListener("input", () => { opacityRow.firstChild.lastChild.textContent = `${opacityInput.value}%`; saveBackground(); });
-      fileInput.addEventListener("change", () => {
-        const file = fileInput.files?.[0];
-        if (!file) return;
-        if (file.size > 3 * 1024 * 1024) { uploadButton.textContent = "Image must be under 3 MB"; return; }
-        const reader = new FileReader();
-        reader.onload = () => { typeSelect.value = "image"; imageInput.value = ""; syncBackgroundFields(); saveBackground(String(reader.result)); uploadButton.textContent = file.name; };
-        reader.readAsDataURL(file);
-      });
-      syncBackgroundFields();
-      panel.append(header, tabRow, content);
-      backdrop.append(panel);
-      root.append(backdrop);
-      close.focus();
+      // Delegate to the app-owned React modal so Settings keeps every original
+      // category and option while remaining an overlay on the active tab.
+      window.dispatchEvent(new CustomEvent("vaulted:open-settings"));
     }
 
     function makeButton(original, label, className) {
