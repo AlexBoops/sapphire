@@ -2952,3 +2952,6 @@
 .vaulted-topnav-shell[data-home="true"][data-home="true"] .home-page.home-page .home-feature-links.home-feature-links,
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-feature-links.home-feature-links { grid-column:1!important;grid-row:4!important; }
 .home-page .home-search::before { content:none!important;display:none!important;background:none!important; }
+
+/* Give the home Vaulted wordmark the requested extra-bold weight. */
+.home-page .home-title-text{font-weight:800!important}
