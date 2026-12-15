@@ -199,7 +199,7 @@
         || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
       const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || appAccent || resolveAccent(settings));
       const homeWordmark = shadow.querySelector(".home-page .home-title-text");
-      if (homeWordmark && activeAccent) homeWordmark.style.setProperty("background-image", `linear-gradient(180deg,color-mix(in srgb,var(--bright-text,#fff) 68%,${activeAccent} 32%),color-mix(in srgb,${activeAccent} 78%,#18251d 22%))`, "important");
+      if (homeWordmark && activeAccent) { homeWordmark.style.setProperty("background-image", `linear-gradient(180deg,color-mix(in srgb,var(--bright-text,#fff) 68%,${activeAccent} 32%),color-mix(in srgb,${activeAccent} 78%,#18251d 22%))`, "important"); homeWordmark.style.setProperty("background-clip", "text", "important"); homeWordmark.style.setProperty("-webkit-background-clip", "text", "important"); homeWordmark.style.setProperty("color", "transparent", "important"); homeWordmark.style.setProperty("-webkit-text-fill-color", "transparent", "important"); }
       let accentRules = shadow.querySelector("style[data-vaulted-theme-accent]");
       if (!accentRules) {
         accentRules = document.createElement("style");
@@ -208,7 +208,8 @@
       const accentCss = `${activeAccent ? `:host,:host(.vaulted-home-active){--accent:${activeAccent}!important;--accent-2:color-mix(in srgb,${activeAccent} 72%,black)!important;--accent-glow:color-mix(in srgb,${activeAccent} 32%,transparent)!important;--border:color-mix(in srgb,${activeAccent} 19%,transparent)!important;--border-2:color-mix(in srgb,${activeAccent} 14%,transparent)!important}` : ""}
         :host(.vaulted-home-active) .home-page .home-hero{position:relative!important;left:calc((100vw - 100%)/2)!important}
         :host(.vaulted-home-active) .home-page .home-title{width:100%!important;display:flex!important;justify-content:center!important}
-        :host(.vaulted-home-active) .home-page .home-title-text,:host(.vaulted-home-active) .home-page .home-greeting{translate:.2em 0!important}`;
+        :host(.vaulted-home-active) .home-page .home-title-text{display:inline-block!important;translate:0 0!important;animation:none!important}
+        :host(.vaulted-home-active) .home-page .home-greeting{translate:0 0!important;margin-top:12px!important;line-height:1.4!important}`;
       if (accentRules.textContent !== accentCss) accentRules.textContent = accentCss;
       if (accentRules !== shadow.lastElementChild) shadow.append(accentRules);
       bindHomeFeatureRefresh();
@@ -226,7 +227,7 @@
       || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
     const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || appAccent || resolveAccent(settings));
     const homeWordmark = shadow.querySelector(".home-page .home-title-text");
-    if (homeWordmark && activeAccent) homeWordmark.style.setProperty("background-image", `linear-gradient(180deg,color-mix(in srgb,var(--bright-text,#fff) 68%,${activeAccent} 32%),color-mix(in srgb,${activeAccent} 78%,#18251d 22%))`, "important");
+    if (homeWordmark && activeAccent) { homeWordmark.style.setProperty("background-image", `linear-gradient(180deg,color-mix(in srgb,var(--bright-text,#fff) 68%,${activeAccent} 32%),color-mix(in srgb,${activeAccent} 78%,#18251d 22%))`, "important"); homeWordmark.style.setProperty("background-clip", "text", "important"); homeWordmark.style.setProperty("-webkit-background-clip", "text", "important"); homeWordmark.style.setProperty("color", "transparent", "important"); homeWordmark.style.setProperty("-webkit-text-fill-color", "transparent", "important"); }
     let accentRules = shadow.querySelector("style[data-vaulted-theme-accent]");
     if (!accentRules) {
       accentRules = document.createElement("style");
@@ -236,7 +237,8 @@
     const accentCss = `${activeAccent ? `:host,:host(.vaulted-home-active){--accent:${activeAccent}!important;--accent-2:color-mix(in srgb,${activeAccent} 72%,black)!important;--accent-glow:color-mix(in srgb,${activeAccent} 32%,transparent)!important;--border:color-mix(in srgb,${activeAccent} 19%,transparent)!important;--border-2:color-mix(in srgb,${activeAccent} 14%,transparent)!important}` : ""}
       :host(.vaulted-home-active) .home-page .home-hero{position:relative!important;left:calc((100vw - 100%)/2)!important}
       :host(.vaulted-home-active) .home-page .home-title{width:100%!important;display:flex!important;justify-content:center!important}
-      :host(.vaulted-home-active) .home-page .home-title-text,:host(.vaulted-home-active) .home-page .home-greeting{translate:.2em 0!important}`;
+      :host(.vaulted-home-active) .home-page .home-title-text{display:inline-block!important;translate:0 0!important;animation:none!important}
+        :host(.vaulted-home-active) .home-page .home-greeting{translate:0 0!important;margin-top:12px!important;line-height:1.4!important}`;
     if (accentRules.textContent !== accentCss) accentRules.textContent = accentCss;
     const glassHost = sidebar.querySelector(":scope > .vaulted-reactbits-glass-host");
     if (glassHost) { window.VaultedReactBitsSurfaces?.unmount?.(glassHost); glassHost.remove(); }
