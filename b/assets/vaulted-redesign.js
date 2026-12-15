@@ -285,6 +285,12 @@
       search.insertAdjacentElement("afterend", shortcuts);
     }
 
+    const isHomeTabActive = () => {
+      const tab = sourceTabs.querySelector(':scope > .vaulted-sidebar-tab[aria-selected="true"]');
+      const title = tab?.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
+      return !title || title === "Home" || title === "New Tab";
+    };
+
     function syncTabs() {
       const liveTabs = [...sourceTabs.querySelectorAll(":scope > .vaulted-sidebar-tab")];
       const visibleTabs = liveTabs;
@@ -370,7 +376,7 @@
       setImportant(sourceToolbar, "display", "none");
       setImportant(app.querySelector(":scope > .vaulted-sidebar-collapse"), "display", "none");
       setImportant(pageColumn, "position", "absolute");
-      setImportant(pageColumn, "inset", innerWidth <= 600 ? "36px 0 46px" : "40px 0 50px");
+      syncPagePosition();
       setImportant(pageColumn, "display", "flex");
       setImportant(pageColumn, "flex-direction", "column");
       setImportant(pageColumn, "width", "100%");
@@ -382,6 +388,7 @@
       const currentPageSurface = currentPageContent?.querySelector(":scope > .vaulted-page-surface")
         || pageColumn.querySelector(".vaulted-page-surface");
       const currentHome = pageColumn.querySelector(".home-page");
+      setImportant(siteNav, "display", isHomeTabActive() ? "flex" : "none");
       setImportant(currentPageInset, "position", "relative");
       setImportant(currentPageInset, "inset", "auto");
       setImportant(currentPageInset, "display", "flex");
