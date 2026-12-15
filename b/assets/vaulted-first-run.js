@@ -480,7 +480,7 @@
       background: state.backgroundTouched ? {
         ...current.background,
         type: "image",
-        value: `${ASSET_ROOT}wallpapers/${state.background.file}`,
+        value: state.background.custom ? state.background.value : `${ASSET_ROOT}wallpapers/${state.background.file}`,
         blur: 0,
         opacity: 100,
       } : (current.background || { type: "none", value: "", blur: 0, opacity: 100 }),
@@ -500,10 +500,10 @@
     .vfr-steps{display:flex;gap:28px;margin-top:10px;color:#77747d;font-size:11px}.vfr-steps .on{color:#f1eff4}
     .vfr-content{box-sizing:border-box;flex:1 0 auto;width:min(1120px,100%);margin:0 auto;overflow:auto;padding:clamp(30px,6vh,66px) clamp(24px,6vw,72px) 36px}.vfr-eyebrow{margin:0 0 5px;color:#92909a;font-size:11px;letter-spacing:.02em}.vfr-title{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.2;font-weight:600;letter-spacing:-.045em}.vfr-subtitle{margin:7px 0 21px;color:#a4a1aa;font-size:13px;line-height:1.55}.vfr-label{margin:0 0 9px;color:#aaa7b0;font-size:11px}
     .vfr-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.vfr-color{position:relative;display:grid;gap:9px;text-align:left;padding:10px;border-radius:14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);color:inherit;cursor:pointer}.vfr-color:hover,.vfr-wall:hover,.vfr-engine:hover{background:rgba(255,255,255,.07)}.vfr-color.sel,.vfr-wall.sel,.vfr-engine.sel{border-color:rgba(255,255,255,.84);box-shadow:0 0 0 1px rgba(255,255,255,.16)}.vfr-preview{height:38px;border-radius:8px;background:#0f0f12;padding:9px;display:grid;gap:5px}.vfr-preview:before,.vfr-preview:after{content:"";height:5px;border-radius:9px;background:rgba(255,255,255,.18);width:78%}.vfr-preview:after{width:53%;background:var(--swatch)}.vfr-dot{position:absolute;top:20px;left:20px;width:10px;height:10px;border-radius:50%;background:var(--swatch);box-shadow:0 0 13px color-mix(in srgb,var(--swatch),transparent 35%)}.vfr-color-name{font-size:12px;color:#c4c1c9}.vfr-custom{display:flex;align-items:center;gap:11px;margin-top:12px;padding:10px 12px;border:1px solid rgba(255,255,255,.09);border-radius:13px;color:#b6b3bc;font-size:12px}.vfr-custom input{width:34px;height:30px;border:0;padding:0;background:transparent;cursor:pointer}
-    .vfr-wallpapers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vfr-wall{padding:5px;border-radius:15px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);color:#eee;cursor:pointer;text-align:left}.vfr-wall img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#111}.vfr-wall span{display:block;padding:8px 5px 5px;font-size:12px}
+    .vfr-wallpapers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.vfr-wall{padding:5px;border-radius:15px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);color:#eee;cursor:pointer;text-align:left}.vfr-wall img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#111}.vfr-wall span{display:block;padding:8px 5px 5px;font-size:12px}.vfr-upload{display:grid;place-items:center;gap:7px;aspect-ratio:16/9;padding:12px;border:1px dashed rgba(255,255,255,.22);border-radius:15px;background:#29282c;color:#aaa7b0;cursor:pointer;font:inherit;font-size:12px}.vfr-upload:hover{background:#333237;border-color:rgba(255,255,255,.38);color:#f4f3f7}.vfr-upload b{font-size:28px;font-weight:400;line-height:1}.vfr-file-input{display:none}
     .vfr-engines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vfr-engine{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(255,255,255,.025);color:#eee;text-align:left;cursor:pointer}.vfr-radio{width:14px;height:14px;flex:none;margin-top:2px;border:1px solid #777;border-radius:50%}.vfr-engine.sel .vfr-radio{border:4px solid #eee}.vfr-engine b{display:block;font-size:12px;font-weight:550}.vfr-engine small{display:block;margin-top:3px;color:#8f8c95;font-size:10px;line-height:1.4}
     .vfr-foot{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(1120px,100%);margin:0 auto;padding:16px clamp(24px,6vw,72px) 24px;border-top:1px solid rgba(255,255,255,.08)}.vfr-footnote{color:#85818b;font-size:11px}.vfr-actions{display:flex;gap:8px}.vfr-btn{border:0;border-radius:11px;padding:10px 18px;font:inherit;font-size:12px;font-weight:500;cursor:pointer}.vfr-back{background:transparent;color:#c5c2ca}.vfr-next{background:#efedf1;color:#17161a}.vfr-next:hover{filter:brightness(.92)}
-    @media(max-width:600px){.vfr-head{padding:22px 20px 0}.vfr-content{padding:34px 20px 24px}.vfr-steps{gap:17px}.vfr-wallpapers{grid-template-columns:1fr}.vfr-foot{padding:14px 20px 20px}.vfr-footnote{max-width:190px;line-height:1.4}}
+    @media(max-width:600px){.vfr-head{padding:22px 20px 0}.vfr-content{padding:34px 20px 24px}.vfr-steps{gap:17px}.vfr-wallpapers{grid-template-columns:repeat(2,minmax(0,1fr))}.vfr-foot{padding:14px 20px 20px}.vfr-footnote{max-width:190px;line-height:1.4}}@media(max-width:380px){.vfr-wallpapers{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){.vfr-overlay *{scroll-behavior:auto!important}}
   `;
   document.head.append(style);
@@ -512,7 +512,7 @@
     const prevScroll = overlay.querySelector(".vfr-content")?.scrollTop || 0;
     const steps = ["background", "engine"];
     const stepMarkup = state.step === 0
-      ? `<p class="vfr-label">wallpaper</p><div class="vfr-wallpapers">${WALLPAPERS.map((wallpaper) => `<button class="vfr-wall ${state.background.file === wallpaper.file ? "sel" : ""}" type="button" data-wall="${wallpaper.file}" aria-label="Choose ${wallpaper.name} wallpaper"><img src="${ASSET_ROOT}wallpapers/thumbs/${wallpaper.thumb}" alt=""><span>${wallpaper.name}</span></button>`).join("")}</div>`
+      ? `<p class="vfr-label">wallpaper</p><div class="vfr-wallpapers">${WALLPAPERS.map((wallpaper) => `<button class="vfr-wall ${state.background.file === wallpaper.file ? "sel" : ""}" type="button" data-wall="${wallpaper.file}" aria-label="Choose ${wallpaper.name} wallpaper"><img src="${ASSET_ROOT}wallpapers/thumbs/${wallpaper.thumb}" alt=""><span>${wallpaper.name}</span></button>`).join("")}<button class="vfr-upload" type="button" data-upload aria-label="Choose a custom background"><b aria-hidden="true">+</b><span>Choose your own</span></button><input class="vfr-file-input" data-background-file type="file" accept="image/*,.gif" aria-label="Choose an image or GIF background"></div>`
       : `<p class="vfr-label">search engine</p><div class="vfr-engines">${ENGINES.map((engine) => `<button class="vfr-engine ${state.engine === engine.id ? "sel" : ""}" type="button" data-engine="${engine.id}" aria-pressed="${state.engine === engine.id}"><i class="vfr-radio"></i><span><b>${engine.name}</b><small>${engine.note}</small></span></button>`).join("")}</div>`;
     const titles = ["Pick a background", "Pick a search engine"];
     const descriptions = ["Choose a wallpaper. Its colors will tint buttons and highlights.", "Choose the search engine Vaulted uses when you search from the home bar."];
@@ -530,6 +530,23 @@
     overlay.querySelectorAll("[data-wall]").forEach((button) => button.addEventListener("click", () => {
       state.background = WALLPAPERS.find((item) => item.file === button.dataset.wall) || WALLPAPERS[0]; state.accent = WALLPAPER_ACCENTS[state.background.file]; state.backgroundTouched = true; savePreferences(); render();
     }));
+    const fileInput = overlay.querySelector("[data-background-file]");
+    overlay.querySelector("[data-upload]")?.addEventListener("click", () => fileInput?.click());
+    fileInput?.addEventListener("change", () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) { alert("Choose an image file, such as a GIF."); fileInput.value = ""; return; }
+      const reader = new FileReader();
+      reader.onerror = () => alert("That background could not be read.");
+      reader.onload = () => {
+        const value = String(reader.result || "");
+        if (!value.startsWith("data:image/")) { alert("That background could not be read as an image."); return; }
+        state.background = { name: file.name || "Custom background", file: "custom", value, custom: true };
+        state.backgroundTouched = true;
+        sampleWallpaperAccent(value).then((accent) => { if (accent) state.accent = accent; savePreferences(); render(); });
+      };
+      reader.readAsDataURL(file);
+    });
     overlay.querySelectorAll("[data-engine]").forEach((button) => button.addEventListener("click", () => {
       state.engine = button.dataset.engine; savePreferences(); render();
     }));
@@ -552,7 +569,7 @@
       : /^#[\da-f]{6}$/i.test(computedAccent) ? computedAccent : WALLPAPER_ACCENTS[WALLPAPERS[0].file];
     state.engine = ENGINES.some((item) => item.id === current.searchEngine) ? current.searchEngine : "brave";
     const savedBackground = current.background?.value || "";
-    state.background = WALLPAPERS.find((item) => savedBackground.endsWith(item.file)) || WALLPAPERS[0];
+    state.background = WALLPAPERS.find((item) => savedBackground.endsWith(item.file)) || (savedBackground.startsWith("data:image/") ? { name: "Custom background", file: "custom", value: savedBackground, custom: true } : WALLPAPERS[0]);
     const observer = new MutationObserver(() => {
       if (!shadow?.querySelector(".vaulted-topnav")) return;
       syncWallpaperAccent();
