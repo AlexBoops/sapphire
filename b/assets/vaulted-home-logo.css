@@ -2044,7 +2044,7 @@
   font-size: clamp(58px,7vw,96px) !important; letter-spacing: -.075em !important;
 }
 .home-page .home-title-text {
-  background: linear-gradient(112deg,#f5f3ff 0%,#b5a7ff 42%,#9be2d0 78%,#f1d2bd 100%) !important;
+  background: linear-gradient(180deg,color-mix(in srgb,white 24%,var(--accent)),var(--accent)) !important;
   -webkit-background-clip: text !important; background-clip: text !important;
   color: transparent !important; -webkit-text-fill-color: transparent !important;
   filter: none !important; -webkit-text-stroke: 0 !important;
