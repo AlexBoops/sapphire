@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>window.__SW_FILE__="9byt8m-v3.js",window.__swRegistration=navigator.serviceWorker?(function(){var t=(window.__SW_FILE__||"").split("/").pop(),i=function(r){try{return new URL(r,location.href).pathname.split("/").pop()}catch{return String(r)}},a=new URL(".",new URL(window.__SW_FILE__,location.href)).href;return navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(e){var n=e.active||e.waiting||e.installing;e.scope!==a&&n&&i(n.scriptURL)!==t&&e.unregister()})}).catch(function(){}),navigator.serviceWorker.register(window.__SW_FILE__,{updateViaCache:"none"}).catch(function(r){return console.error("[sw] registration failed:",r),null})})():Promise.resolve(null);</script>
+    <script>window.__SW_FILE__="9byt8m-v3.js",window.__swRegistration=navigator.serviceWorker?navigator.serviceWorker.register(window.__SW_FILE__,{updateViaCache:"none"}).catch(function(r){return console.error("[sw] registration failed:",r),null}):Promise.resolve(null);</script>
 
     <link rel="icon" type="image/svg+xml" href="assets/vault.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -14,7 +14,7 @@
     <script>
       (() => {
         console.warn(
-          "%c \n%câš  vaulted â€” made with hard work and dedication, dont skid.",
+          "%c \n%c⚠  vaulted — made with hard work and dedication, dont skid.",
           "display:inline-block;width:520px;height:280px;padding:0;background:#05060c url('./assets/vaulted-console-art.svg') center/contain no-repeat;border-radius:8px;font-size:1px;line-height:280px;color:transparent;",
           "color:#9cc0ea;font:700 13px/1.6 ui-sans-serif,system-ui,sans-serif;",
         );
@@ -22,201 +22,142 @@
     </script>
     <meta name="description" content="vaulted" />
     <style>
-      /* Smoother sidebar transitions */
-      [role="navigation"], aside, .sidebar { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; }
-
-      /* Fix centering when sidebar is collapsed */
-      body:has([aria-expanded="false"]) main, body:has([data-collapsed="true"]) main { margin-left: auto !important; margin-right: auto !important; }
-
-      /* Sleek tab hover animations */
-      [role="tab"], button[role="tab"] { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important; }
-      [role="tab"]:hover, button[role="tab"]:hover { transform: translateY(-2px) !important; box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important; }
-
-      /* Smooth collapse button transition */
-      button[aria-label*="collapse"], button[aria-label*="Collapse"], [data-collapse] { transition: all 0.25s ease !important; }
-
-      /* 1. Game card hover scale-up with glow - more specific selector */
-      a[href*="/games/"].game-card {
-        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease !important;
-      }
-      a[href*="/games/"].game-card:hover {
-        transform: scale(1.02) !important;
-        box-shadow: 0 8px 24px rgba(0,0,0,0.12), 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent) !important;
-      }
-
-      /* 2. Search bar focus animation */
-      .home-search {
-        transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease !important;
-      }
-      .home-search:focus-within {
-        transform: scale(1.01) !important;
-        box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent), 0 8px 24px rgba(0,0,0,0.08) !important;
-      }
-
-      /* 3. Theme switcher rotating icon animation */
-      button[aria-label*="theme"], button[aria-label*="Theme"], [class*="theme-switch"], [class*="theme-toggle"] svg {
-        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-      }
-      button[aria-label*="theme"]:hover svg, button[aria-label*="Theme"]:hover svg, [class*="theme-switch"]:hover svg, [class*="theme-toggle"]:hover svg {
-        transform: rotate(180deg) !important;
-      }
-
-      /* 4. Favorite button heart burst animation */
-      .vaulted-card-favorite {
-        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-      }
-      .vaulted-card-favorite:active {
-        animation: heart-burst 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-      }
-      .vaulted-card-favorite.is-favorite {
-        animation: heart-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-      }
-      @keyframes heart-burst { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
-      @keyframes heart-pop { 0% { transform: scale(0.8); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
-
-      /* 5. Improved loading spinner */
-      main > div > div > div {
-        width: 140px !important;
-        height: 4px !important;
-        border-radius: 4px !important;
-        background: color-mix(in srgb, var(--border-2) 50%, transparent) !important;
-        overflow: hidden !important;
-      }
-      main > div > div > div > div {
-        background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent)) !important;
-        background-size: 200% 100% !important;
-        animation: loading-shimmer 1.5s ease-in-out infinite !important;
-      }
-      @keyframes loading-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-      /* 6. Staggered fade-in for home hero - removed opacity: 0 to prevent hiding */
-      .home-title { animation: hero-fade-in 0.6s ease-out 0.1s forwards !important; }
-      .home-greeting { animation: hero-fade-in 0.6s ease-out 0.25s forwards !important; }
-      .home-search { animation: hero-fade-in 0.6s ease-out 0.4s forwards !important; }
-      .home-favorites { animation: hero-fade-in 0.6s ease-out 0.55s forwards !important; }
-      @keyframes hero-fade-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-
-      /* 7. Modal/overlay transitions */
-      [role="dialog"], [class*="modal"], [class*="overlay"], [class*="dialog"] {
-        animation: modal-slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-      }
-      [class*="backdrop"], [class*="overlay-background"] {
-        animation: backdrop-fade-in 0.25s ease-out !important;
-      }
-      @keyframes modal-slide-up { from { opacity: 0; transform: translateY(24px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-      @keyframes backdrop-fade-in { from { opacity: 0; backdrop-filter: blur(0px); } to { opacity: 1; backdrop-filter: blur(8px); } }
-
-      /* 8. Button press animation */
-      button, [role="button"], a[role="button"] {
-        transition: transform 0.1s ease, box-shadow 0.1s ease !important;
-      }
-      button:active, [role="button"]:active, a[role="button"]:active {
-        transform: scale(0.97) !important;
-      }
-
-      /* 9. Card actions spring animation */
-      .vaulted-card-action {
-        transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, border-color 0.2s ease !important;
-      }
-      .vaulted-card-action:hover {
-        transform: translateY(-2px) scale(1.05) !important;
-      }
-
-      /* 10. Custom scrollbar styling */
-      ::-webkit-scrollbar { width: 10px; height: 10px; }
-      ::-webkit-scrollbar-track { background: var(--bg-2-base, #0a0a0a); }
-      ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent) 60%, var(--border)); border-radius: 5px; border: 2px solid var(--bg-2-base, #0a0a0a); }
-      ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-      ::-webkit-scrollbar-corner { background: var(--bg-2-base, #0a0a0a); }
-
-      /* Respect reduced motion preference */
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
-      }
+      :host .vaulted-topnav { transition: width .28s cubic-bezier(.2,.8,.2,1), transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease; }
+      :host .vault-games-tabs button { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+      :host .vault-games-grid .vault-game-card { transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .22s ease; }
+      :host .home-search { transition: border-color .22s ease, box-shadow .22s ease; }
+      :host .home-search:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent),0 8px 24px #0002; }
+      :host .vaulted-card-favorite { transition: transform .2s cubic-bezier(.34,1.56,.64,1); }
+      :host .vaulted-card-favorite:active { transform: scale(1.12); }
+      :host .vaulted-redesign .vrd-settings-backdrop { animation: vrd-backdrop-in .2s ease-out both; }
+      :host .vaulted-redesign .vrd-settings-panel { animation: vrd-panel-in .32s cubic-bezier(.2,.8,.2,1) both; }
+      @keyframes vrd-backdrop-in { from { opacity:0 } to { opacity:1 } }
+      @keyframes vrd-panel-in { from { opacity:0;transform:translateY(10px) scale(.985) } to { opacity:1;transform:translateY(0) scale(1) } }
+      :host ::-webkit-scrollbar { width:10px;height:10px; }
+      :host ::-webkit-scrollbar-track { background:var(--bg-2-base,#0a0a0a); }
+      :host ::-webkit-scrollbar-thumb { background:color-mix(in srgb,var(--accent) 60%,var(--border));border-radius:5px;border:2px solid var(--bg-2-base,#0a0a0a); }
+      :host ::-webkit-scrollbar-thumb:hover { background:var(--accent); }
+      :host ::-webkit-scrollbar-corner { background:var(--bg-2-base,#0a0a0a); }
+      @media(prefers-reduced-motion:reduce){:host *,:host *::before,:host *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
     </style>
     <script>
-      // Search autocomplete - loads game catalog and shows suggestions
-      (function() {
-        let searchDropdown = null;
-        let gameCatalog = null;
+      // Search autocomplete runs inside the app's captured closed shadow root.
+      (() => {
+        let catalog;
+        let dropdown;
+        let searchInput;
+        let requestId = 0;
+        let observer;
+        let clickRoot;
 
-        function createDropdown() {
-          if (searchDropdown) return;
-          searchDropdown = document.createElement('div');
-          searchDropdown.id = 'vaulted-search-dropdown';
-          searchDropdown.style.cssText = 'position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,0.95);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:12px;margin-top:8px;max-height:400px;overflow-y:auto;z-index:10000;display:none;box-shadow:0 8px 32px rgba(0,0,0,0.4);';
-          document.body.appendChild(searchDropdown);
-        }
+        const safeHttpUrl = (value) => {
+          if (typeof value !== "string" || !value.trim()) return null;
+          try {
+            const url = new URL(value, location.href);
+            return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+          } catch { return null; }
+        };
 
-        function loadCatalog() {
-          if (gameCatalog) return Promise.resolve(gameCatalog);
-          return fetch('assets/json/xander.json')
-            .then(r => r.json())
-            .then(data => { gameCatalog = data; return data; })
-            .catch(() => { gameCatalog = []; return []; });
-        }
+        const loadCatalog = async () => {
+          if (catalog) return catalog;
+          try {
+            const response = await fetch(new URL("assets/json/xander.json", location.href));
+            if (!response.ok) throw new Error(`Catalog request failed: ${response.status}`);
+            const data = await response.json();
+            catalog = Array.isArray(data) ? data : [];
+          } catch { catalog = []; }
+          return catalog;
+        };
 
-        function showSuggestions(query) {
-          if (!searchDropdown) createDropdown();
-          if (query.length < 2) { searchDropdown.style.display = 'none'; return; }
+        const createDropdown = (container) => {
+          if (!dropdown) {
+            dropdown = document.createElement("div");
+            dropdown.id = "vaulted-search-dropdown";
+            dropdown.setAttribute("role", "listbox");
+            dropdown.style.cssText = "position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,.96);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:12px;margin-top:8px;max-height:400px;overflow-y:auto;z-index:10000;display:none;box-shadow:0 8px 32px rgba(0,0,0,.4);";
+          }
+          if (dropdown.parentElement !== container) container.append(dropdown);
+          return dropdown;
+        };
 
-          loadCatalog().then(games => {
-            const matches = games.filter(g => g.name && g.name.toLowerCase().includes(query.toLowerCase())).slice(0, 8);
-            if (matches.length === 0) { searchDropdown.style.display = 'none'; return; }
+        const hideDropdown = () => { if (dropdown) dropdown.style.display = "none"; };
 
-            searchDropdown.innerHTML = matches.map(g => `
-              <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.2s;" data-url="${g.url || '#'}">
-                <img src="${g.img || ''}" alt="" style="width:48px;height:48px;border-radius:8px;object-fit:cover;background:rgba(255,255,255,0.1);">
-                <span style="color:var(--text,#fff);font-size:14px;font-weight:500;">${g.name}</span>
-              </div>
-            `).join('');
-
-            searchDropdown.querySelectorAll('div[data-url]').forEach(item => {
-              item.addEventListener('click', () => {
-                const url = item.dataset.url;
-                if (url && url !== '#') window.location.href = url;
-              });
-              item.addEventListener('mouseenter', () => item.style.background = 'rgba(255,255,255,0.08)');
-              item.addEventListener('mouseleave', () => item.style.background = 'transparent');
-            });
-
-            searchDropdown.style.display = 'block';
-          });
-        }
-
-        function hideDropdown() {
-          if (searchDropdown) searchDropdown.style.display = 'none';
-        }
-
-        function initSearch() {
-          const observer = new MutationObserver(() => {
-            const searchInput = document.querySelector('.home-search input, input[placeholder*="Search"], input[type="search"]');
-            if (searchInput && !searchInput.dataset.vaultedAutocomplete) {
-              searchInput.dataset.vaultedAutocomplete = 'true';
-              const container = searchInput.closest('.home-search') || searchInput.parentElement;
-              if (container) container.style.position = 'relative';
-
-              searchInput.addEventListener('input', (e) => showSuggestions(e.target.value));
-              searchInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideDropdown(); });
-              document.addEventListener('click', (e) => { if (!searchDropdown?.contains(e.target) && e.target !== searchInput) hideDropdown(); });
+        const showSuggestions = async (query) => {
+          const currentRequest = ++requestId;
+          const normalizedQuery = String(query || "").trim().toLocaleLowerCase();
+          if (normalizedQuery.length < 2 || !searchInput?.isConnected) { hideDropdown(); return; }
+          const games = await loadCatalog();
+          if (currentRequest !== requestId || !searchInput?.isConnected) return;
+          const matches = games.filter((game) => typeof game?.name === "string" && game.name.toLocaleLowerCase().includes(normalizedQuery)).slice(0, 8);
+          const container = searchInput.closest(".home-search") || searchInput.parentElement;
+          if (!container) return;
+          container.style.position ||= "relative";
+          const list = createDropdown(container);
+          list.replaceChildren();
+          for (const game of matches) {
+            const url = safeHttpUrl(game.url);
+            if (!url) continue;
+            const item = document.createElement("button");
+            item.type = "button";
+            item.setAttribute("role", "option");
+            item.style.cssText = "display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;cursor:pointer;border:0;border-bottom:1px solid rgba(255,255,255,.05);background:transparent;text-align:left;color:inherit;";
+            item.addEventListener("mouseenter", () => { item.style.background = "rgba(255,255,255,.08)"; });
+            item.addEventListener("mouseleave", () => { item.style.background = "transparent"; });
+            item.addEventListener("click", () => { window.location.assign(url); });
+            const imageUrl = safeHttpUrl(game.img);
+            if (imageUrl) {
+              const image = document.createElement("img");
+              image.src = imageUrl;
+              image.alt = "";
+              image.loading = "lazy";
+              image.style.cssText = "width:48px;height:48px;flex:none;border-radius:8px;object-fit:cover;background:rgba(255,255,255,.1);";
+              item.append(image);
             }
-          });
-          observer.observe(document.body, { childList: true, subtree: true });
-        }
+            const name = document.createElement("span");
+            name.style.cssText = "min-width:0;color:var(--text,#fff);font-size:14px;font-weight:500;";
+            name.textContent = game.name;
+            item.append(name);
+            list.append(item);
+          }
+          list.style.display = list.childElementCount ? "block" : "none";
+        };
 
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', initSearch);
-        } else {
-          initSearch();
-        }
+        const attachSearch = (root) => {
+          const nextInput = root.querySelector(".home-page .home-search input, .home-page input[placeholder*='Search'], .home-page input[type='search']");
+          if (nextInput === searchInput) return;
+          searchInput = nextInput;
+          hideDropdown();
+          if (!searchInput || searchInput.dataset.vaultedAutocomplete) return;
+          searchInput.dataset.vaultedAutocomplete = "true";
+          searchInput.addEventListener("input", (event) => showSuggestions(event.currentTarget.value));
+          searchInput.addEventListener("keydown", (event) => { if (event.key === "Escape") { requestId++; hideDropdown(); } });
+        };
+
+        const waitForRoot = () => {
+          const root = window.__vaultedShadowRoot;
+          if (!root) { setTimeout(waitForRoot, 100); return; }
+          if (observer) observer.disconnect();
+          observer = new MutationObserver(() => attachSearch(root));
+          observer.observe(root, { childList: true, subtree: true });
+          if (clickRoot !== root) {
+            clickRoot = root;
+            root.addEventListener("click", (event) => {
+              if (dropdown && !dropdown.contains(event.target) && event.target !== searchInput) hideDropdown();
+            });
+          }
+          attachSearch(root);
+        };
+
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", waitForRoot, { once: true });
+        else waitForRoot();
       })();
     </script>
     <script>try{localStorage.removeItem("vaulted-aiden-mode")}catch{}</script>
-    <script>window.__vaultedStartApp = function(){(function(r){var d="vaulted_cdn_down",h=document,j=(r.cdn.match(/@([^/]+)\/$/)||[])[1]||"",_=r.cdn?[r.cdn].concat(r.mirrors.map(function(e){return e.replace("{ref}",j)})):[],o=[""],l="";function y(){try{var e=JSON.parse(localStorage.getItem(d)||"null");if(e&&e.down&&Date.now()-e.at<r.ttl)return e}catch{}return{at:Date.now(),down:[]}}function w(e){var t=_.indexOf(e);if(!(t<0)){var n=y();n.down.indexOf(t)<0&&n.down.push(t);var s=JSON.stringify(n);try{localStorage.setItem(d,s)}catch{}try{caches.open("vaulted-shell").then(function(i){return i.put(new URL("cdn-down",location.href).href,new Response(s))})}catch{}}}function k(e){w(e),o=o.filter(function(t){return t!==e}),l===e&&(l=o[0]),window.__vaultedAssets=l}function v(e,t,n,s,i){var m=l,u=h.createElement(e);for(var S in s)u[S]=s[S];(e==="script"||s.as==="script")&&(u.fetchPriority="high"),m&&n&&(u.integrity=n,u.crossOrigin="anonymous"),u.onload=function(){i&&i()},u.onerror=function(){u.remove(),m?(k(m),v(e,t,n,s,i)):i&&i()},u[e==="link"?"href":"src"]=m+t,h.head.appendChild(u)}function g(e){e>=r.js.length||v("script",r.js[e][0],r.js[e][1],{},function(){g(e+1)})}function O(){l=o[0],window.__vaultedAssets=l;var e;for(e=0;e<r.css.length;e++)v("link",r.css[e][0],r.css[e][1],{rel:"stylesheet"});for(e=0;e<r.js.length;e++)v("link",r.js[e][0],r.js[e][1],{rel:"preload",as:"script"});h.readyState==="loading"?h.addEventListener("DOMContentLoaded",function(){g(0)}):g(0)}function x(){var e=navigator.serviceWorker;if(!(!r.latest||e&&e.controller)){try{if(Date.now()-Number(localStorage.getItem(d+"_reload"))<6e5)return}catch{return}fetch(r.latest,{cache:"no-store"}).then(function(t){return t.ok?t.text():r.stamp}).then(function(t){if(t.trim()!==r.stamp){try{localStorage.setItem(d+"_reload",String(Date.now()))}catch{}return fetch(location.href,{cache:"reload"}).then(function(){location.reload()})}}).catch(function(){})}}var D=y().down,a=_.filter(function(e,t){return D.indexOf(t)<0});if(!a.length)return O();setTimeout(x,3e3);var b=new AbortController,c=a.map(function(){return 0}),f=!1;function p(e){if(!f){for(var t=0;t<a.length;t++){if(c[t]===0&&!e)return;if(c[t]===1)break}if(f=!0,e)for(t=0;t<a.length;t++)c[t]!==1&&w(a[t]);o=a.filter(function(n,s){return c[s]===1}).concat([""]),O()}}setTimeout(function(){if(!f)p(!0);else for(var e=0;e<a.length;e++)c[e]!==1&&w(a[e]);b.abort()},r.wait),a.forEach(function(e,t){fetch(e+r.probe,{signal:b.signal,cache:"no-store"}).then(function(n){return n.ok?n.text():""}).then(function(n){if(c[t]=/^[0-9a-f]{16}$/.test(n.trim())?1:2,!f)return p(!1);c[t]===1&&o.indexOf(e)<0&&o.splice(o.length-1,0,e)},function(){c[t]=2,f||p(!1)})})})({"cdn":"","mirrors":[],"probe":"build.txt","latest":"build.txt","stamp":"2026121500000003","wait":2500,"ttl":21600000,"css":[["assets/vaulted-home-logo.css?v=centered-home-layout-lock-20261210-searchfix","sha384-NpmZx8siu1Ncy849MVAEE+MuZiDOcm8EHH32ncisE2H6Fx/KgtoeecWRreJAGXbo"]],"js":[["assets/vaulted-music-player.js?v=integrity-17","sha384-Iuv6F/mJ9Efp390O/LqYMdRiFRL1OBY6VHw4DlbHhF0RqoEAu0SVI5fi2wec9izd"],["cfvi4/szst2w-20261214.js","sha384-SNsIBjxsAlV3sh7/ThJJ+FfTT0DyjCoLSMrwabSFy6FBmv9LlKY4cxwngnxSaMQO"],["6m9rd/ybnwpk-20261214.js","sha384-udf3fPyrzTfBnzUauwtG4ODo+qlGpL+1zYA/cPINdwMaMhqrmJIbYwPKBoP7psZE"],["assets/vaulted-neon-accounts.js?v=integrity-17","sha384-AVCVnH80KpUbCqIRgmkQ/oN8OJQyc4kYyTOs9+0ZnEx6qpyFeQHYWzoKfsT6Kjv9"],["assets/apps-catalog.js","sha384-HnpHn8CB+aftqmzWCPQUi2LE5o2J2klFrEcfczDYTtlHt9k45GF8Agzcq+N2D/QP"],["assets/vaulted-language.js?v=integrity-17","sha384-hwVfIOugZQlG15FLCSqTOtmyS6BMOAiaVIXVqYd30IsH6koEFalgKq7sEFrv5MBz"],["assets/diaz-mode.js?v=integrity-19","sha384-d4n7+1dh48GJCzR8WHElcdnRKjR7G/qEbhY/gkU6NGq25U1148zeWcW8ZHcSqte9"],["assets/reactbits-surfaces.js?v=home-glass-14","sha384-lzSRsg/UoNwmH/anci4zqINImORYipPZBgrf3XRR0LQu5zKZF+Us/Vg3PlWh+3Mq"],["assets/solar-screen-assistant.js?v=screen-ai-2","sha384-yiG4Fwrb6J6f8bDrv0zxicdZmYrlxuSPkowobjrvZSpXQRv0bzHdmqrV+GDs7exq"],["assets/vaulted-first-run.js?v=redesign-shell-20261210","sha384-ds7VzCx5j1n9OdEx2/8yeJwwKoHvRIg3ssTWFF1wSWWDxF8BT/4FfEKP4ZodEAOy"],["assets/vaulted-redesign.js?v=page-frame-20261215", "sha384-AefzUgT74mkHCGgM3uJ/HBW1I3myo34hEyRFt1xI6dV0H21Z8uEhWAhqN4+y1aqb"],["assets/bundle-vaulted-home-apps-20261029.js?v=wisp-mercury-primary-20261214", "sha384-LlaODIvQakIGxBk0ExSrydyyL5EhnFWHUaz3wFMA9H1a5cjJrAtuKctar7jgMRb5"]]});};</script>
+    <script>window.__vaultedStartApp = function(){(function(r){var d="vaulted_cdn_down",h=document,j=(r.cdn.match(/@([^/]+)\/$/)||[])[1]||"",_=r.cdn?[r.cdn].concat(r.mirrors.map(function(e){return e.replace("{ref}",j)})):[],o=[""],l="";function y(){try{var e=JSON.parse(localStorage.getItem(d)||"null");if(e&&e.down&&Date.now()-e.at<r.ttl)return e}catch{}return{at:Date.now(),down:[]}}function w(e){var t=_.indexOf(e);if(!(t<0)){var n=y();n.down.indexOf(t)<0&&n.down.push(t);var s=JSON.stringify(n);try{localStorage.setItem(d,s)}catch{}try{caches.open("vaulted-shell").then(function(i){return i.put(new URL("cdn-down",location.href).href,new Response(s))})}catch{}}}function k(e){w(e),o=o.filter(function(t){return t!==e}),l===e&&(l=o[0]),window.__vaultedAssets=l}function v(e,t,n,s,i){var m=l,u=h.createElement(e);for(var S in s)u[S]=s[S];(e==="script"||s.as==="script")&&(u.fetchPriority="high"),m&&n&&(u.integrity=n,u.crossOrigin="anonymous"),u.onload=function(){i&&i()},u.onerror=function(){u.remove(),m?(k(m),v(e,t,n,s,i)):i&&i()},u[e==="link"?"href":"src"]=m+t,h.head.appendChild(u)}function g(e){e>=r.js.length||v("script",r.js[e][0],r.js[e][1],{},function(){g(e+1)})}function O(){l=o[0],window.__vaultedAssets=l;var e;for(e=0;e<r.css.length;e++)v("link",r.css[e][0],r.css[e][1],{rel:"stylesheet"});for(e=0;e<r.js.length;e++)v("link",r.js[e][0],r.js[e][1],{rel:"preload",as:"script"});h.readyState==="loading"?h.addEventListener("DOMContentLoaded",function(){g(0)}):g(0)}function x(){var e=navigator.serviceWorker;if(!(!r.latest||e&&e.controller)){try{if(Date.now()-Number(localStorage.getItem(d+"_reload"))<6e5)return}catch{return}fetch(r.latest,{cache:"no-store"}).then(function(t){return t.ok?t.text():r.stamp}).then(function(t){if(t.trim()!==r.stamp){try{localStorage.setItem(d+"_reload",String(Date.now()))}catch{}return fetch(location.href,{cache:"reload"}).then(function(){location.reload()})}}).catch(function(){})}}var D=y().down,a=_.filter(function(e,t){return D.indexOf(t)<0});if(!a.length)return O();setTimeout(x,3e3);var b=new AbortController,c=a.map(function(){return 0}),f=!1;function p(e){if(!f){for(var t=0;t<a.length;t++){if(c[t]===0&&!e)return;if(c[t]===1)break}if(f=!0,e)for(t=0;t<a.length;t++)c[t]!==1&&w(a[t]);o=a.filter(function(n,s){return c[s]===1}).concat([""]),O()}}setTimeout(function(){if(!f)p(!0);else for(var e=0;e<a.length;e++)c[e]!==1&&w(a[e]);b.abort()},r.wait),a.forEach(function(e,t){fetch(e+r.probe,{signal:b.signal,cache:"no-store"}).then(function(n){return n.ok?n.text():""}).then(function(n){if(c[t]=/^[0-9a-f]{16}$/.test(n.trim())?1:2,!f)return p(!1);c[t]===1&&o.indexOf(e)<0&&o.splice(o.length-1,0,e)},function(){c[t]=2,f||p(!1)})})})({"cdn":"","mirrors":[],"probe":"build.txt","latest":"build.txt","stamp":"2026121500000005","wait":2500,"ttl":21600000,"css":[["assets/vaulted-home-logo.css?v=games-concept-20261215","sha384-Gp3NqbDQA4CoLyxhWeRhiNukIACqrIevPSk4rzr7AUpiWfPDKm1QHgbViG8GEJbK"]],"js":[["assets/vaulted-music-player.js?v=integrity-17","sha384-Iuv6F/mJ9Efp390O/LqYMdRiFRL1OBY6VHw4DlbHhF0RqoEAu0SVI5fi2wec9izd"],["cfvi4/szst2w-20261214.js","sha384-SNsIBjxsAlV3sh7/ThJJ+FfTT0DyjCoLSMrwabSFy6FBmv9LlKY4cxwngnxSaMQO"],["6m9rd/ybnwpk-20261214.js","sha384-udf3fPyrzTfBnzUauwtG4ODo+qlGpL+1zYA/cPINdwMaMhqrmJIbYwPKBoP7psZE"],["assets/vaulted-neon-accounts.js?v=integrity-17","sha384-AVCVnH80KpUbCqIRgmkQ/oN8OJQyc4kYyTOs9+0ZnEx6qpyFeQHYWzoKfsT6Kjv9"],["assets/apps-catalog.js","sha384-HnpHn8CB+aftqmzWCPQUi2LE5o2J2klFrEcfczDYTtlHt9k45GF8Agzcq+N2D/QP"],["assets/vaulted-language.js?v=integrity-17","sha384-hwVfIOugZQlG15FLCSqTOtmyS6BMOAiaVIXVqYd30IsH6koEFalgKq7sEFrv5MBz"],["assets/diaz-mode.js?v=integrity-19","sha384-d4n7+1dh48GJCzR8WHElcdnRKjR7G/qEbhY/gkU6NGq25U1148zeWcW8ZHcSqte9"],["assets/reactbits-surfaces.js?v=home-glass-14","sha384-lzSRsg/UoNwmH/anci4zqINImORYipPZBgrf3XRR0LQu5zKZF+Us/Vg3PlWh+3Mq"],["assets/solar-screen-assistant.js?v=screen-ai-2","sha384-yiG4Fwrb6J6f8bDrv0zxicdZmYrlxuSPkowobjrvZSpXQRv0bzHdmqrV+GDs7exq"],["assets/vaulted-first-run.js?v=redesign-shell-20261210","sha384-ds7VzCx5j1n9OdEx2/8yeJwwKoHvRIg3ssTWFF1wSWWDxF8BT/4FfEKP4ZodEAOy"],["assets/vaulted-redesign.js?v=games-layout-settings-20261215", "sha384-xfs12Qo9snnpK+Nv1BFqQNKjRSbGrKWTy4qhEXkVsxWyUqolmqAtSQh2gSz59GH0"],["assets/bundle-vaulted-home-apps-20261029.js?v=games-grid-virtualization-20261215", "sha384-B9nbaO+yMDT8cmYOnA+CZVrLvaT+1cntrFZxekL3HK/WDKMl2NtEs5kQzY3+PZfa"]]});};</script>
   </head>
   <body>
     <main id="_jig29al"><div style="position:fixed;left:0;right:0;top:calc(50% + 26px);display:flex;flex-direction:column;align-items:center;gap:12px;font:500 12px system-ui,sans-serif;letter-spacing:.01em;color:var(--text-muted,#888)"><style>@keyframes boot-in{from{opacity:0;transform:translateY(-22px) scale(.9)}}@keyframes boot-run{from{transform:translateX(-110%)}to{transform:translateX(310%)}}@media (prefers-reduced-motion:reduce){main>img,main>div>div>div{animation:none!important}}
-      html { font-size:90%; }</style></style><img src="./assets/vault.svg" alt="" aria-hidden="true" style="width:52px;height:52px;object-fit:contain;animation:boot-in .55s ease-out both;filter:drop-shadow(0 1px 5px #fff4)"><div style="width:112px;height:3px;border-radius:3px;overflow:hidden;background:var(--border-2,#8883)"><div style="width:40%;height:100%;border-radius:3px;background:var(--accent,#888);animation:boot-run 1.1s cubic-bezier(.45,0,.25,1) infinite"></div></div><span>Loadingâ€¦</span></div><script>(function(){try{var l=document.currentScript.previousElementSibling,s=l.lastElementChild;l.previousElementSibling||(l.style.top="calc(50% - 14px)");var t=0,r=0,d=!1,u=!1,f={},h=function(){var n=0,e=0,v={};return document.querySelectorAll('script[src],link[rel="modulepreload"],link[rel="stylesheet"]').forEach(function(g){var c=g.src||g.href;!c||v[c]||(v[c]=1,e++,f[c]&&n++)}),e&&(n<e||t<=e)?n+"/"+e:t+" done"},o=function(){var n=r>1048576?(r/1048576).toFixed(1)+" MB":r>1024?Math.round(r/1024)+" KB":"";s.textContent=d?"A file didn't load. Check your connection, then reload.":t?(u?"Still loading files \xB7 ":"Loading files \xB7 ")+h()+(n?" \xB7 "+n:""):u?"Still connecting\u2026":"Connecting\u2026"},a=function(){return!0},i=window.PerformanceObserver&&new PerformanceObserver(function(n){a()&&(n.getEntries().forEach(function(e){t++,f[e.name]=1,r+=e.transferSize||e.encodedBodySize||0}),o())}),m=function(n){var e=n.target;!e||e.tagName!=="SCRIPT"&&e.tagName!=="LINK"||!a()||(d=!0,o())},S=setTimeout(function(){a()&&(u=!0,o())},8e3),p=function(){i&&i.disconnect(),clearTimeout(S),removeEventListener("error",m,!0)};i&&i.observe({type:"resource",buffered:!0}),addEventListener("error",m,!0),o()}catch{}})();</script></main>
+      html { font-size:90%; }</style><img src="./assets/vault.svg" alt="" aria-hidden="true" style="width:52px;height:52px;object-fit:contain;animation:boot-in .55s ease-out both;filter:drop-shadow(0 1px 5px #fff4)"><div style="width:112px;height:3px;border-radius:3px;overflow:hidden;background:var(--border-2,#8883)"><div style="width:40%;height:100%;border-radius:3px;background:var(--accent,#888);animation:boot-run 1.1s cubic-bezier(.45,0,.25,1) infinite"></div></div><span>Loading…</span></div><script>(function(){try{var l=document.currentScript.previousElementSibling,s=l.lastElementChild;l.previousElementSibling||(l.style.top="calc(50% - 14px)");var t=0,r=0,d=!1,u=!1,f={},h=function(){var n=0,e=0,v={};return document.querySelectorAll('script[src],link[rel="modulepreload"],link[rel="stylesheet"]').forEach(function(g){var c=g.src||g.href;!c||v[c]||(v[c]=1,e++,f[c]&&n++)}),e&&(n<e||t<=e)?n+"/"+e:t+" done"},o=function(){var n=r>1048576?(r/1048576).toFixed(1)+" MB":r>1024?Math.round(r/1024)+" KB":"";s.textContent=d?"A file didn't load. Check your connection, then reload.":t?(u?"Still loading files \xB7 ":"Loading files \xB7 ")+h()+(n?" \xB7 "+n:""):u?"Still connecting\u2026":"Connecting\u2026"},a=function(){return!0},i=window.PerformanceObserver&&new PerformanceObserver(function(n){a()&&(n.getEntries().forEach(function(e){t++,f[e.name]=1,r+=e.transferSize||e.encodedBodySize||0}),o())}),m=function(n){var e=n.target;!e||e.tagName!=="SCRIPT"&&e.tagName!=="LINK"||!a()||(d=!0,o())},S=setTimeout(function(){a()&&(u=!0,o())},8e3),p=function(){i&&i.disconnect(),clearTimeout(S),removeEventListener("error",m,!0)};i&&i.observe({type:"resource",buffered:!0}),addEventListener("error",m,!0),o()}catch{}})();</script></main>
     <script>window.__vaultedStartApp?.();</script>
 </body>
 </html>
