@@ -1,6 +1,6 @@
 # Vaulted Wisp routing
 
-The app now defaults directly to Cherri's primary Wisp endpoint, `wss://shop.kristenblackburnvolleyballcamps.com/wi/`. The shared-worker probe checks these fallbacks in order and accepts an endpoint only after it returns a Wisp hello frame:
+The app defaults directly to Cherri's primary Wisp endpoint, `wss://shop.kristenblackburnvolleyballcamps.com/wi/`. It checks the five Cherri fallbacks and, if direct WebSockets are blocked, tries the same-origin `/wisp/` relay. Endpoints are accepted only after returning a Wisp hello frame:
 
 1. `wss://learn.southpadreislandkiteboarding.com/wi/`
 2. `wss://bananadogstore.com/socket/`
@@ -8,7 +8,7 @@ The app now defaults directly to Cherri's primary Wisp endpoint, `wss://shop.kri
 4. `wss://actingoutdoor.com/socket/`
 5. `wss://restorecounselingcenter.org/socket/`
 
-The same six upstreams, using `https://` for the Worker fetch upgrade, are configured in `functions/_shared/wisp-relay.js` for the `/wisp/` relay route. The relay validates the browser Origin against the request host and forwards the upgrade. The Cloudflare Workers entry point is `worker.js`; `wrangler.toml` routes `/wisp/*` to it, while Cloudflare Pages uses `functions/wisp/[[path]].js`. Epoxy remains the app's default transport.
+The same six Cherri upstreams, using `https://` for the Worker fetch upgrade, are configured in `functions/_shared/wisp-relay.js` for the `/wisp/` relay route. The relay validates the browser Origin against the request host and forwards the upgrade. The Cloudflare Workers entry point is `worker.js`; `wrangler.toml` routes `/wisp/*` to it, while Cloudflare Pages uses `functions/wisp/[[path]].js`. Epoxy remains the app's default transport.
 
 Deploy the repository through the Cloudflare Workers or Pages project that serves Vaulted. The existing Workers configuration is set up for `npx wrangler deploy`; Pages builds must include the repository-root `functions/` directory along with `b/` as the output directory.
 
