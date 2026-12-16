@@ -2,7 +2,23 @@
 // which sends it to slyr's own relay (functions/f.js on Cloudflare). The relay fetches the real site and hands
 // back the answer as it is; Scramjet does all the rewriting in the browser.
 const NULL_BODY = new Set([101, 204, 205, 304]);
-const flat = (h) => { const o = {}; for (const k in h) o[k] = Array.isArray(h[k]) ? h[k].join(", ") : String(h[k]); return o; };
+// Scramjet versions can pass request headers as tuple arrays, Headers, or plain objects.
+// Normalize each form to a plain object for the /f wire format.
+const flat = (headers) => {
+  const out = {};
+  if (!headers) return out;
+  const entries = Array.isArray(headers)
+    ? headers
+    : typeof headers[Symbol.iterator] === "function"
+      ? [...headers]
+      : Object.entries(headers);
+  for (const [name, value] of entries) {
+    const key = String(name).toLowerCase();
+    const text = Array.isArray(value) ? value.join(", ") : String(value);
+    out[key] = out[key] ? `${out[key]}, ${text}` : text;
+  }
+  return out;
+};
 
 export default class SlyrTransport {
   constructor(opts) { this.base = (opts && opts.base) || self.location.origin; this.ready = false; }
@@ -21,7 +37,8 @@ export default class SlyrTransport {
     const status = +res.headers.get("x-px-status") || res.status;
     let out = {};
     try { out = JSON.parse(decodeURIComponent(res.headers.get("x-px-headers") || "%7B%7D")); } catch (e) {}
-    return { body: NULL_BODY.has(status) ? null : res.body, headers: out, status, statusText: decodeURIComponent(res.headers.get("x-px-status-text") || "") };
+    // Vaulted's Scramjet transport contract expects iterable [name, value] pairs.
+    return { body: NULL_BODY.has(status) ? null : res.body, headers: Object.entries(out), status, statusText: decodeURIComponent(res.headers.get("x-px-status-text") || "") };
   }
 
   connect(url, protocols, requestHeaders, onopen, onmessage, onclose, onerror) {
