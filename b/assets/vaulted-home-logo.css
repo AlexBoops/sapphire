@@ -3043,4 +3043,13 @@
 :host(#_jig29al) .home-page .home-title-text{font-family:CherriHome,ui-sans-serif,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.045em!important}
 
 /* Keep the gradient clean and add only a low-key shadow for contrast. */
-:host(#_jig29al) .home-page .home-title-text{ -webkit-text-stroke:0!important;filter:drop-shadow(0 2px 4px #0005)!important; }
+:host(#_jig29al) .home-page .home-title-text{ -webkit-text-stroke:0!important;filter:drop-shadow(0 2px 4px #000b) drop-shadow(0 5px 12px #0008)!important; }
+
+/* Remove homepage site shortcuts and center the remaining lockup. */
+:host(#_jig29al) .home-page .vrd-home-shortcuts,
+:host(#_jig29al) .home-page .home-feature-links{display:none!important}
+:host(#_jig29al) .home-page .home-hero{position:fixed!important;inset:0 0 90px 0!important;box-sizing:border-box!important;width:100vw!important;height:auto!important;min-height:0!important;margin:0!important;padding:20px 18px 48px!important;transform:none!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-content:center!important;justify-items:center!important;row-gap:0!important}
+:host(#_jig29al) .home-page .home-title{grid-column:1!important;grid-row:1!important;justify-self:center!important}
+:host(#_jig29al) .home-page .home-greeting{grid-column:1!important;grid-row:2!important;justify-self:center!important;margin:16px auto 0!important;text-align:center!important}
+:host(#_jig29al) .home-page .home-search{grid-column:1!important;grid-row:3!important;justify-self:center!important;margin:24px auto 0!important;background:rgba(8,10,14,.12)!important;border-color:color-mix(in srgb,var(--bright-text) 16%,transparent)!important;box-shadow:0 5px 18px #0002!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important}
+@media(max-width:600px){:host(#_jig29al) .home-page .home-hero{bottom:84px!important}}
