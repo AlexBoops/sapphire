@@ -193,8 +193,44 @@
     }, true);
   };
 
+
+  const bindGamesUrlbarVisibility = () => {
+    if (!shadow || shadow.__vaultedGamesUrlbarVisibility) return;
+    const shell = shadow.querySelector(".vaulted-topnav-shell");
+    const toolbar = shell?.querySelector(".vaulted-browser-toolbar");
+    const tabs = shell?.querySelector(".vaulted-sidebar-tabs");
+    const page = shell?.querySelector(":scope > .flex.flex-col.flex-1");
+    if (!shell || !toolbar) return;
+    shadow.__vaultedGamesUrlbarVisibility = true;
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const input = toolbar.querySelector(".vaulted-urlbar input");
+      let pathname = "";
+      try { pathname = new URL(input?.value || "", location.href).pathname; } catch { /* Ignore partial URLs. */ }
+      const activeTabLabel = tabs?.querySelector(".vaulted-sidebar-tab.is-active .vaulted-sidebar-tab-title")?.textContent.trim().toLowerCase();
+      const gamesLibrary = activeTabLabel === "games" || [...(page?.querySelectorAll(".games-page") || [])].some((view) => view.getClientRects().length > 0);
+      const gamePlayer = /\/(?:l|launcher|emu)(?:\/|$)/i.test(pathname);
+      shadow.host.classList.toggle("vaulted-hide-urlbar", gamesLibrary || gamePlayer);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };
+    const observer = new MutationObserver(schedule);
+    if (page) observer.observe(page, { childList: true, subtree: true });
+    if (tabs) observer.observe(tabs, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-selected"] });
+    toolbar.querySelector(".vaulted-urlbar input")?.addEventListener("input", schedule);
+    toolbar.querySelector(".vaulted-urlbar input")?.addEventListener("change", schedule);
+    shadow.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest(".vaulted-sidebar-tab")) setTimeout(schedule, 0);
+    }, true);
+    window.addEventListener("popstate", schedule);
+    window.addEventListener("hashchange", schedule);
+    schedule();
+  };
+
   const tintSidebar = () => {
     if (!shadow) return;
+    bindGamesUrlbarVisibility();
     if (window.__vaultedRedesignEnabled) {
       const settings = readSettings();
       const appAccent = document.documentElement.style.getPropertyValue("--accent").trim()
@@ -223,7 +259,8 @@
         :host(.vaulted-home-active) .home-page .home-greeting{translate:none!important;transform:none!important;margin-top:24px!important;line-height:1.4!important;justify-self:center!important;text-align:center!important}
       :host(.vaulted-home-active) .home-page .home-search{transform:translateY(0) scale(1)!important;transform-origin:center;transition:transform .38s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .32s ease,background-color .32s ease;will-change:transform}
       :host(.vaulted-home-active) .home-page .home-search:hover,:host(.vaulted-home-active) .home-page .home-search:focus-within{transform:translateY(-2px) scale(1.012)!important;border-color:color-mix(in srgb,var(--accent) 34%,var(--bright-text) 16%)!important;box-shadow:0 10px 30px #0003!important}
-      @media(prefers-reduced-motion:reduce){:host(.vaulted-home-active) .home-page .home-search{transition:none!important}}`;
+      @media(prefers-reduced-motion:reduce){:host(.vaulted-home-active) .home-page .home-search{transition:none!important}}
+      :host(.vaulted-hide-urlbar) .vaulted-browser-toolbar .vaulted-urlbar{display:none!important}`;
       if (accentRules.textContent !== accentCss) accentRules.textContent = accentCss;
       if (accentRules !== shadow.lastElementChild) shadow.append(accentRules);
       bindHomeFeatureRefresh();
@@ -264,7 +301,8 @@
         :host(.vaulted-home-active) .home-page .home-greeting{translate:none!important;transform:none!important;margin-top:24px!important;line-height:1.4!important;justify-self:center!important;text-align:center!important}
       :host(.vaulted-home-active) .home-page .home-search{transform:translateY(0) scale(1)!important;transform-origin:center;transition:transform .38s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .32s ease,background-color .32s ease;will-change:transform}
       :host(.vaulted-home-active) .home-page .home-search:hover,:host(.vaulted-home-active) .home-page .home-search:focus-within{transform:translateY(-2px) scale(1.012)!important;border-color:color-mix(in srgb,var(--accent) 34%,var(--bright-text) 16%)!important;box-shadow:0 10px 30px #0003!important}
-      @media(prefers-reduced-motion:reduce){:host(.vaulted-home-active) .home-page .home-search{transition:none!important}}`;
+      @media(prefers-reduced-motion:reduce){:host(.vaulted-home-active) .home-page .home-search{transition:none!important}}
+      :host(.vaulted-hide-urlbar) .vaulted-browser-toolbar .vaulted-urlbar{display:none!important}`;
     if (accentRules.textContent !== accentCss) accentRules.textContent = accentCss;
     const glassHost = sidebar.querySelector(":scope > .vaulted-reactbits-glass-host");
     if (glassHost) { window.VaultedReactBitsSurfaces?.unmount?.(glassHost); glassHost.remove(); }
