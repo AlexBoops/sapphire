@@ -220,7 +220,10 @@
         :host(.vaulted-home-active) .home-page .home-hero{position:fixed!important;inset:0 0 90px 0!important;box-sizing:border-box!important;width:100vw!important;height:auto!important;min-height:0!important;margin:0!important;padding:20px 18px 48px!important;transform:none!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-content:center!important;justify-items:center!important;row-gap:0!important}
         :host(.vaulted-home-active) .home-page .home-title{width:100%!important;display:flex!important;justify-content:center!important}
         :host(.vaulted-home-active) .home-page .home-title-text{display:inline-block!important;translate:0 0!important;animation:none!important}
-        :host(.vaulted-home-active) .home-page .home-greeting{translate:none!important;transform:none!important;margin-top:24px!important;line-height:1.4!important;justify-self:center!important;text-align:center!important}`;
+        :host(.vaulted-home-active) .home-page .home-greeting{translate:none!important;transform:none!important;margin-top:24px!important;line-height:1.4!important;justify-self:center!important;text-align:center!important}
+      :host(.vaulted-home-active) .home-page .home-search{transform:translateY(0) scale(1)!important;transform-origin:center;transition:transform .38s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .32s ease,background-color .32s ease;will-change:transform}
+      :host(.vaulted-home-active) .home-page .home-search:hover,:host(.vaulted-home-active) .home-page .home-search:focus-within{transform:translateY(-2px) scale(1.012)!important;border-color:color-mix(in srgb,var(--accent) 34%,var(--bright-text) 16%)!important;box-shadow:0 10px 30px #0003!important}
+      @media(prefers-reduced-motion:reduce){:host(.vaulted-home-active) .home-page .home-search{transition:none!important}}`;
       if (accentRules.textContent !== accentCss) accentRules.textContent = accentCss;
       if (accentRules !== shadow.lastElementChild) shadow.append(accentRules);
       bindHomeFeatureRefresh();
@@ -258,7 +261,10 @@
       :host(.vaulted-home-active) .home-page .home-hero{position:fixed!important;inset:0 0 90px 0!important;box-sizing:border-box!important;width:100vw!important;height:auto!important;min-height:0!important;margin:0!important;padding:20px 18px 48px!important;transform:none!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-content:center!important;justify-items:center!important;row-gap:0!important}
       :host(.vaulted-home-active) .home-page .home-title{width:100%!important;display:flex!important;justify-content:center!important}
       :host(.vaulted-home-active) .home-page .home-title-text{display:inline-block!important;translate:0 0!important;animation:none!important}
-        :host(.vaulted-home-active) .home-page .home-greeting{translate:none!important;transform:none!important;margin-top:24px!important;line-height:1.4!important;justify-self:center!important;text-align:center!important}`;
+        :host(.vaulted-home-active) .home-page .home-greeting{translate:none!important;transform:none!important;margin-top:24px!important;line-height:1.4!important;justify-self:center!important;text-align:center!important}
+      :host(.vaulted-home-active) .home-page .home-search{transform:translateY(0) scale(1)!important;transform-origin:center;transition:transform .38s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .32s ease,background-color .32s ease;will-change:transform}
+      :host(.vaulted-home-active) .home-page .home-search:hover,:host(.vaulted-home-active) .home-page .home-search:focus-within{transform:translateY(-2px) scale(1.012)!important;border-color:color-mix(in srgb,var(--accent) 34%,var(--bright-text) 16%)!important;box-shadow:0 10px 30px #0003!important}
+      @media(prefers-reduced-motion:reduce){:host(.vaulted-home-active) .home-page .home-search{transition:none!important}}`;
     if (accentRules.textContent !== accentCss) accentRules.textContent = accentCss;
     const glassHost = sidebar.querySelector(":scope > .vaulted-reactbits-glass-host");
     if (glassHost) { window.VaultedReactBitsSurfaces?.unmount?.(glassHost); glassHost.remove(); }
