@@ -77,7 +77,7 @@
       :host([data-vaulted-redesign="active"]) .vrd-brand-mark img { display:block;width:21px;height:21px;object-fit:contain; }
       :host([data-vaulted-redesign="active"]) .vrd-brand-divider { color:color-mix(in srgb,var(--bright-text,#fff) 28%,transparent);font-size:12px;line-height:1; }
       :host([data-vaulted-redesign="active"]) .vrd-brand-name { overflow:hidden;font:550 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:0;text-overflow:ellipsis;white-space:nowrap; }
-      :host([data-vaulted-redesign="active"]) .vrd-brand-wordmark { display:none;overflow:hidden;font:900 13px/1 Lexend,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.045em;text-overflow:ellipsis;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-brand-wordmark { display:none;overflow:hidden;font:700 14px/1 CherriHome,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.045em;text-overflow:ellipsis;white-space:nowrap; }
       :host([data-vaulted-redesign="active"]) .vrd-nav-badge { display:block;color:color-mix(in srgb,var(--bright-text,#fff) 78%,transparent);font:700 16px/1 Inter,ui-sans-serif,system-ui,sans-serif; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-brand-name,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-brand-name,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-brand-name { display:none; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-brand-wordmark,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-brand-wordmark,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-brand-wordmark { display:inline; }

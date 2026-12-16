@@ -208,6 +208,7 @@
       const input = toolbar.querySelector(".vaulted-urlbar input");
       let pathname = "";
       try { pathname = new URL(input?.value || "", location.href).pathname; } catch { /* Ignore partial URLs. */ }
+      shadow.querySelectorAll(".home-page .vaulted-slash-hint").forEach((hint) => hint.style.setProperty("display", "none", "important"));
       const activeTabLabel = tabs?.querySelector(".vaulted-sidebar-tab.is-active .vaulted-sidebar-tab-title")?.textContent.trim().toLowerCase();
       const gamesLibrary = activeTabLabel === "games" || [...(page?.querySelectorAll(".games-page") || [])].some((view) => view.getClientRects().length > 0);
       const gamePlayer = /\/(?:l|launcher|emu)(?:\/|$)/i.test(pathname);
@@ -503,9 +504,9 @@
         .vaulted-home-scene { background:transparent!important; background-image:none!important; }
         .vaulted-logo-glass-host { --vaulted-logo-mask:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)) drop-shadow(0 3px 7px rgba(0,0,0,.26))!important; }
         .vaulted-logo-glass-host>.glass-surface { isolation:isolate!important; }
-        :host(.vaulted-home-active) .home-page .home-title-text { padding-right:.30em!important; }
-        :host(.vaulted-home-active) .home-page .home-title-text::before { transform:translate(90%,-50%)!important; }
-        :host(.vaulted-home-active) .home-page .home-search .vaulted-slash-hint { display:none!important; }
+        :host(#_jig29al.vaulted-home-active.vaulted-home-active) .home-page .home-title-text { padding-right:.20em!important; }
+        :host(#_jig29al.vaulted-home-active.vaulted-home-active) .home-page .home-title-text::before { transform:translate(84%,-50%)!important; }
+        :host(#_jig29al.vaulted-home-active.vaulted-home-active) .home-page form.home-search kbd.vaulted-slash-hint { display:none!important;visibility:hidden!important;width:0!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important; }
         :host .home-page .vaulted-logo-glass-host .glass-surface__canvas { filter:hue-rotate(var(--vaulted-logo-hue,0deg)) saturate(.92) brightness(1.22) contrast(.84) blur(.8px)!important; }
         .vaulted-logo-glass-host .glass-surface::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(255,255,255,.46) 0%,rgba(255,255,255,.28) 55%,rgba(255,255,255,.38) 100%)!important; -webkit-mask-image:var(--vaulted-logo-mask); mask-image:var(--vaulted-logo-mask); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-position:center; mask-position:center; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
         .vaulted-logo-glass-host .glass-surface::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:var(--accent); opacity:.08; mix-blend-mode:color; -webkit-mask-image:var(--vaulted-logo-mask); mask-image:var(--vaulted-logo-mask); -webkit-mask-size:contain; mask-size:contain; -webkit-mask-position:center; mask-position:center; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; }
