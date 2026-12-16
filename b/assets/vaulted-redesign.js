@@ -146,7 +146,7 @@
        @keyframes vrd-settings-in { to { opacity:1 } } @keyframes vrd-settings-panel-in { to { transform:translateY(0) scale(1) } }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links { display:none!important; }
       :host(#_jig29al) .home-page .home-credit{display:block!important;position:fixed!important;left:50%!important;bottom:8px!important;z-index:100!important;transform:translateX(-50%)!important;margin:0!important;opacity:1!important;pointer-events:auto!important;font:600 12px/1.2 VaultedSans,ui-sans-serif,system-ui,sans-serif!important;letter-spacing:-.025em!important;white-space:nowrap!important;text-align:center!important;color:transparent!important;-webkit-text-fill-color:transparent!important;background:none!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;text-shadow:0 1px 4px #0006!important}
-      :host(#_jig29al) .home-page .home-credit a{display:inline-block!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font:inherit!important;text-decoration:none!important;background-image:linear-gradient(180deg,color-mix(in srgb,white 52%,var(--accent)),color-mix(in srgb,var(--accent) 82%,#102018))!important;background-clip:text!important;-webkit-background-clip:text!important}
+      :host(#_jig29al) .home-page .home-credit a{display:inline-block!important;color:transparent!important;-webkit-text-fill-color:transparent!important;font:inherit!important;text-decoration:none!important;background-image:linear-gradient(100deg,var(--accent-2,var(--accent)),var(--accent) 55%,color-mix(in srgb,white 56%,var(--accent)))!important;background-clip:text!important;-webkit-background-clip:text!important}
       :host([data-vaulted-redesign="active"]) .home-page .vaulted-greeting-glass-host { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-greeting { color:#fff!important;background:none!important;background-image:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 5px #0009!important; }
       @media(max-width:1000px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(6,60px);gap:10px 7px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut{width:60px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon{width:54px;height:54px;border-radius:14px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon img,:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon svg{width:30px;height:30px}}
@@ -159,7 +159,8 @@
       const activeTab = sourceTabs.querySelector(':scope > .vaulted-sidebar-tab[aria-selected="true"]');
       const activeTitle = activeTab?.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
       const homeActive = !activeTitle || activeTitle === "Home" || activeTitle === "New Tab";
-      setImportant(pageColumn, "inset", homeActive ? "0px" : mobile ? "84px 0px 0px" : "90px 0px 0px");
+      const gamePlayer = root.host.classList.contains("vaulted-hide-urlbar");
+      setImportant(pageColumn, "inset", homeActive ? "0px" : mobile ? gamePlayer ? "38px 0px 0px" : "84px 0px 0px" : gamePlayer ? "40px 0px 0px" : "90px 0px 0px");
       for (const node of pageColumn.querySelectorAll(".vaulted-page-inset,.vaulted-page-surface,.vaulted-page-inset > .relative.flex.min-h-0.flex-1,.home-page")) {
         setImportant(node, "border-radius", "0");
         setImportant(node, "clip-path", "none");
@@ -559,9 +560,9 @@
         || pageColumn.querySelector(".vaulted-page-surface");
       const currentHome = pageColumn.querySelector(".home-page");
       const homeActive = isHomeTabActive();
-      setImportant(siteNav, "display", homeActive ? "flex" : "none");
-      setImportant(toolbar, "display", homeActive ? "none" : "flex");
       const urlbarHidden = root.host.classList.contains("vaulted-hide-urlbar");
+      setImportant(siteNav, "display", homeActive ? "flex" : "none");
+      setImportant(toolbar, "display", homeActive || urlbarHidden ? "none" : "flex");
       setImportant(address, "display", urlbarHidden ? "none" : "flex");
       setImportant(tabBar, "display", homeActive ? "none" : "flex");
       setImportant(tabBar, "top", "0px");

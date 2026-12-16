@@ -209,10 +209,8 @@
       let pathname = "";
       try { pathname = new URL(input?.value || "", location.href).pathname; } catch { /* Ignore partial URLs. */ }
       shadow.querySelectorAll(".home-page .vaulted-slash-hint").forEach((hint) => hint.style.setProperty("display", "none", "important"));
-      const activeTabLabel = tabs?.querySelector(".vaulted-sidebar-tab.is-active .vaulted-sidebar-tab-title")?.textContent.trim().toLowerCase();
-      const gamesLibrary = activeTabLabel === "games" || [...(page?.querySelectorAll(".games-page") || [])].some((view) => view.getClientRects().length > 0);
       const gamePlayer = /\/(?:l|launcher|emu)(?:\/|$)/i.test(pathname);
-      shadow.host.classList.toggle("vaulted-hide-urlbar", gamesLibrary || gamePlayer);
+      shadow.host.classList.toggle("vaulted-hide-urlbar", gamePlayer);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };
     const observer = new MutationObserver(schedule);

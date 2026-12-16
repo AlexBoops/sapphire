@@ -3015,7 +3015,7 @@
 
 
 /* Match the virtualized Games grid to the available width and use square artwork tiles. */
-.vault-games-library.games-page .vault-games-grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,140px),1fr)) !important; gap: 14px !important; }
+.vault-games-library.games-page .vault-games-grid { grid-template-columns: repeat(9,minmax(0,1fr)) !important; gap: 14px !important; }
 .vault-games-library.games-page .vault-game-motion-wrapper,
 .vault-games-library.games-page .vault-game-card { aspect-ratio: 1 !important; }
 
@@ -3054,3 +3054,12 @@
 :host(#_jig29al) .home-page .home-greeting{text-shadow:0 1px 4px rgba(0,0,0,.58),0 2px 8px rgba(0,0,0,.28)!important}
 :host(#_jig29al) .home-page .home-search{grid-column:1!important;grid-row:3!important;justify-self:center!important;margin:24px auto 0!important;background:rgba(8,10,14,.12)!important;border-color:color-mix(in srgb,var(--bright-text) 16%,transparent)!important;box-shadow:0 5px 18px #0002!important;backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important}
 @media(max-width:600px){:host(#_jig29al) .home-page .home-hero{bottom:84px!important}}
+
+/* Compact, legible game actions for the denser nine-column library grid. */
+.vault-games-library.games-page .vault-game-card .vaulted-card-actions{top:6px!important;right:6px!important;gap:4px!important;opacity:.95!important}
+.vault-games-library.games-page .vault-game-card .vaulted-card-action{width:23px!important;height:23px!important;min-width:23px!important;padding:0!important;border:1px solid color-mix(in srgb,var(--bright-text) 24%,transparent)!important;border-radius:8px!important;background:color-mix(in srgb,var(--bg-1-base) 82%,transparent)!important;color:var(--bright-text)!important;box-shadow:0 2px 7px #0006!important;backdrop-filter:blur(8px)!important}
+.vault-games-library.games-page .vault-game-card .vaulted-card-action svg{width:12px!important;height:12px!important}
+.vault-games-library.games-page .vault-game-card .vaulted-card-action:hover,.vault-games-library.games-page .vault-game-card .vaulted-card-action:focus-visible{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 32%,var(--bg-1-base))!important;color:var(--bright-text)!important;transform:translateY(-1px)!important}
+.vault-games-library.games-page .vault-game-card .vaulted-card-favorite.is-favorite{border-color:color-mix(in srgb,var(--accent) 65%,transparent)!important;color:var(--accent)!important}
+
+@media(max-width:700px){.vault-games-library.games-page .vault-games-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,116px),1fr))!important}}
