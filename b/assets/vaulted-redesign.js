@@ -129,7 +129,10 @@
     root.append(style);
     const syncPagePosition = () => {
       const mobile = window.matchMedia("(max-width:600px)").matches;
-      setImportant(pageColumn, "inset", mobile ? "0px 0px 84px" : "0px 0px 90px");
+      const activeTab = sourceTabs.querySelector(':scope > .vaulted-sidebar-tab[aria-selected="true"]');
+      const activeTitle = activeTab?.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
+      const homeActive = !activeTitle || activeTitle === "Home" || activeTitle === "New Tab";
+      setImportant(pageColumn, "inset", homeActive ? "0px 0px 40px" : mobile ? "0px 0px 84px" : "0px 0px 90px");
       for (const node of pageColumn.querySelectorAll(".vaulted-page-inset,.vaulted-page-surface,.vaulted-page-inset > .relative.flex.min-h-0.flex-1,.home-page")) {
         setImportant(node, "border-radius", "0");
         setImportant(node, "clip-path", "none");
@@ -445,9 +448,11 @@
       const currentPageSurface = currentPageContent?.querySelector(":scope > .vaulted-page-surface")
         || pageColumn.querySelector(".vaulted-page-surface");
       const currentHome = pageColumn.querySelector(".home-page");
-      setImportant(siteNav, "display", isHomeTabActive() ? "flex" : "none");
-      setImportant(address, "display", isHomeTabActive() ? "none" : "flex");
-      setImportant(toolbar, "justify-content", isHomeTabActive() ? "space-between" : "flex-start");
+      const homeActive = isHomeTabActive();
+      setImportant(siteNav, "display", homeActive ? "flex" : "none");
+      setImportant(toolbar, "display", homeActive ? "none" : "flex");
+      setImportant(tabBar, "bottom", homeActive ? "0px" : window.matchMedia("(max-width:600px)").matches ? "46px" : "50px");
+      setImportant(currentHome?.querySelector(".home-hero"), "inset", homeActive ? "0px 0px 40px" : "0px");
       setImportant(currentPageInset, "position", "relative");
       setImportant(currentPageInset, "inset", "auto");
       setImportant(currentPageInset, "display", "flex");
