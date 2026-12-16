@@ -132,6 +132,17 @@
        :host([data-vaulted-redesign="active"]) .vrd-about-credit-name { color:var(--bright-text,#fff);font-weight:550; }
        :host([data-vaulted-redesign="active"]) .vrd-about-credit-name a { color:#93c5fd;text-decoration:underline;text-underline-offset:3px; }
        :host([data-vaulted-redesign="active"]) .vrd-about-credit-role { flex:none;color:color-mix(in srgb,var(--bright-text,#fff) 56%,transparent);font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:right; }
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-picker{margin-top:22px;padding-top:18px;border-top:1px solid color-mix(in srgb,var(--bright-text,#fff) 10%,transparent)}
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-title{margin:0;font-size:14px;font-weight:650}
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-description{margin:5px 0 13px;color:color-mix(in srgb,var(--bright-text,#fff) 58%,transparent);font-size:12px;line-height:1.45}
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-card{display:flex;min-width:0;flex-direction:column;gap:7px;padding:5px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 12%,transparent);border-radius:13px;background:color-mix(in srgb,var(--bg-2-base,#29313a) 44%,transparent);color:var(--bright-text,#fff);font:550 11px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent,#67c9c1) 55%,transparent);background:color-mix(in srgb,var(--bg-2-base,#29313a) 75%,transparent)}
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-card[aria-pressed="true"]{border-color:var(--accent,#67c9c1);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent,#67c9c1) 28%,transparent)}
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-card img,:host([data-vaulted-redesign="active"]) .appearance-wallpaper-plus{display:grid;place-items:center;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;background:color-mix(in srgb,var(--bright-text,#fff) 8%,transparent)}
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-card>span:last-child{padding:0 3px 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+       :host([data-vaulted-redesign="active"]) .appearance-wallpaper-plus{color:color-mix(in srgb,var(--bright-text,#fff) 62%,transparent);font-size:28px;font-weight:300}
+       @media(max-width:520px){:host([data-vaulted-redesign="active"]) .appearance-wallpaper-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
        @keyframes vrd-settings-in { to { opacity:1 } } @keyframes vrd-settings-panel-in { to { transform:translateY(0) scale(1) } }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-credit { display:none!important; }
