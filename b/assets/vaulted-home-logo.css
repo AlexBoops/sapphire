@@ -3025,3 +3025,6 @@
 :host(.vaulted-home-active) .home-page .home-search { grid-column:1!important;grid-row:3!important;margin:20px auto 0!important;background:color-mix(in srgb,var(--bg-base) 9%,transparent)!important;border-color:color-mix(in srgb,var(--bright-text) 18%,transparent)!important;box-shadow:0 5px 18px #0002!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important; }
 :host(.vaulted-home-active) .home-page .home-search .sb-input { background:transparent!important; }
 :host(.vaulted-home-active) .home-page .home-hero .vrd-home-shortcuts { display:grid!important;grid-column:1!important;grid-row:4!important;justify-self:center!important;margin:14px auto 0!important; }
+
+/* Reset legacy date pseudo-element positioning so the Vaulted mark occupies its own flex slot. */
+:host(.vaulted-home-active) .home-page .home-title::before { position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important; }
