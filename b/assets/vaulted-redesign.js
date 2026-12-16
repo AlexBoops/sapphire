@@ -147,7 +147,7 @@
       const activeTab = sourceTabs.querySelector(':scope > .vaulted-sidebar-tab[aria-selected="true"]');
       const activeTitle = activeTab?.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
       const homeActive = !activeTitle || activeTitle === "Home" || activeTitle === "New Tab";
-      setImportant(pageColumn, "inset", homeActive ? "0px 0px 40px" : mobile ? "0px 0px 84px" : "0px 0px 90px");
+      setImportant(pageColumn, "inset", homeActive ? "0px" : mobile ? "0px 0px 84px" : "0px 0px 90px");
       for (const node of pageColumn.querySelectorAll(".vaulted-page-inset,.vaulted-page-surface,.vaulted-page-inset > .relative.flex.min-h-0.flex-1,.home-page")) {
         setImportant(node, "border-radius", "0");
         setImportant(node, "clip-path", "none");
@@ -549,8 +549,9 @@
       const homeActive = isHomeTabActive();
       setImportant(siteNav, "display", homeActive ? "flex" : "none");
       setImportant(toolbar, "display", homeActive ? "none" : "flex");
+      setImportant(tabBar, "display", homeActive ? "none" : "flex");
       setImportant(tabBar, "bottom", homeActive ? "0px" : window.matchMedia("(max-width:600px)").matches ? "46px" : "50px");
-      setImportant(currentHome?.querySelector(".home-hero"), "inset", homeActive ? "0px 0px 40px" : "0px");
+      if (homeActive) setImportant(currentHome?.querySelector(".home-hero"), "inset", "0px");
       setImportant(currentPageInset, "position", "relative");
       setImportant(currentPageInset, "inset", "auto");
       setImportant(currentPageInset, "display", "flex");
