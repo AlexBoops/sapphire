@@ -3028,3 +3028,6 @@
 
 /* Reset legacy date pseudo-element positioning so the Vaulted mark occupies its own flex slot. */
 :host(.vaulted-home-active) .home-page .home-title::before { position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important; }
+
+/* Home wordmark is text only; omit the Vault SVG mark on the landing page. */
+:host(.vaulted-home-active) .home-page .home-title::before { content:none!important;display:none!important; }
