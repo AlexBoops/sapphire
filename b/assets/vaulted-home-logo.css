@@ -3031,3 +3031,11 @@
 
 /* Home wordmark is text only; omit the Vault SVG mark on the landing page. */
 :host(.vaulted-home-active) .home-page .home-title::before { content:none!important;display:none!important; }
+
+
+/* Use the bundled Geist face and center the complete Home lockup in the viewport. */
+@font-face{font-family:Geist;src:url("./Geist-Variable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+:host(.vaulted-home-active) .home-page .home-hero{position:fixed!important;inset:0 0 90px 0!important;box-sizing:border-box!important;width:100vw!important;height:auto!important;min-height:0!important;margin:0!important;transform:none!important}
+:host(.vaulted-home-active) .home-page .home-title-text{font-family:Geist,ui-sans-serif,system-ui,sans-serif!important}
+:host(.vaulted-home-active) .home-page .home-search .vaulted-slash-hint{display:none!important}
+@media(max-width:600px){:host(.vaulted-home-active) .home-page .home-hero{bottom:84px!important}}
