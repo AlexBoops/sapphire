@@ -17,3 +17,5 @@ Deploy the repository through the Cloudflare Workers or Pages project that serve
 The earlier implementation used a same-origin relay by default and migrated previously saved built-in endpoints. The current default is the direct Cherri endpoint above; explicit custom endpoints remain supported. The relay also accepts its own request origin, so custom Vaulted hostnames work without a hard-coded hostname change.
 
 Before initializing the transport, the client attempts an eight-second WebSocket handshake. Startup is limited to three attempts and reports connection failure rather than endlessly loading. A handshake confirms connectivity at that moment, not game availability or a lasting connection. This does not override managed-device or network policies blocking WebSockets.
+
+The client also asks the shared worker for endpoints that have returned a valid Wisp hello, then uses that result to choose the initial built-in endpoint. On mux, TLS handshake EOF, or unexpected EOF failures, Epoxy rebuilds and forces endpoint rotation before retrying the request.
