@@ -3039,8 +3039,8 @@
 @media(max-width:600px){:host(.vaulted-home-active) .home-page .home-hero{bottom:84px!important}}
 
 /* Use the rounded Quicksand wordmark style from the Cherri font list. */
-@font-face{font-family:CherriHome;src:url("./Quicksand.ttf") format("truetype");font-style:normal;font-weight:300 700;font-display:swap}
-:host(#_jig29al) .home-page .home-title-text{font-family:CherriHome,ui-sans-serif,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.045em!important}
+@font-face{font-family:VaultedSans;src:url("./Quicksand.ttf") format("truetype");font-style:normal;font-weight:300 700;font-display:swap}
+:host(#_jig29al) .home-page .home-title-text{font-family:VaultedSans,ui-sans-serif,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.045em!important}
 
 /* Keep the gradient clean and add only a low-key shadow for contrast. */
 :host(#_jig29al) .home-page .home-title-text{ -webkit-text-stroke:0!important;filter:drop-shadow(0 2px 4px #000b) drop-shadow(0 5px 12px #0008)!important; }
