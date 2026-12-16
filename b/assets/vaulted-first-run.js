@@ -49,6 +49,8 @@
   let state = { step: 0, accent: WALLPAPER_ACCENTS[WALLPAPERS[0].file], background: WALLPAPERS[0], backgroundTouched: false, engine: "brave" };
   let overlay = null;
   let accentStyleInstalled = false;
+  let settingsPickerMode = false;
+  let settingsPickerSnapshot = null;
 
   // Keep a reference to the app's closed shadow root so its sidebar can inherit the chosen tint.
   const attachShadow = Element.prototype.attachShadow;
@@ -518,6 +520,34 @@
     tintSidebar();
   };
 
+  function openSettingsBackgroundPicker() {
+    settingsPickerMode = true;
+    settingsPickerSnapshot = { accent: state.accent, background: { ...state.background }, backgroundTouched: state.backgroundTouched };
+    state.step = 0;
+    state.backgroundTouched = false;
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.className = "vfr-overlay";
+      overlay.addEventListener("keydown", (event) => { if (event.key === "Escape") event.stopPropagation(); });
+      document.body.append(overlay);
+    }
+    render();
+    overlay.querySelector("[data-cancel]")?.focus();
+  }
+
+  function cancelSettingsBackgroundPicker() {
+    if (!settingsPickerMode) return;
+    settingsPickerMode = false;
+    if (settingsPickerSnapshot) {
+      state.accent = settingsPickerSnapshot.accent;
+      state.background = settingsPickerSnapshot.background;
+      state.backgroundTouched = settingsPickerSnapshot.backgroundTouched;
+    }
+    settingsPickerSnapshot = null;
+    overlay?.remove();
+    overlay = null;
+  }
+
   const style = document.createElement("style");
   style.textContent = `
     .vfr-overlay{position:fixed;inset:0;z-index:2147483000;display:block;overflow:auto;padding:0;background:#121114;font-family:Lexend,Inter,ui-sans-serif,system-ui,sans-serif;color:#f4f3f7}
@@ -536,13 +566,13 @@
 
   function render() {
     const prevScroll = overlay.querySelector(".vfr-content")?.scrollTop || 0;
-    const steps = ["background", "engine"];
+    const steps = settingsPickerMode ? ["background"] : ["background", "engine"];
     const stepMarkup = state.step === 0
       ? `<p class="vfr-label">wallpaper</p><div class="vfr-wallpapers">${WALLPAPERS.map((wallpaper) => `<button class="vfr-wall ${state.background.file === wallpaper.file ? "sel" : ""}" type="button" data-wall="${wallpaper.file}" aria-pressed="${state.background.file === wallpaper.file}" aria-label="Choose ${wallpaper.name} wallpaper"><img src="${ASSET_ROOT}wallpapers/thumbs/${wallpaper.thumb}" alt=""><span>${wallpaper.name}</span></button>`).join("")}<button class="vfr-upload ${state.background.custom ? "sel" : ""}" type="button" data-upload aria-pressed="${!!state.background.custom}" aria-label="Choose a custom background"><span class="vfr-upload-preview">${state.background.custom ? "" : '<b aria-hidden="true">+</b>'}</span><span>${state.background.custom ? state.background.name : "Choose your own"}</span></button><input class="vfr-file-input" data-background-file type="file" accept="image/*,.gif" aria-label="Choose an image or GIF background"></div>`
       : `<p class="vfr-label">search engine</p><div class="vfr-engines">${ENGINES.map((engine) => `<button class="vfr-engine ${state.engine === engine.id ? "sel" : ""}" type="button" data-engine="${engine.id}" aria-pressed="${state.engine === engine.id}"><i class="vfr-radio"></i><span><b>${engine.name}</b><small>${engine.note}</small></span></button>`).join("")}</div>`;
     const titles = ["Pick a background", "Pick a search engine"];
     const descriptions = ["Choose a wallpaper. Its colors will tint buttons and highlights.", "Choose the search engine Vaulted uses when you search from the home bar."];
-    overlay.innerHTML = `<section class="vfr-panel" aria-labelledby="vfr-title"><header class="vfr-head"><div class="vfr-progress">${steps.map((_, i) => `<span class="${i <= state.step ? "on" : ""}"></span>`).join("")}</div><div class="vfr-steps">${steps.map((name, i) => `<span class="${i === state.step ? "on" : ""}">${name}</span>`).join("")}</div></header><main class="vfr-content"><p class="vfr-eyebrow">WELCOME TO VAULTED</p><h1 class="vfr-title" id="vfr-title">${titles[state.step]}</h1><p class="vfr-subtitle">${descriptions[state.step]}</p>${stepMarkup}</main><footer class="vfr-foot"><span class="vfr-footnote">Your choices can be changed later in Settings.</span><div class="vfr-actions">${state.step ? `<button class="vfr-btn vfr-back" type="button" data-back>Back</button>` : ""}<button class="vfr-btn vfr-next" type="button" data-next>${state.step === 1 ? "Finish" : "Next"}</button></div></footer></section>`;
+    overlay.innerHTML = `<section class="vfr-panel" aria-labelledby="vfr-title"><header class="vfr-head"><div class="vfr-progress">${steps.map((_, i) => `<span class="${i <= state.step ? "on" : ""}"></span>`).join("")}</div><div class="vfr-steps">${steps.map((name, i) => `<span class="${i === state.step ? "on" : ""}">${name}</span>`).join("")}</div></header><main class="vfr-content"><p class="vfr-eyebrow">WELCOME TO VAULTED</p><h1 class="vfr-title" id="vfr-title">${titles[state.step]}</h1><p class="vfr-subtitle">${descriptions[state.step]}</p>${stepMarkup}</main><footer class="vfr-foot"><span class="vfr-footnote">${settingsPickerMode ? "Your wallpaper can be changed anytime in Settings." : "Your choices can be changed later in Settings."}</span><div class="vfr-actions">${settingsPickerMode ? `<button class="vfr-btn vfr-back" type="button" data-cancel>Cancel</button>` : state.step ? `<button class="vfr-btn vfr-back" type="button" data-back>Back</button>` : ""}<button class="vfr-btn vfr-next" type="button" data-next>${settingsPickerMode ? "Apply" : state.step === 1 ? "Finish" : "Next"}</button></div></footer></section>`;
     const contentEl = overlay.querySelector(".vfr-content");
     if (state.background.custom) {
       const customPreview = overlay.querySelector(".vfr-upload-preview");
@@ -558,7 +588,7 @@
       savePreferences();
     });
     overlay.querySelectorAll("[data-wall]").forEach((button) => button.addEventListener("click", () => {
-      state.background = WALLPAPERS.find((item) => item.file === button.dataset.wall) || WALLPAPERS[0]; state.accent = WALLPAPER_ACCENTS[state.background.file]; state.backgroundTouched = true; savePreferences(); render();
+      state.background = WALLPAPERS.find((item) => item.file === button.dataset.wall) || WALLPAPERS[0]; state.accent = WALLPAPER_ACCENTS[state.background.file]; state.backgroundTouched = true; if (!settingsPickerMode) savePreferences(); render();
     }));
     const fileInput = overlay.querySelector("[data-background-file]");
     overlay.querySelector("[data-upload]")?.addEventListener("click", () => fileInput?.click());
@@ -573,7 +603,7 @@
         if (!value.startsWith("data:image/")) { alert("That background could not be read as an image."); return; }
         state.background = { name: file.name || "Custom background", file: "custom", value, custom: true };
         state.backgroundTouched = true;
-        sampleWallpaperAccent(value).then((accent) => { if (accent) state.accent = accent; savePreferences(); render(); });
+        sampleWallpaperAccent(value).then((accent) => { if (accent) state.accent = accent; if (!settingsPickerMode) savePreferences(); render(); });
       };
       reader.readAsDataURL(file);
     });
@@ -581,8 +611,10 @@
       state.engine = button.dataset.engine; savePreferences(); render();
     }));
     overlay.querySelector("[data-back]")?.addEventListener("click", () => { state.step -= 1; render(); });
+    overlay.querySelector("[data-cancel]")?.addEventListener("click", cancelSettingsBackgroundPicker);
     overlay.querySelector("[data-next]")?.addEventListener("click", () => {
       if (state.step === 0) state.backgroundTouched = true;
+      if (settingsPickerMode) { savePreferences(); settingsPickerMode = false; settingsPickerSnapshot = null; location.reload(); return; }
       if (state.step < 1) { state.step += 1; render(); return; }
       savePreferences();
       try { localStorage.setItem(SETUP_DONE_KEY, "1"); } catch { /* Keep setup visible if storage is unavailable. */ }
@@ -630,6 +662,7 @@
     render();
   }
 
+  window.addEventListener("vaulted:open-wallpaper-picker", openSettingsBackgroundPicker);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(start, 450), { once: true });
   else setTimeout(start, 450);
 })();
