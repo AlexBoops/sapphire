@@ -42,8 +42,8 @@
       :host([data-vaulted-redesign="active"]) .vaulted-page-inset .home-page { position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important; }
       :host([data-vaulted-redesign="active"]) .vaulted-redesign { position:fixed!important;inset:0!important;z-index:1000!important;display:block!important;pointer-events:none!important;color:var(--bright-text,#f4f5f8);font:500 13px/1.2 Inter,ui-sans-serif,system-ui,sans-serif; }
       :host([data-vaulted-redesign="active"]) .vrd-tabs,:host([data-vaulted-redesign="active"]) .vrd-toolbar { display:flex;align-items:center;gap:8px;min-width:0;padding:0 12px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 58%,transparent);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border-bottom:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);pointer-events:auto; }
-      :host([data-vaulted-redesign="active"]) .vrd-tabs { position:absolute;left:0;right:0;bottom:50px;box-sizing:border-box;height:40px;justify-content:flex-start;gap:4px;padding:2px 10px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0; }
-      :host([data-vaulted-redesign="active"]) .vrd-toolbar { position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;height:50px;gap:8px;border-top:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-bottom:0; }
+      :host([data-vaulted-redesign="active"]) .vrd-tabs { position:absolute;left:0;right:0;top:0;bottom:auto;box-sizing:border-box;height:40px;justify-content:flex-start;gap:4px;padding:2px 10px;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0; }
+      :host([data-vaulted-redesign="active"]) .vrd-toolbar { position:absolute;left:0;right:0;top:40px;bottom:auto;box-sizing:border-box;height:50px;gap:8px;border-top:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-bottom:0; }
       :host([data-vaulted-redesign="active"]) .vrd-tablist { display:flex;flex-flow:row nowrap;align-items:center;gap:2px;flex:0 1 auto;min-width:0;max-width:calc(100% - 38px);height:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none; }
       :host([data-vaulted-redesign="active"]) .vrd-tab { position:relative;display:flex;align-items:center;flex:0 1 220px;width:220px;min-width:112px;max-width:220px;height:36px;border:1px solid transparent;border-bottom-color:transparent;border-radius:12px 12px 0 0;background:transparent;color:inherit; }
       :host([data-vaulted-redesign="active"]) .vrd-tab[aria-selected="true"] { background:color-mix(in srgb,var(--bg-2-base,#29313a) 78%,transparent);border-color:color-mix(in srgb,var(--bright-text,#fff) 11%,transparent);border-bottom-color:transparent; }
@@ -151,7 +151,7 @@
       :host([data-vaulted-redesign="active"]) .home-page .home-greeting { color:#fff!important;background:none!important;background-image:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 5px #0009!important; }
       @media(max-width:1000px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(6,60px);gap:10px 7px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut{width:60px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon{width:54px;height:54px;border-radius:14px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon img,:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon svg{width:30px;height:30px}}
       @media(max-width:700px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(4,56px);gap:10px 8px}}
-       @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:0 0 84px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{bottom:46px;height:38px;padding:1px 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{height:46px;gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-tablist{max-width:calc(100% - 32px)}:host([data-vaulted-redesign="active"]) .vrd-tab{min-width:90px}:host([data-vaulted-redesign="active"]) .vrd-new-tab{width:24px;height:30px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:6px;width:150px;height:38px;padding:6px 10px;border-radius:22px}:host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered{width:calc(100vw - 18px);height:116px;padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-row{align-items:flex-start;flex-direction:column;gap:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-control{width:100%;max-width:100%}}
+       @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:0 0 84px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{top:0;bottom:auto;height:38px;padding:1px 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{top:38px;bottom:auto;height:46px;gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-tablist{max-width:calc(100% - 32px)}:host([data-vaulted-redesign="active"]) .vrd-tab{min-width:90px}:host([data-vaulted-redesign="active"]) .vrd-new-tab{width:24px;height:30px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:6px;width:150px;height:38px;padding:6px 10px;border-radius:22px}:host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered{width:calc(100vw - 18px);height:116px;padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-row{align-items:flex-start;flex-direction:column;gap:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-control{width:100%;max-width:100%}}
     `;
     root.append(style);
     const syncPagePosition = () => {
@@ -159,7 +159,7 @@
       const activeTab = sourceTabs.querySelector(':scope > .vaulted-sidebar-tab[aria-selected="true"]');
       const activeTitle = activeTab?.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
       const homeActive = !activeTitle || activeTitle === "Home" || activeTitle === "New Tab";
-      setImportant(pageColumn, "inset", homeActive ? "0px" : mobile ? "0px 0px 84px" : "0px 0px 90px");
+      setImportant(pageColumn, "inset", homeActive ? "0px" : mobile ? "84px 0px 0px" : "90px 0px 0px");
       for (const node of pageColumn.querySelectorAll(".vaulted-page-inset,.vaulted-page-surface,.vaulted-page-inset > .relative.flex.min-h-0.flex-1,.home-page")) {
         setImportant(node, "border-radius", "0");
         setImportant(node, "clip-path", "none");
@@ -561,8 +561,11 @@
       const homeActive = isHomeTabActive();
       setImportant(siteNav, "display", homeActive ? "flex" : "none");
       setImportant(toolbar, "display", homeActive ? "none" : "flex");
+      const urlbarHidden = root.host.classList.contains("vaulted-hide-urlbar");
+      setImportant(address, "display", urlbarHidden ? "none" : "flex");
       setImportant(tabBar, "display", homeActive ? "none" : "flex");
-      setImportant(tabBar, "bottom", homeActive ? "0px" : window.matchMedia("(max-width:600px)").matches ? "46px" : "50px");
+      setImportant(tabBar, "top", "0px");
+      setImportant(tabBar, "bottom", "auto");
       if (homeActive) setImportant(currentHome?.querySelector(".home-hero"), "inset", "0px");
       setImportant(currentPageInset, "position", "relative");
       setImportant(currentPageInset, "inset", "auto");
@@ -600,6 +603,7 @@
       if (root.activeElement !== addressInput) addressInput.value = sourceInput?.value || "";
     });
     observer.observe(app, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "style", "aria-selected"] });
+    observer.observe(root.host, { attributes: true, attributeFilter: ["class"] });
     window.addEventListener("resize", applyLayout, { passive: true });
   });
 })();
