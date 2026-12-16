@@ -252,6 +252,7 @@
         siteNav.classList.remove("vrd-expanded");
         brandRow.setAttribute("aria-expanded", "false");
         if (label.toLowerCase() === "settings") { openSettings(); return; }
+        if (label.toLowerCase() === "about") { openSettings(); window.setTimeout(() => window.dispatchEvent(new CustomEvent("vaulted:show-about")), 100); return; }
         brandName.textContent = label;
         original.click();
       });
@@ -261,8 +262,11 @@
     const featureButtons = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")];
     for (const original of featureButtons) {
       const label = (original.querySelector("span")?.textContent || original.getAttribute("aria-label") || original.title).trim();
-      if (label) addSiteLink(label, original);
+      if (label && !/^(profile|about)$/i.test(label)) addSiteLink(label, original);
     }
+    const aboutTemplate = document.createElement("span");
+    aboutTemplate.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>';
+    addSiteLink("About", aboutTemplate);
     siteNav.append(brandRow, siteLinks);
     layer.append(tabBar, toolbar, siteNav);
     root.append(layer);
@@ -442,6 +446,8 @@
         || pageColumn.querySelector(".vaulted-page-surface");
       const currentHome = pageColumn.querySelector(".home-page");
       setImportant(siteNav, "display", isHomeTabActive() ? "flex" : "none");
+      setImportant(address, "display", isHomeTabActive() ? "none" : "flex");
+      setImportant(toolbar, "justify-content", isHomeTabActive() ? "space-between" : "flex-start");
       setImportant(currentPageInset, "position", "relative");
       setImportant(currentPageInset, "inset", "auto");
       setImportant(currentPageInset, "display", "flex");
