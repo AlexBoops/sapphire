@@ -117,6 +117,21 @@
        :host([data-vaulted-redesign="active"]) .vrd-settings-control { box-sizing:border-box;min-width:180px;max-width:58%;height:36px;padding:0 10px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 16%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg-2-base,#29313a) 90%,transparent);color:inherit;font:500 12px Inter,ui-sans-serif,system-ui,sans-serif; }
        :host([data-vaulted-redesign="active"]) .vrd-settings-control[type="range"] { min-width:120px;padding:0;border:0;background:transparent;accent-color:var(--accent,#67c9c1); }
        :host([data-vaulted-redesign="active"]) .vrd-settings-upload { flex:none;height:36px;padding:0 13px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 15%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg-2-base,#29313a) 90%,transparent);color:inherit;font:550 12px Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-backdrop { position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:#05091299;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto;opacity:0;animation:vrd-settings-in .2s ease-out forwards; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-window { display:flex;flex-direction:column;width:min(720px,calc(100vw - 32px));max-height:min(780px,calc(100dvh - 40px));overflow:hidden;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 14%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 96%,transparent);color:var(--bright-text,#f4f5f8);box-shadow:0 28px 90px #0009;transform:translateY(12px) scale(.98);animation:vrd-settings-panel-in .34s cubic-bezier(.2,.8,.2,1) forwards; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-head { display:flex;align-items:center;justify-content:space-between;padding:19px 22px 15px;border-bottom:1px solid color-mix(in srgb,var(--bright-text,#fff) 10%,transparent); }
+       :host([data-vaulted-redesign="active"]) .vrd-about-title { margin:0;font-size:19px;font-weight:650; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-close { display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:10px;background:transparent;color:inherit;font-size:22px;cursor:pointer; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-close:hover { background:color-mix(in srgb,var(--bright-text,#fff) 9%,transparent); }
+       :host([data-vaulted-redesign="active"]) .vrd-about-content { overflow:auto;padding:20px 22px 24px; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-card { padding:16px 18px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-radius:16px;background:color-mix(in srgb,var(--bg-2-base,#29313a) 40%,transparent); }
+       :host([data-vaulted-redesign="active"]) .vrd-about-card + .vrd-about-card { margin-top:14px; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-card-title { margin:0 0 13px;font-size:13px;font-weight:650; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-credit { display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:7px 0;border-bottom:1px solid color-mix(in srgb,var(--bright-text,#fff) 6%,transparent);font-size:12px; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-credit:last-child { border-bottom:0; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-credit-name { color:var(--bright-text,#fff);font-weight:550; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-credit-name a { color:#93c5fd;text-decoration:underline;text-underline-offset:3px; }
+       :host([data-vaulted-redesign="active"]) .vrd-about-credit-role { flex:none;color:color-mix(in srgb,var(--bright-text,#fff) 56%,transparent);font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:right; }
        @keyframes vrd-settings-in { to { opacity:1 } } @keyframes vrd-settings-panel-in { to { transform:translateY(0) scale(1) } }
       :host([data-vaulted-redesign="active"]) .home-page .home-feature-links { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-credit { display:none!important; }
@@ -255,7 +270,7 @@
         siteNav.classList.remove("vrd-expanded");
         brandRow.setAttribute("aria-expanded", "false");
         if (label.toLowerCase() === "settings") { openSettings(); return; }
-        if (label.toLowerCase() === "about") { openSettings(); window.setTimeout(() => window.dispatchEvent(new CustomEvent("vaulted:show-about")), 100); return; }
+        if (label.toLowerCase() === "about") { openAboutWindow(); return; }
         brandName.textContent = label;
         original.click();
       });
@@ -279,6 +294,89 @@
       // Delegate to the app-owned React modal so Settings keeps every original
       // category and option while remaining an overlay on the active tab.
       window.dispatchEvent(new CustomEvent("vaulted:open-settings"));
+    }
+
+    function openAboutWindow() {
+      if (layer.querySelector(".vrd-about-backdrop")) return;
+      const credits = [
+        ["Xander", "Owner", "https://slidesum.cash/"], ["CheddarOS", "Contributor", "https://cheddarware.win/"],
+        ["Rafael", "Contributor"], ["Jacob", "Co-owner"], ["Proxy engine", "Proxy"], ["OpenRouter", "AI Provider"],
+        ["api.navy", "AI Provider (Alt)"], ["Games", "GH vaulted/Games"], ["GN Math", "Game Source 1"],
+        ["Truffled", "Game Source 2"], ["UGS", "Game Source 3"], ["CKV", "Game Source 4"],
+        ["Seraph", "Game Source 5"], ["GMShelf", "Game Source 6"], ["Discord", "Shop Assets"],
+        ["Extensions", "GH x8rr/sapphire"], ["Cherri", "Huge inspirations"], ["Achroma", "Huge inspirations"],
+        ["Staff", "Moderation"], ["x8rr/movies", "Movie API", "https://github.com/x8rr/movies"],
+        ["The Movie Database (TMDB)", "Movie metadata", "https://www.themoviedb.org/"],
+      ];
+      const backdrop = document.createElement("div");
+      backdrop.className = "vrd-about-backdrop";
+      backdrop.setAttribute("role", "presentation");
+      const panel = document.createElement("section");
+      panel.className = "vrd-about-window";
+      panel.setAttribute("role", "dialog");
+      panel.setAttribute("aria-modal", "true");
+      panel.setAttribute("aria-labelledby", "vrd-about-title");
+      const header = document.createElement("header");
+      header.className = "vrd-about-head";
+      const title = document.createElement("h2");
+      title.className = "vrd-about-title";
+      title.id = "vrd-about-title";
+      title.textContent = "About Vaulted";
+      const close = document.createElement("button");
+      close.className = "vrd-about-close";
+      close.type = "button";
+      close.setAttribute("aria-label", "Close About");
+      close.textContent = "×";
+      header.append(title, close);
+      const content = document.createElement("div");
+      content.className = "vrd-about-content";
+      const buildCard = document.createElement("section");
+      buildCard.className = "vrd-about-card";
+      const buildTitle = document.createElement("h3");
+      buildTitle.className = "vrd-about-card-title";
+      buildTitle.textContent = "Build";
+      buildCard.append(buildTitle);
+      const buildRow = document.createElement("div");
+      buildRow.className = "vrd-about-credit";
+      buildRow.innerHTML = '<span class="vrd-about-credit-name">Version</span><span class="vrd-about-credit-role">1.2.0 · 110e9e5a00000031</span>';
+      const builtRow = document.createElement("div");
+      builtRow.className = "vrd-about-credit";
+      builtRow.innerHTML = '<span class="vrd-about-credit-name">Built</span><span class="vrd-about-credit-role">October 17, 2026, 1:47 PM</span>';
+      buildCard.append(buildRow, builtRow);
+      const creditsCard = document.createElement("section");
+      creditsCard.className = "vrd-about-card";
+      const creditsTitle = document.createElement("h3");
+      creditsTitle.className = "vrd-about-card-title";
+      creditsTitle.textContent = "Credits";
+      creditsCard.append(creditsTitle);
+      for (const [name, role, href] of credits) {
+        const row = document.createElement("div");
+        row.className = "vrd-about-credit";
+        const nameNode = document.createElement("span");
+        nameNode.className = "vrd-about-credit-name";
+        if (href) {
+          const link = document.createElement("a");
+          link.href = href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = name;
+          nameNode.append(link);
+        } else nameNode.textContent = name;
+        const roleNode = document.createElement("span");
+        roleNode.className = "vrd-about-credit-role";
+        roleNode.textContent = role;
+        row.append(nameNode, roleNode);
+        creditsCard.append(row);
+      }
+      content.append(buildCard, creditsCard);
+      panel.append(header, content);
+      backdrop.append(panel);
+      layer.append(backdrop);
+      const closeWindow = () => backdrop.remove();
+      close.addEventListener("click", closeWindow);
+      backdrop.addEventListener("click", (event) => { if (event.target === backdrop) closeWindow(); });
+      panel.addEventListener("keydown", (event) => { if (event.key === "Escape") closeWindow(); });
+      close.focus();
     }
 
     function makeButton(original, label, className) {
