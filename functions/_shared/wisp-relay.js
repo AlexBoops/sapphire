@@ -1,4 +1,5 @@
 export const WISP_UPSTREAMS = [
+  "https://wisp.mercurywork.shop/",
   "https://shop.kristenblackburnvolleyballcamps.com/wi/",
   "https://learn.southpadreislandkiteboarding.com/wi/",
   "https://bananadogstore.com/socket/",
