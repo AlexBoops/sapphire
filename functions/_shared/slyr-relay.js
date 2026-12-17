@@ -82,6 +82,13 @@ export async function onRequest({ request }) {
   }
   const headers = new Headers();
   for (const k in given) if (!SKIP_REQUEST.has(k.toLowerCase())) { try { headers.set(k, given[k]); } catch (e) {} }
+  // Brave Search rejects worker-originated requests without a browser User-Agent (HTTP 429).
+  // Scramjet does not always include this browser-controlled header in its serialized request
+  // headers, so use the actual client UA forwarded to this same-origin relay as a fallback.
+  if (target.hostname === "search.brave.com" && !headers.has("user-agent")) {
+    const clientUserAgent = request.headers.get("user-agent");
+    if (clientUserAgent) headers.set("user-agent", clientUserAgent);
+  }
   const cacheable = method === "GET" && !headers.has("cookie") && !headers.has("authorization") && ASSET.test(target.pathname);
 
   let up;
