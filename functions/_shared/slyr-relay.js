@@ -80,12 +80,20 @@ export async function onRequest({ request }) {
     if (!real || real.host === here.host || !allowedTarget(real)) return reply(404, { "content-type": "text/plain" }, "Not found.", "Not Found");
     return reply(307, { location: real.href }, null, "Temporary Redirect");
   }
+  const isBraveSearch = /(^|\.)brave\.com$/i.test(target.hostname);
   const headers = new Headers();
-  for (const k in given) if (!SKIP_REQUEST.has(k.toLowerCase())) { try { headers.set(k, given[k]); } catch (e) {} }
-  // Brave Search rejects worker-originated requests without a browser User-Agent (HTTP 429).
-  // Scramjet does not always include this browser-controlled header in its serialized request
-  // headers, so use the actual client UA forwarded to this same-origin relay as a fallback.
-  if (target.hostname === "search.brave.com" && !headers.has("user-agent")) {
+  for (const k in given) {
+    const lower = k.toLowerCase();
+    if (SKIP_REQUEST.has(lower)) continue;
+    // Brave's edge returns 429 when Chromium client hints or upgrade-insecure-requests
+    // are forwarded by the Worker, while its results page loads with the same request
+    // after those proxy-incompatible navigation headers are removed.
+    if (isBraveSearch && (lower.startsWith("sec-ch-ua") || lower === "upgrade-insecure-requests")) continue;
+    try { headers.set(k, given[k]); } catch (e) {}
+  }
+  // Scramjet may omit the browser-controlled User-Agent; retain a browser identity
+  // for Brave's edge checks when that happens.
+  if (isBraveSearch && !headers.has("user-agent")) {
     const clientUserAgent = request.headers.get("user-agent");
     if (clientUserAgent) headers.set("user-agent", clientUserAgent);
   }
