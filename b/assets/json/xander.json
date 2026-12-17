@@ -6508,5 +6508,11 @@
     "img": "./assets/vault.svg",
     "url": "https://vaulteddd.pages.dev",
     "store": "xander"
+  },
+  {
+    "name": "Underground Warfare",
+    "img": "https://www.spawn.co/api/og/box?owner=retro&game=underground-warfare&pic=face&k=owkn7d",
+    "url": "https://gamejolt.net/?token=UdMFU5M5THTSSFEyx5q2eYpiHKzjEk",
+    "store": "xander"
   }
 ]
