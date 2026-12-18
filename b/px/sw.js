@@ -1,10 +1,10 @@
 // The service worker for slyr's Proxy: pages under /px/go/ are run by Scramjet (px/scram/, AGPL-3.0, source:
 // https://github.com/MercuryWorkshop/scramjet). Everything they load goes through it, and on to slyr's relay.
-importScripts("/px/scram/scramjet.all.js");
+importScripts(new URL("scram/scramjet.all.js", self.location.href).href);
 
 const { ScramjetServiceWorker } = $scramjetLoadWorker();
 const scramjet = new ScramjetServiceWorker();
-const HOME = self.location.origin, PFX = "/px/go/";
+const HOME = self.location.origin, PFX = new URL("go/", self.location.href).pathname;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
