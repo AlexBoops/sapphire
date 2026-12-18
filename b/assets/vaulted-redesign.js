@@ -95,9 +95,19 @@
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-site-clock { opacity:1; }
       :host([data-vaulted-redesign="active"]) .vrd-site-links { display:flex;align-items:center;gap:2px;flex:none;width:100%;height:0;min-width:0;min-height:0;overflow:hidden;visibility:hidden;opacity:0;transform:translateY(-5px);pointer-events:none;scrollbar-width:none;transition:height .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-links,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-links,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-site-links { height:58px;min-height:58px;overflow-x:auto;overflow-y:hidden;visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;transition:height .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s; }
-      :host([data-vaulted-redesign="active"]) .vrd-site-link { display:flex;flex:1 0 53px;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:49px;height:56px;padding:3px 5px;border:0;border-radius:13px;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 62%,transparent);cursor:pointer;font:550 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-align:center;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link { display:flex;flex:1 0 53px;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:49px;height:56px;padding:3px 5px;border:0;border-radius:13px;background:transparent;color:color-mix(in srgb,var(--bright-text,#fff) 62%,transparent);cursor:pointer;font:550 10px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-align:center;white-space:nowrap;transition:background .38s cubic-bezier(.2,.8,.2,1),color .38s cubic-bezier(.2,.8,.2,1); }
       :host([data-vaulted-redesign="active"]) .vrd-site-link:hover,:host([data-vaulted-redesign="active"]) .vrd-site-link[aria-current="page"] { background:color-mix(in srgb,var(--bright-text,#fff) 8%,transparent);color:var(--bright-text,#fff); }
-      :host([data-vaulted-redesign="active"]) .vrd-site-link svg,:host([data-vaulted-redesign="active"]) .vrd-site-link img { display:block;width:17px;height:17px;flex:none;object-fit:contain; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link svg,:host([data-vaulted-redesign="active"]) .vrd-site-link img { display:block;width:17px;height:17px;flex:none;object-fit:contain;transform-origin:center;transition:transform .38s cubic-bezier(.2,.8,.2,1),color .38s cubic-bezier(.2,.8,.2,1),filter .38s cubic-bezier(.2,.8,.2,1); }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link:is(:hover,:focus-visible,:active) svg,:host([data-vaulted-redesign="active"]) .vrd-site-link:is(:hover,:focus-visible,:active) img { transform:scale(1.18); }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link > span { color:color-mix(in srgb,var(--bright-text,#fff) 78%,transparent); }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="home"]:is(:hover,:focus-visible,:active) svg { color:#fb923c; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="games"]:is(:hover,:focus-visible,:active) svg { color:#ef4444; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="apps"]:is(:hover,:focus-visible,:active) svg { color:#a78bfa; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="solar-ai"]:is(:hover,:focus-visible,:active) svg { color:#facc15; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="extensions"]:is(:hover,:focus-visible,:active) svg { color:#34d399; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="settings"]:is(:hover,:focus-visible,:active) svg { color:#60a5fa; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="about"]:is(:hover,:focus-visible,:active) svg { color:#f472b6; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-divider { align-self:center;flex:0 0 1px;width:1px;height:30px;margin:0 3px;background:color-mix(in srgb,var(--bright-text,#fff) 26%,transparent); }
       @media(prefers-reduced-motion:reduce){:host([data-vaulted-redesign="active"]) .vrd-site-nav{animation:none!important}}
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcuts { display:grid;grid-template-columns:repeat(6,68px);justify-content:center;gap:13px 17px;width:max-content;max-width:calc(100% - 24px);margin:16px auto 0;padding:2px; }
       :host([data-vaulted-redesign="active"]) .vrd-home-shortcut { display:flex;flex-direction:column;align-items:center;gap:7px;width:68px;padding:0;border:0;background:transparent;color:var(--bright-text,#f4f5f8);cursor:pointer;font:600 11px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;text-align:center; }
@@ -285,6 +295,14 @@
       button.className = "vrd-site-link";
       button.title = label;
       button.setAttribute("aria-label", label);
+      const navKey = label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      button.dataset.vrdNav = navKey;
+      if (navKey === "extensions" && !siteLinks.querySelector(".vrd-site-divider")) {
+        const divider = document.createElement("span");
+        divider.className = "vrd-site-divider";
+        divider.setAttribute("aria-hidden", "true");
+        siteLinks.append(divider);
+      }
       const icon = original.querySelector("svg,img");
       if (icon) button.append(icon.cloneNode(true));
       const text = document.createElement("span");
@@ -304,7 +322,7 @@
     const featureButtons = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")];
     for (const original of featureButtons) {
       const label = (original.querySelector("span")?.textContent || original.getAttribute("aria-label") || original.title).trim();
-      if (label && !/^(profile|about)$/i.test(label)) addSiteLink(label, original);
+      if (label && !/^(profile|about|changelog)$/i.test(label)) addSiteLink(label, original);
     }
     const aboutTemplate = document.createElement("span");
     aboutTemplate.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>';

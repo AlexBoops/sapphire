@@ -851,27 +851,21 @@
 .home-page::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 
 /* Homepage search hover: grow the field and its decorative light overlay together. */
-@media (hover:hover) and (pointer:fine) {
-  .home-page .home-search {
-    transform-origin: center;
-    transition: transform 280ms cubic-bezier(.22,1,.36,1), border-color 240ms ease, box-shadow 240ms ease !important;
-  }
-  .home-page .home-search:hover {
-    transform: scale(1.02) !important;
-    border-color: color-mix(in srgb, var(--accent) 54%, var(--border-4)) !important;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent) !important;
-  }
-  .home-page .home-search::before {
-    transition: transform 280ms cubic-bezier(.22,1,.36,1), opacity 240ms ease;
-  }
-  .home-page .home-search:hover::before {
-    transform: scale(1.015);
-    opacity: 1;
-  }
+.home-page .home-search {
+  transform-origin: center;
+  transition: transform .38s cubic-bezier(.2,.8,.2,1), border-color .38s cubic-bezier(.2,.8,.2,1), box-shadow .38s cubic-bezier(.2,.8,.2,1) !important;
 }
-@media (prefers-reduced-motion:reduce) {
-  .home-page .home-search,
-  .home-page .home-search::before { transition-duration: 280ms !important; }
+.home-page .home-search:is(:hover,:focus-within,:active) {
+  transform: scale(1.02) !important;
+  border-color: color-mix(in srgb, var(--accent) 54%, var(--border-4)) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent) !important;
+}
+.home-page .home-search::before {
+  transition: transform .38s cubic-bezier(.2,.8,.2,1), opacity .38s cubic-bezier(.2,.8,.2,1);
+}
+.home-page .home-search:is(:hover,:focus-within,:active)::before {
+  transform: scale(1.015);
+  opacity: 1;
 }
 
 
