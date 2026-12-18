@@ -3057,3 +3057,14 @@
 .vault-games-library.games-page .vault-game-card .vaulted-card-favorite.is-favorite{border-color:color-mix(in srgb,var(--accent) 65%,transparent)!important;color:var(--accent)!important}
 
 @media(max-width:700px){.vault-games-library.games-page .vault-games-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,116px),1fr))!important}}
+
+/* Animate the visible home search field itself, including touch/focus interactions. */
+:host(.vaulted-home-active) #f.searchbar {
+  transform-origin:center!important;
+  transition:transform .52s cubic-bezier(.2,.8,.2,1),border-color .52s cubic-bezier(.2,.8,.2,1),background-color .52s cubic-bezier(.2,.8,.2,1),box-shadow .52s cubic-bezier(.2,.8,.2,1)!important;
+}
+:host(.vaulted-home-active) #f.searchbar:is(:hover,:focus-within,:active) {
+  transform:scale(1.02)!important;
+  border-color:color-mix(in srgb,var(--accent) 54%,var(--bright-text) 14%)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent),0 10px 34px rgb(0 0 0/.25)!important;
+}
