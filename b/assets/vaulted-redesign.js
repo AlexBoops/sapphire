@@ -70,7 +70,7 @@
       :host([data-vaulted-redesign="active"]) .vaulted-page-surface { border-radius:0!important;clip-path:none!important;transform:none!important;backface-visibility:visible!important; }
        :host([data-vaulted-redesign="active"]) .vrd-site-nav { position:absolute;top:8px;left:50%;z-index:15;display:flex;flex-direction:column;gap:0;box-sizing:border-box;width:150px;height:38px;padding:6px 12px;overflow:hidden;transform:translateX(-50%);transform-origin:top center;scale:1;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 9%,transparent);border-radius:22px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 88%,transparent);box-shadow:0 8px 24px #0004;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);pointer-events:auto;animation:vrd-nav-nudge 5.2s ease-in-out infinite;transition:width .38s cubic-bezier(.2,.8,.2,1),height .38s cubic-bezier(.2,.8,.2,1),gap .34s cubic-bezier(.2,.8,.2,1),padding .38s cubic-bezier(.2,.8,.2,1),border-radius .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s cubic-bezier(.2,.8,.2,1),top .38s cubic-bezier(.2,.8,.2,1),scale .38s cubic-bezier(.2,.8,.2,1);will-change:width,height,scale; }
       @keyframes vrd-nav-nudge { 0%,76%,100% { scale:1; } 86% { scale:1.025; } 93% { scale:1.008; } }
-      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered { gap:5px;width:min(560px,calc(100vw - 24px));height:116px;padding:10px 14px 12px;border-radius:25px;box-shadow:0 16px 40px #0005;animation:none;scale:1; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered { top:2px;gap:5px;width:min(560px,calc(100vw - 24px));height:116px;padding:10px 14px 12px;border:1px solid color-mix(in srgb,var(--bright-text,#fff) 15%,transparent);border-radius:25px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 72%,transparent);box-shadow:0 16px 40px #0005;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);animation:none;scale:1; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { display:flex;align-items:center;justify-content:space-between;flex:none;width:100%;min-height:24px;padding:0 3px 2px;border:0;background:transparent;color:inherit;cursor:pointer;text-align:left; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand { display:flex;align-items:center;gap:8px;min-width:0;color:var(--bright-text,#fff); }
       :host([data-vaulted-redesign="active"]) .vrd-brand-mark { display:grid;place-items:center;width:21px;height:21px;flex:none; }
@@ -85,6 +85,12 @@
       :host([data-vaulted-redesign="active"]) .vrd-site-clock { color:color-mix(in srgb,var(--bright-text,#fff) 64%,transparent);font:500 11px/1 Inter,ui-sans-serif,system-ui,sans-serif;text-transform:lowercase;white-space:nowrap;opacity:0;transition:opacity .22s ease; }
       :host([data-vaulted-redesign="active"]) .vrd-site-brand-row { position:relative; }
       :host([data-vaulted-redesign="active"]) .vrd-site-clock { position:absolute;right:3px; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-date { display:none;color:var(--bright-text,#fff);font:500 25px/1 Inter,ui-sans-serif,system-ui,sans-serif;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-date,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-date,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-site-date { display:block;position:absolute;left:13px;top:3px; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-brand,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-brand,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-site-brand { position:absolute;left:50%;top:2px;transform:translateX(-50%);gap:7px; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-brand-mark,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-brand-mark,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-brand-mark,:host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-brand-mark img,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-brand-mark img,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-brand-mark img { width:19px;height:19px; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-brand-wordmark,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-brand-wordmark,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-brand-wordmark { font-size:15px; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-site-clock { right:13px;top:7px; }
       :host([data-vaulted-redesign="active"]) .vrd-nav-badge { position:absolute;right:3px; }
       :host([data-vaulted-redesign="active"]) .vrd-site-nav:hover .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded .vrd-site-clock,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered .vrd-site-clock { opacity:1; }
       :host([data-vaulted-redesign="active"]) .vrd-site-links { display:flex;align-items:center;gap:2px;flex:none;width:100%;height:0;min-width:0;min-height:0;overflow:hidden;visibility:hidden;opacity:0;transform:translateY(-5px);pointer-events:none;scrollbar-width:none;transition:height .38s cubic-bezier(.2,.8,.2,1),opacity .28s ease,transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s; }
@@ -239,6 +245,8 @@
     brandImage.src = "./assets/vault.svg";
     brandImage.alt = "";
     brandMark.append(brandImage);
+    const date = document.createElement("time");
+    date.className = "vrd-site-date";
     const brandName = document.createElement("span");
     brandName.className = "vrd-brand-name";
     brandName.textContent = "Home";
@@ -249,8 +257,11 @@
     const clock = document.createElement("time");
     clock.className = "vrd-site-clock";
     const updateClock = () => {
-      clock.dateTime = new Date().toISOString();
-      clock.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(new Date());
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clock.textContent = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(now);
+      date.dateTime = now.toISOString().slice(0, 10);
+      date.textContent = new Intl.DateTimeFormat(undefined, { month: "2-digit", day: "2-digit", year: "2-digit" }).format(now);
     };
     updateClock();
     window.setInterval(updateClock, 15000);
@@ -258,7 +269,7 @@
     navBadge.className = "vrd-nav-badge";
     navBadge.setAttribute("aria-hidden", "true");
     navBadge.textContent = "✳";
-    brandRow.append(brand, navBadge, clock);
+    brandRow.append(date, brand, navBadge, clock);
     brandRow.addEventListener("click", () => {
       const expanded = siteNav.classList.toggle("vrd-expanded");
       brandRow.setAttribute("aria-expanded", expanded ? "true" : "false");
