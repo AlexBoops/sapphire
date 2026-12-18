@@ -853,7 +853,7 @@
 /* Homepage search hover: grow the field and its decorative light overlay together. */
 .home-page .home-search {
   transform-origin: center;
-  transition: transform .38s cubic-bezier(.2,.8,.2,1), border-color .38s cubic-bezier(.2,.8,.2,1), box-shadow .38s cubic-bezier(.2,.8,.2,1) !important;
+  transition: transform .52s cubic-bezier(.2,.8,.2,1), border-color .52s cubic-bezier(.2,.8,.2,1), box-shadow .52s cubic-bezier(.2,.8,.2,1) !important;
 }
 .home-page .home-search:is(:hover,:focus-within,:active) {
   transform: scale(1.02) !important;
@@ -861,7 +861,7 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent) !important;
 }
 .home-page .home-search::before {
-  transition: transform .38s cubic-bezier(.2,.8,.2,1), opacity .38s cubic-bezier(.2,.8,.2,1);
+  transition: transform .52s cubic-bezier(.2,.8,.2,1), opacity .52s cubic-bezier(.2,.8,.2,1);
 }
 .home-page .home-search:is(:hover,:focus-within,:active)::before {
   transform: scale(1.015);
