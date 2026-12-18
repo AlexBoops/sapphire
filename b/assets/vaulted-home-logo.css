@@ -2394,7 +2394,7 @@
 :host([data-theme="aurora"]) { color-scheme:dark; --bg-base:#09090b; --bg-1-base:#111114; --bg-2-base:#19191d; --bg-3-base:#222226; --bg-4-base:#2d2d32; --accent:#c4c4ca; --accent-2:#85858d; --accent-glow:#d8d8e070; --text:#e2e2e6; --text-muted:#a1a1a8; --bright-text:#fafafa; --border:#e4e4e838; --border-2:#e4e4e824; --border-3:#e4e4e817; --border-4:#e4e4e80d; }
 :host(.vaulted-home-active) .home-page .home-clock, :host(.vaulted-home-active) .home-page .home-clock * { filter:grayscale(1)!important; }
 :host(.vaulted-home-active) .home-page .home-clock-time, :host(.vaulted-home-active) .home-page .home-clock-meta { color:#dedee2!important; -webkit-text-fill-color:#dedee2!important; background:none!important; }
-:host(.vaulted-home-active) .home-page .home-made-by, :host(.vaulted-home-active) .home-page .home-credit, :host(.vaulted-home-active) .home-page .home-copyright, :host(.vaulted-home-active) .home-page .home-legal { filter:grayscale(1)!important; color:#a8a8ae!important; -webkit-text-fill-color:#a8a8ae!important; background:none!important; }
+:host(.vaulted-home-active) .home-page .home-made-by, :host(.vaulted-home-active) .home-page .home-copyright, :host(.vaulted-home-active) .home-page .home-legal { filter:grayscale(1)!important; color:#a8a8ae!important; -webkit-text-fill-color:#a8a8ae!important; background:none!important; }
 
 
 /* 90% interface density: preserve page geometry and reduce fixed-size chrome. */
@@ -3067,4 +3067,14 @@
   transform:scale(1.02)!important;
   border-color:color-mix(in srgb,var(--accent) 54%,var(--bright-text) 14%)!important;
   box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent),0 10px 34px rgb(0 0 0/.25)!important;
+}
+
+:host(.vaulted-home-active) .home-page .home-credit { opacity:1!important; }
+/* Match the footer credit exactly to the active Vaulted wordmark gradient. */
+:host(.vaulted-home-active) .home-page .home-credit a {
+  display:inline-block!important;
+  background-image:linear-gradient(180deg,color-mix(in srgb,white 52%,var(--accent)),color-mix(in srgb,var(--accent) 82%,#102018))!important;
+  background-clip:text!important;-webkit-background-clip:text!important;
+  background-color:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
+  opacity:1!important;filter:none!important;text-shadow:none!important;
 }
