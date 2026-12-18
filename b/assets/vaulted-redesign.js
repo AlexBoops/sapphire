@@ -242,7 +242,7 @@
     brandMark.className = "vrd-brand-mark";
     brandMark.setAttribute("aria-hidden", "true");
     const brandImage = document.createElement("img");
-    brandImage.src = "./assets/vault.svg";
+    brandImage.src = "./assets/vault.svg?v=safe-mark-20261218";
     brandImage.alt = "";
     brandMark.append(brandImage);
     const date = document.createElement("time");
