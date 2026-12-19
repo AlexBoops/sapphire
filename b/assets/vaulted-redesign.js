@@ -166,6 +166,13 @@
       :host([data-vaulted-redesign="active"]) .home-page .vaulted-greeting-glass-host { display:none!important; }
       :host([data-vaulted-redesign="active"]) .home-page .home-greeting { color:#fff!important;background:none!important;background-image:none!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 5px #0009!important; }
       @media(max-width:1000px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(6,60px);gap:10px 7px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut{width:60px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon{width:54px;height:54px;border-radius:14px}:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon img,:host([data-vaulted-redesign="active"]) .vrd-home-shortcut-icon svg{width:30px;height:30px}}
+      :host([data-vaulted-redesign="active"]) .vrd-weather { order:3!important;position:relative!important;align-self:center!important;display:flex!important;flex-direction:column;align-items:center;max-width:calc(100% - 28px);margin:12px auto 0!important;z-index:5; }
+      :host([data-vaulted-redesign="active"]) .vrd-weather-label { border:0;background:transparent;color:var(--text-muted,#d0d4db);font:500 13px/1.4 VaultedSans,system-ui,sans-serif;text-shadow:0 1px 4px #0009;cursor:pointer;padding:2px 6px;text-align:center; }
+      :host([data-vaulted-redesign="active"]) .vrd-weather-picker { position:absolute;top:100%;left:50%;transform:translateX(-50%);padding:10px;background:var(--bg-2-base,#20242b);border:1px solid var(--border,#555);border-radius:12px;white-space:nowrap; }
+      :host([data-vaulted-redesign="active"]) .vrd-weather-picker[hidden] { display:none!important; }
+      .vrd-weather-picker input,.vrd-weather-picker button { color:var(--bright-text,#fff);background:var(--bg-3-base,#30353c);border:1px solid var(--border,#555);border-radius:6px;padding:5px 8px;font:inherit; }
+      .vrd-weather-picker span { display:block;font-size:11px;color:var(--text-muted,#ccc); }
+      :host([data-vaulted-redesign="active"]) .vrd-home-shortcuts { order:4!important; }
       @media(max-width:700px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(4,56px);gap:10px 8px}}
        @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:0 0 84px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{top:0;bottom:auto;height:38px;padding:1px 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{top:38px;bottom:auto;height:46px;gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-tablist{max-width:calc(100% - 32px)}:host([data-vaulted-redesign="active"]) .vrd-tab{min-width:90px}:host([data-vaulted-redesign="active"]) .vrd-new-tab{width:24px;height:30px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:6px;width:150px;height:38px;padding:6px 10px;border-radius:22px}:host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered{width:calc(100vw - 18px);height:116px;padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-row{align-items:flex-start;flex-direction:column;gap:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-control{width:100%;max-width:100%}}
     `;
@@ -559,53 +566,84 @@
     });
     addressInput.addEventListener("focus", () => { addressInput.value = sourceInput?.value || ""; });
 
-    // Keep an existing weather summary centered relative to the actual search field.
-    let weatherWidget = null;
-    let weatherOriginalStyles = null;
-    let lastWeatherScan = 0;
-    const weatherTextPattern = /\b-?\d{1,3}\s*°\s*[FC]\b/i;
-    const weatherPositionProperties = ["position", "left", "right", "top", "bottom", "transform", "z-index", "width", "max-width", "box-sizing", "display", "align-items", "justify-content"];
-    const restoreWeatherPosition = () => {
-      if (!weatherWidget || !weatherOriginalStyles) return;
-      for (const [property, value, priority] of weatherOriginalStyles) {
-        if (value) weatherWidget.style.setProperty(property, value, priority);
-        else weatherWidget.style.removeProperty(property);
-      }
-      weatherWidget.classList.remove("vrd-weather-centered");
-      weatherWidget = null;
-      weatherOriginalStyles = null;
+    // Weather summary and location picker live beside the search form.
+    let weatherElement = null;
+    let weatherLocation = null;
+    let weatherRequest = 0;
+    const weatherCodes = {
+      0:"Clear",1:"Mostly Clear",2:"Partly Cloudy",3:"Overcast",45:"Foggy",48:"Foggy",
+      51:"Light Drizzle",53:"Drizzle",55:"Heavy Drizzle",56:"Freezing Drizzle",57:"Freezing Drizzle",
+      61:"Light Rain",63:"Rain",65:"Heavy Rain",66:"Freezing Rain",67:"Freezing Rain",
+      71:"Light Snow",73:"Snow",75:"Heavy Snow",77:"Snow Grains",80:"Rain Showers",
+      81:"Rain Showers",82:"Heavy Showers",85:"Snow Showers",86:"Snow Showers",
+      95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"
     };
-    const syncWeatherPosition = (home, active) => {
-      if (!active || !home) { restoreWeatherPosition(); return; }
-      const search = home.querySelector(".home-search");
-      if (!search) return;
-      // Weather can be mounted in a portal beside .home-page, so scan the full app shadow root.
-      if (!weatherWidget || !weatherWidget.isConnected || !root.contains(weatherWidget) || !weatherTextPattern.test(weatherWidget.textContent || "")) {
-        if (weatherWidget) restoreWeatherPosition();
-        const now = Date.now();
-        if (now - lastWeatherScan < 1200) return;
-        lastWeatherScan = now;
-        const labels = [...root.querySelectorAll("*")].filter((element) => {
-          if (element === root.host || element.closest(".home-search")) return false;
-          const text = (element.textContent || "").replace(/\s+/g, " ").trim();
-          return text.length > 0 && text.length <= 150 && weatherTextPattern.test(text) &&
-            ![...element.children].some((child) => weatherTextPattern.test(child.textContent || ""));
-        });
-        labels.sort((a, b) => (a.textContent || "").length - (b.textContent || "").length);
-        let target = labels[0] || null;
-        if (target) {
-          for (let parent = target.parentElement; parent && parent !== home; parent = parent.parentElement) {
-            const hasIcon = parent.querySelector("svg,img,[role=img]");
-            const display = getComputedStyle(parent).display;
-            if (hasIcon && (display === "flex" || display === "inline-flex" || display === "grid" || display === "inline-grid")) { target = parent; break; }
-          }
-          weatherWidget = target;
-          weatherOriginalStyles = weatherPositionProperties.map((property) => [property, target.style.getPropertyValue(property), target.style.getPropertyPriority(property)]);
-        }
+    try { weatherLocation = JSON.parse(localStorage.getItem("vaulted-weather-location") || "null"); } catch {}
+    const loadWeather = async (location) => {
+      const request = ++weatherRequest;
+      const label = weatherElement?.querySelector(".vrd-weather-label");
+      if (!label) return;
+      label.textContent = "Loading weather…";
+      try {
+        const params = new URLSearchParams({latitude:location.latitude,longitude:location.longitude,current:"temperature_2m,weather_code",temperature_unit:"fahrenheit"});
+        const response = await fetch("https://api.open-meteo.com/v1/forecast?" + params);
+        if (!response.ok) throw new Error("Weather unavailable");
+        const data = await response.json();
+        if (request !== weatherRequest) return;
+        if (!Number.isFinite(data.current?.temperature_2m)) throw new Error("Weather unavailable");
+        const code = data.current.weather_code;
+        const icon = code === 0 ? "☀️" : code <= 2 ? "🌤️" : code === 3 ? "☁️" : code >= 95 ? "⛈️" : code >= 71 && code <= 86 ? "🌨️" : code >= 51 ? "🌧️" : "🌫️";
+        label.textContent = icon + "  " + Math.round(data.current.temperature_2m) + "°F · " + (weatherCodes[code] || "Unknown conditions") + (location.name ? " (" + location.name + ")" : "");
+      } catch {
+        if (request === weatherRequest) label.textContent = "Weather unavailable · Retry";
       }
-      if (!weatherWidget) return;
-      const searchBottom = search.getBoundingClientRect().bottom;
-      for (const [property, value] of [["position", "fixed"], ["left", "50%"], ["right", "auto"], ["top", `${Math.round(searchBottom + 12)}px`], ["bottom", "auto"], ["transform", "translateX(-50%)"], ["z-index", "25"], ["width", "max-content"], ["max-width", "calc(100vw - 28px)"], ["box-sizing", "border-box"], ["display", "flex"], ["align-items", "center"], ["justify-content", "center"]]) setImportant(weatherWidget, property, value);
+    };
+    const ensureWeather = (home, active) => {
+      if (!active || !home) { weatherElement?.remove(); weatherElement = null; ++weatherRequest; return; }
+      const search = home.querySelector(".home-search");
+      if (!search || (weatherElement?.isConnected && search.parentElement === weatherElement.parentElement)) return;
+      weatherElement?.remove();
+      weatherElement = document.createElement("div");
+      weatherElement.className = "vrd-weather";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "vrd-weather-label";
+      button.title = "Change weather location";
+      button.textContent = weatherLocation ? "Loading weather…" : "🌤️  Set weather location";
+      const panel = document.createElement("form");
+      panel.className = "vrd-weather-picker";
+      panel.hidden = true;
+      const input = document.createElement("input");
+      input.placeholder = "City or town";
+      input.setAttribute("aria-label", "City or town");
+      input.required = true;
+      const submit = document.createElement("button");
+      submit.type = "submit";
+      submit.textContent = "Set";
+      const status = document.createElement("span");
+      status.setAttribute("role", "status");
+      button.addEventListener("click", () => {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) { input.focus(); input.select(); }
+      });
+      panel.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        status.textContent = "Searching…";
+        try {
+          const response = await fetch("https://geocoding-api.open-meteo.com/v1/search?" + new URLSearchParams({name:input.value.trim(),count:1,language:"en",format:"json"}));
+          const result = response.ok && (await response.json()).results?.[0];
+          if (!result) { status.textContent = "City not found"; return; }
+          weatherLocation = {latitude:result.latitude,longitude:result.longitude,name:result.name};
+          try { localStorage.setItem("vaulted-weather-location", JSON.stringify(weatherLocation)); } catch {}
+          panel.hidden = true;
+          status.textContent = "";
+          loadWeather(weatherLocation);
+        } catch { status.textContent = "Could not find city"; }
+      });
+      panel.append(input, submit, status);
+      weatherElement.append(button, panel);
+      search.insertAdjacentElement("afterend", weatherElement);
+      if (weatherLocation && Number.isFinite(weatherLocation.latitude) && Number.isFinite(weatherLocation.longitude)) loadWeather(weatherLocation);
     };
 
     const applyLayout = () => {
@@ -671,7 +709,7 @@
       setImportant(currentHome, "min-height", "0");
       setImportant(currentHome, "overflow", "hidden");
       ensureHomeShortcuts();
-      syncWeatherPosition(currentHome, homeActive);
+      ensureWeather(currentHome, homeActive);
       syncTabs();
     };
 
