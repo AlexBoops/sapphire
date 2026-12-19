@@ -3078,3 +3078,11 @@
   background-color:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
   opacity:1!important;filter:drop-shadow(0 2px 5px #000b)!important;text-shadow:0 1px 3px #0009!important;
 }
+
+/* Slimmer, tighter pill treatment for the visible home search field. */
+:host(.vaulted-home-active) #f.searchbar,:host(.vaulted-home-active) .home-page .home-search { min-height:48px!important;padding-top:5px!important;padding-bottom:5px!important;border-radius:999px!important; }
+:host(.vaulted-home-active) #f.searchbar { gap:10px!important;padding-left:16px!important;padding-right:7px!important; }
+:host(.vaulted-home-active) #f.searchbar .sb-input { height:34px!important; }
+:host(.vaulted-home-active) #f.searchbar .sb-search-icon { width:18px!important;height:18px!important; }
+:host(.vaulted-home-active) #f.searchbar .sb-kbd { min-width:22px!important;height:22px!important;border-radius:7px!important; }
+@media(max-width:600px){:host(.vaulted-home-active) #f.searchbar { min-height:46px!important;padding:4px 6px 4px 14px!important;gap:8px!important; }}
