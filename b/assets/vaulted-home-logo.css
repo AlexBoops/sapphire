@@ -3076,7 +3076,7 @@
   background-image:linear-gradient(180deg,color-mix(in srgb,white 52%,var(--accent)),color-mix(in srgb,var(--accent) 82%,#102018))!important;
   background-clip:text!important;-webkit-background-clip:text!important;
   background-color:transparent!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
-  opacity:1!important;filter:drop-shadow(0 2px 5px #000b)!important;text-shadow:0 1px 3px #0009!important;
+  opacity:1!important;filter:drop-shadow(0 1px 2px #000)!important;text-shadow:0 1px 2px #000,0 2px 5px #000,0 0 10px #000c!important;
 }
 
 /* Slimmer, tighter pill treatment for the visible home search field. */
