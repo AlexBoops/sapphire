@@ -2241,7 +2241,18 @@ ${g.replace(/[-_ ]?v?\d+(\.\d+)*\.(zip|crx)$/i,"")}`),{manifest:C,files:t,id:o}}
 function VaultedWeather(){
   const [location,setLocation]=(0,yA.useState)(()=>{try{return JSON.parse(localStorage.getItem("vaulted-weather-location")||"null")}catch{return null}});
   const [weather,setWeather]=(0,yA.useState)(null),[open,setOpen]=(0,yA.useState)(false),[city,setCity]=(0,yA.useState)(""),[status,setStatus]=(0,yA.useState)("");
-  const [retry,setRetry]=(0,yA.useState)(0);
+  const [retry,setRetry]=(0,yA.useState)(0),[locating,setLocating]=(0,yA.useState)(true);
+  (0,yA.useEffect)(()=>{
+    let active=true;
+    const done=()=>{if(active)setLocating(false)};
+    if(!navigator.geolocation){done();return}
+    navigator.geolocation.getCurrentPosition(position=>{
+      if(!active)return;
+      const next={latitude:Math.round(position.coords.latitude*100)/100,longitude:Math.round(position.coords.longitude*100)/100,name:"Current location"};
+      setLocation(next);done();
+    },done,{enableHighAccuracy:false,timeout:12000,maximumAge:900000});
+    return()=>{active=false};
+  },[]);
   (0,yA.useEffect)(()=>{
     if(!Number.isFinite(location?.latitude)||!Number.isFinite(location?.longitude))return;
     let active=true;
@@ -2271,8 +2282,8 @@ function VaultedWeather(){
   };
   const descriptions={0:"Clear",1:"Mostly Clear",2:"Partly Cloudy",3:"Overcast",45:"Foggy",48:"Foggy",51:"Drizzle",53:"Drizzle",55:"Heavy Drizzle",61:"Light Rain",63:"Rain",65:"Heavy Rain",71:"Light Snow",73:"Snow",75:"Heavy Snow",80:"Rain Showers",81:"Rain Showers",82:"Heavy Showers",85:"Snow Showers",86:"Heavy Snow",95:"Thunderstorm",96:"Thunderstorm",99:"Thunderstorm"};
   const code=weather?.weather_code,icon=code===0?"☀️":code<=2?"🌤️":code===3?"☁️":code>=95?"⛈️":code>=71&&code<=86?"🌨️":code>=51?"🌧️":"🌫️";
-  const label=weather?icon+"  "+Math.round(weather.temperature_2m)+"°F · "+(descriptions[code]||"Unknown conditions")+(location?.name?" ("+location.name+")":""):location?(status==="Weather unavailable"?"Weather unavailable · Retry":"Loading weather…"):"🌤️  Set weather location";
-  const buttonStyle={border:0,background:"transparent",color:"var(--text-muted,#d0d4db)",font:"500 13px/1.4 VaultedSans,system-ui,sans-serif",textShadow:"0 1px 4px #0009",cursor:"pointer",padding:"2px 6px"};
+  const label=weather?icon+"  "+Math.round(weather.temperature_2m)+"°F · "+(descriptions[code]||"Unknown conditions")+(location?.name?" ("+location.name+")":""):location?(status==="Weather unavailable"?"Weather unavailable · Retry":"Loading weather…"):locating?"Locating weather…":"🌤️  Set weather location";
+  const buttonStyle={border:0,background:"transparent",color:"var(--text-muted,#d0d4db)",font:"500 13px/1.4 VaultedSans,system-ui,sans-serif",textShadow:"0 0 3px #000c, 0 1px 5px #000a",cursor:"pointer",padding:"2px 6px"};
   return (0,gA.jsxs)("div",{className:"vaulted-home-weather",style:{order:3,position:"relative",alignSelf:"center",margin:"12px auto 0",textAlign:"center",zIndex:5},children:[
     (0,gA.jsx)("button",{type:"button",style:buttonStyle,title:"Change weather location","aria-expanded":open,onClick:()=>{if(status==="Weather unavailable"){setRetry(n=>n+1);setStatus("");return}setOpen(!open)},children:label}),
     open&&(0,gA.jsxs)("form",{onSubmit:selectCity,style:{position:"absolute",top:"100%",left:"50%",transform:"translateX(-50%)",padding:10,background:"var(--bg-2-base,#20242b)",borderRadius:12,whiteSpace:"nowrap"},children:[
