@@ -579,12 +579,14 @@
       if (!active || !home) { restoreWeatherPosition(); return; }
       const search = home.querySelector(".home-search");
       if (!search) return;
-      if (!weatherWidget || !weatherWidget.isConnected || !home.contains(weatherWidget) || !weatherTextPattern.test(weatherWidget.textContent || "")) {
+      // Weather can be mounted in a portal beside .home-page, so scan the full app shadow root.
+      if (!weatherWidget || !weatherWidget.isConnected || !root.contains(weatherWidget) || !weatherTextPattern.test(weatherWidget.textContent || "")) {
         if (weatherWidget) restoreWeatherPosition();
         const now = Date.now();
         if (now - lastWeatherScan < 1200) return;
         lastWeatherScan = now;
-        const labels = [...home.querySelectorAll("*")].filter((element) => {
+        const labels = [...root.querySelectorAll("*")].filter((element) => {
+          if (element === root.host || element.closest(".home-search")) return false;
           const text = (element.textContent || "").replace(/\s+/g, " ").trim();
           return text.length > 0 && text.length <= 150 && weatherTextPattern.test(text) &&
             ![...element.children].some((child) => weatherTextPattern.test(child.textContent || ""));
