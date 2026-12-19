@@ -559,6 +559,53 @@
     });
     addressInput.addEventListener("focus", () => { addressInput.value = sourceInput?.value || ""; });
 
+    // Keep an existing weather summary centered relative to the actual search field.
+    let weatherWidget = null;
+    let weatherOriginalStyles = null;
+    let lastWeatherScan = 0;
+    const weatherTextPattern = /\b-?\d{1,3}\s*°\s*[FC]\b/i;
+    const weatherPositionProperties = ["position", "left", "right", "top", "bottom", "transform", "z-index", "width", "max-width", "box-sizing", "display", "align-items", "justify-content"];
+    const restoreWeatherPosition = () => {
+      if (!weatherWidget || !weatherOriginalStyles) return;
+      for (const [property, value, priority] of weatherOriginalStyles) {
+        if (value) weatherWidget.style.setProperty(property, value, priority);
+        else weatherWidget.style.removeProperty(property);
+      }
+      weatherWidget.classList.remove("vrd-weather-centered");
+      weatherWidget = null;
+      weatherOriginalStyles = null;
+    };
+    const syncWeatherPosition = (home, active) => {
+      if (!active || !home) { restoreWeatherPosition(); return; }
+      const search = home.querySelector(".home-search");
+      if (!search) return;
+      if (!weatherWidget || !weatherWidget.isConnected || !home.contains(weatherWidget) || !weatherTextPattern.test(weatherWidget.textContent || "")) {
+        if (weatherWidget) restoreWeatherPosition();
+        const now = Date.now();
+        if (now - lastWeatherScan < 1200) return;
+        lastWeatherScan = now;
+        const labels = [...home.querySelectorAll("*")].filter((element) => {
+          const text = (element.textContent || "").replace(/\s+/g, " ").trim();
+          return text.length > 0 && text.length <= 150 && weatherTextPattern.test(text) &&
+            ![...element.children].some((child) => weatherTextPattern.test(child.textContent || ""));
+        });
+        labels.sort((a, b) => (a.textContent || "").length - (b.textContent || "").length);
+        let target = labels[0] || null;
+        if (target) {
+          for (let parent = target.parentElement; parent && parent !== home; parent = parent.parentElement) {
+            const hasIcon = parent.querySelector("svg,img,[role=img]");
+            const display = getComputedStyle(parent).display;
+            if (hasIcon && (display === "flex" || display === "inline-flex" || display === "grid" || display === "inline-grid")) { target = parent; break; }
+          }
+          weatherWidget = target;
+          weatherOriginalStyles = weatherPositionProperties.map((property) => [property, target.style.getPropertyValue(property), target.style.getPropertyPriority(property)]);
+        }
+      }
+      if (!weatherWidget) return;
+      const searchBottom = search.getBoundingClientRect().bottom;
+      for (const [property, value] of [["position", "fixed"], ["left", "50%"], ["right", "auto"], ["top", `${Math.round(searchBottom + 12)}px`], ["bottom", "auto"], ["transform", "translateX(-50%)"], ["z-index", "25"], ["width", "max-content"], ["max-width", "calc(100vw - 28px)"], ["box-sizing", "border-box"], ["display", "flex"], ["align-items", "center"], ["justify-content", "center"]]) setImportant(weatherWidget, property, value);
+    };
+
     const applyLayout = () => {
       setImportant(root.host, "position", "fixed");
       setImportant(root.host, "inset", "0");
@@ -622,6 +669,7 @@
       setImportant(currentHome, "min-height", "0");
       setImportant(currentHome, "overflow", "hidden");
       ensureHomeShortcuts();
+      syncWeatherPosition(currentHome, homeActive);
       syncTabs();
     };
 
