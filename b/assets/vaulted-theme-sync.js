@@ -101,7 +101,7 @@
       paletteStyle.dataset.vaultedPaletteRules = "";
       if (paletteStyle.textContent !== css) paletteStyle.textContent = css;
       if (!paletteStyle.isConnected) root.append(paletteStyle);
-      window.dispatchEvent(new Event("vaulted:theme-palette-updated"));
+      window.dispatchEvent(new CustomEvent("vaulted:theme-palette-updated", { detail: { accent: swatches[activePalette] || palette.getPropertyValue("--accent").trim() } }));
     };
     const schedule = () => { if (!pending) pending = requestAnimationFrame(sync); };
     new MutationObserver(schedule).observe(document.documentElement, {

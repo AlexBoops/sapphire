@@ -492,24 +492,26 @@ const wait = (attempt = 0) => {
   canvas.setAttribute('aria-hidden', 'true');
   canvas.style.background = 'var(--bg-base, #080808)';
   app.insertBefore(canvas, page);
-  const probe = document.createElement('span');
-  probe.style.cssText = 'position:absolute;visibility:hidden;color:var(--accent,#f97316)';
-  app.append(probe);
+  // Read the selected palette directly. The app shell can retain an older
+  // inherited accent while its shadow styles are being updated.
   const colorCanvas = document.createElement('canvas');
   colorCanvas.width = colorCanvas.height = 1;
   const colorContext = colorCanvas.getContext('2d', { willReadFrequently: true });
-  const readColor = () => {
+  let accent = '';
+  const setAccent = value => {
+    const fallback = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     colorContext.fillStyle = '#f97316';
-    colorContext.fillStyle = getComputedStyle(probe).color;
+    colorContext.fillStyle = value || fallback;
     colorContext.fillRect(0, 0, 1, 1);
     const [r, g, b] = colorContext.getImageData(0, 0, 1, 1).data;
     const hex = values => '#' + values.map(n => Math.round(n).toString(16).padStart(2, '0')).join('');
-    return [hex([r, g, b]), hex([r, g, b].map(n => n + (255 - n) * 0.08))];
+    accent = [hex([r, g, b]), hex([r, g, b].map(n => n + (255 - n) * 0.08))];
   };
+  setAccent();
   const readPreset = () => { try { const id = localStorage.getItem('vaulted_particle_rays_preset'); return presets[id] ? id : 'ember'; } catch { return 'ember'; } };
   let preset = readPreset();
   const getSettings = () => {
-    const [color, particleColor] = readColor();
+    const [color, particleColor] = accent;
     return { ...defaults, ...presets[preset], color: rgb(color), particleColor: rgb(particleColor),
       lightMode: document.documentElement.dataset.theme === 'light' };
   };
@@ -518,8 +520,10 @@ const wait = (attempt = 0) => {
   const originalMount = mount;
   // The upstream effect receives the same mutable settings and wake callback as its React refs.
   const update = () => { current.current = getSettings(); wakeRef.current?.(); };
-  window.addEventListener('vaulted:theme-palette-updated', update);
-  new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-theme'] });
+  window.addEventListener('vaulted:theme-palette-updated', event => {
+    setAccent(event.detail?.accent);
+    update();
+  });
   window.addEventListener('vaulted:particle-rays-preset', event => { if (presets[event.detail?.preset]) { preset = event.detail.preset; update(); } });
   window.addEventListener('storage', () => { preset = readPreset(); update(); });
   originalMount(canvas, current, wakeRef);
