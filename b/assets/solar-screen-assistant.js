@@ -98,7 +98,7 @@
     el.id = "va-screen-assistant";
     el.className = "va-screen-panel";
     el.setAttribute("aria-label", "Pinned solar.AI screen conversation");
-    el.innerHTML = `<header class="va-screen-panel-head"><div class="va-screen-panel-title">solar.AI <span style="color:#a9a5b4;font-weight:450">· Screen helper</span></div><div class="va-screen-panel-state"><i class="va-screen-dot"></i><span></span></div><button type="button" class="va-screen-icon-button va-screen-pin" title="Pin across Vaulted tabs" aria-label="Pin across Vaulted tabs"></button><button type="button" class="va-screen-icon-button va-screen-stop" title="Stop screen sharing" aria-label="Stop screen sharing"></button><button type="button" class="va-screen-icon-button va-screen-close" title="Close panel" aria-label="Close panel"></button></header><div class="va-screen-panel-status"></div><div class="va-screen-feed" role="log" aria-live="polite"></div><form class="va-screen-composer"><input aria-label="Ask about your screen" placeholder="Ask about what's on screen…" autocomplete="off"><button class="va-screen-send" type="submit" aria-label="Ask solar.AI"></button></form><div class="va-screen-panel-foot">Only a still frame is sent when you ask. Stop sharing any time.</div>`;
+    el.innerHTML = `<header class="va-screen-panel-head"><div class="va-screen-panel-title">solar.AI <span style="color:#a9a5b4;font-weight:450">· Screen helper</span></div><div class="va-screen-panel-state"><i class="va-screen-dot"></i><span></span></div><button type="button" class="va-screen-icon-button va-screen-pin" title="Pin across Sapphire tabs" aria-label="Pin across Sapphire tabs"></button><button type="button" class="va-screen-icon-button va-screen-stop" title="Stop screen sharing" aria-label="Stop screen sharing"></button><button type="button" class="va-screen-icon-button va-screen-close" title="Close panel" aria-label="Close panel"></button></header><div class="va-screen-panel-status"></div><div class="va-screen-feed" role="log" aria-live="polite"></div><form class="va-screen-composer"><input aria-label="Ask about your screen" placeholder="Ask about what's on screen…" autocomplete="off"><button class="va-screen-send" type="submit" aria-label="Ask solar.AI"></button></form><div class="va-screen-panel-foot">Only a still frame is sent when you ask. Stop sharing any time.</div>`;
     el.querySelector(".va-screen-pin").append(icon("pin"));
     el.querySelector(".va-screen-stop").append(icon("stop"));
     el.querySelector(".va-screen-close").append(icon("close"));
@@ -129,12 +129,12 @@
     el.querySelector(".va-screen-panel-state span").textContent = live ? "Sharing" : "Not sharing";
     const pin = el.querySelector(".va-screen-pin");
     pin.classList.toggle("is-pinned", state.pinned);
-    pin.title = state.pinned ? "Unpin panel" : "Pin across Vaulted tabs";
+    pin.title = state.pinned ? "Unpin panel" : "Pin across Sapphire tabs";
     pin.setAttribute("aria-label", pin.title);
     el.querySelector(".va-screen-stop").disabled = !live;
     el.querySelector(".va-screen-stop").style.opacity = live ? "1" : ".4";
     el.querySelector(".va-screen-panel-status").innerHTML = live
-      ? "Your screen is available to solar.AI. Ask a question to send the current frame. <strong>Pin this panel</strong> to keep it over other Vaulted tabs."
+      ? "Your screen is available to solar.AI. Ask a question to send the current frame. <strong>Pin this panel</strong> to keep it over other Sapphire tabs."
       : "Screen sharing is off. Start it again from the solar.AI page; your chat is saved here.";
     const feed = el.querySelector(".va-screen-feed");
     feed.replaceChildren();
@@ -177,7 +177,7 @@
         render();
       }, { once: true });
       state.visible = true;
-      state.messages.push({ role: "assistant", text: "Screen sharing is on. You can ask me about what’s visible. Pin this chat if you want it to stay over your other Vaulted tabs." });
+      state.messages.push({ role: "assistant", text: "Screen sharing is on. You can ask me about what’s visible. Pin this chat if you want it to stay over your other Sapphire tabs." });
       persist();
       render();
     } catch (error) {

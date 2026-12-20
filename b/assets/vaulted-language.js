@@ -187,7 +187,7 @@
         }
         if (batch.length) await translateBatch(batch, token);
       }
-      if (token === generation && language !== "en") status("Vaulted is translated on this device.", "ready");
+      if (token === generation && language !== "en") status("Sapphire is translated on this device.", "ready");
     } catch (_) {
       // The failure message was sent by translateBatch.
     } finally {
@@ -254,7 +254,7 @@
         const map = attributeState.get(element);
         if (map) queuedAttributes.set(element, new Set(map.keys()));
       }
-      status("Translating Vaulted on this device…", "loading");
+      status("Translating Sapphire on this device…", "loading");
       await drain(token);
     } catch (error) {
       if (token === generation) status("Translation could not start. Try selecting the language again.", "error");

@@ -170,7 +170,7 @@
 [data-theme=carbon]{color-scheme:dark;--bg-base:#0b0e12;--bg-1-base:#13181e;--bg-2-base:#1b222b;--bg-3-base:#252f3a;--bg-4-base:#323e4c;--accent:#a8bfd3;--accent-2:#7897b0;--accent-glow:#a8bfd370;--text:#dce5ec;--text-muted:#96a5b2;--bright-text:#f7fbff;--border:#a8bfd338;--border-2:#a8bfd324;--border-3:#a8bfd317;--border-4:#a8bfd30d;background-color:#0b0e12}
 [data-theme=crimson-noir]{color-scheme:dark;--bg-base:#14090d;--bg-1-base:#1e0d13;--bg-2-base:#2b111a;--bg-3-base:#391923;--bg-4-base:#4a202d;--accent:#f18491;--accent-2:#cf5b6b;--accent-glow:#f1849170;--text:#f1dfe2;--text-muted:#b3939a;--bright-text:#fff8f9;--border:#f1849138;--border-2:#f1849124;--border-3:#f1849117;--border-4:#f184910d;background-color:#14090d}
 
-/* Dark themes based on the Vaulted color swatches. */
+/* Dark themes based on the Sapphire color swatches. */
 [data-theme=midnight-blue] {
   --bg-base:#090a1d; --bg-1-base:#101231; --bg-2-base:#171a44; --bg-3-base:#212757; --bg-4-base:#2c356f;
   --accent:#8c9dff; --accent-2:#191970;
@@ -777,7 +777,7 @@
 .home-page .home-title-text::after{top:3%!important;bottom:auto!important;font-size:.24em!important;letter-spacing:normal!important;-webkit-text-stroke:0!important;text-shadow:none!important;filter:none!important}
 .home-page .home-greeting{-webkit-text-stroke:.5px var(--home-wordmark-stroke)!important}
 
-/* Keep the greeting floating in exact phase with the Vaulted wordmark. */
+/* Keep the greeting floating in exact phase with the Sapphire wordmark. */
 .home-page .home-greeting{animation:berri-home-float 3.8s ease-in-out 0s infinite!important;will-change:transform}
 @media(prefers-reduced-motion:reduce){.home-page .home-greeting{animation:berri-home-float 6s ease-in-out 0s infinite!important}}
 
@@ -803,7 +803,7 @@
 .vaulted-topnav>div[data-category]{position:relative;padding-bottom:14px!important}
 .vaulted-topnav>div[data-category]::after{content:attr(data-category);position:absolute;left:50%;bottom:1px;transform:translateX(-50%);white-space:nowrap;color:var(--text-muted);font-size:9px;font-weight:600;line-height:11px;letter-spacing:.025em;pointer-events:none}
 
-/* Slightly larger Vaulted mark for the horizontal navigation. */
+/* Slightly larger Sapphire mark for the horizontal navigation. */
 .vaulted-nav-brand{width:29px;height:29px}
 
 /* Center Explore beneath its full icon group. */
@@ -869,7 +869,7 @@
 }
 
 
-/* Achroma-inspired Vaulted sidebar and homepage quick links. */
+/* Achroma-inspired Sapphire sidebar and homepage quick links. */
 .glass-shell.vaulted-topnav-shell{flex-direction:row!important;align-items:stretch!important}
 .glass-shell.vaulted-topnav-shell>.vaulted-topnav{box-sizing:border-box;position:relative;z-index:30;align-self:stretch!important;flex:0 0 240px!important;width:240px!important;max-width:240px!important;height:100%;min-height:0;margin:0!important;padding:16px 12px 14px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start;gap:12px!important;overflow-x:hidden;overflow-y:auto;border:0!important;border-right:1px solid color-mix(in srgb,var(--border-3) 72%,transparent)!important;border-radius:0!important;background:radial-gradient(circle at 45% 110%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 54%),radial-gradient(circle,color-mix(in srgb,var(--bright-text) 7%,transparent) .7px,transparent .9px) 0 0/16px 16px,color-mix(in srgb,var(--bg-1-base) 91%,transparent)!important;box-shadow:inset -1px 0 0 color-mix(in srgb,var(--bright-text) 3%,transparent),8px 0 32px #00000012!important;backdrop-filter:blur(30px) saturate(1.3)!important;-webkit-backdrop-filter:blur(30px) saturate(1.3)!important;scrollbar-width:thin;scrollbar-color:var(--border-3) transparent}
 .glass-shell.vaulted-topnav-shell>.flex.flex-col.flex-1{min-width:0;min-height:0;flex:1 1 auto!important}
@@ -1318,7 +1318,7 @@
 .vaulted-browser-toolbar .vaulted-toolbar-home { flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--text);font-size:22px;cursor:pointer; }
 .vaulted-browser-toolbar .vaulted-toolbar-sync { display:none !important; }
 
-/* Cherri assistant components, styled to sit inside Vaulted's app surface. */
+/* Cherri assistant components, styled to sit inside Sapphire's app surface. */
 .vaulted-ai{box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100%;min-height:0;padding:clamp(14px,2.4vw,30px);gap:16px;background:var(--bg-base);color:var(--bright-text)}
 .vaulted-ai-header,.vaulted-ai-feed,.vaulted-ai-composer{width:min(100%,900px);margin-inline:auto}
 .vaulted-ai-header{flex:none;padding:0 0 14px;border-bottom:1px solid color-mix(in srgb,var(--bright-text) 10%,transparent)}
@@ -1804,7 +1804,7 @@
 }
 
 
-/* Definite visual reset for Vaulted's current home and route surfaces. */
+/* Definite visual reset for Sapphire's current home and route surfaces. */
 :host(.vaulted-home-active) .glass-shell.vaulted-topnav-shell > .vaulted-topnav,
 .vaulted-topnav-shell[data-home="true"] > .vaulted-topnav {
   width: 276px !important; min-width: 276px !important; max-width: 276px !important;
@@ -1951,22 +1951,22 @@
   border-right: 1px solid #ffffff16 !important;
 }
 .vaulted-topnav::before {
-  content: "VAULTED  /  WORKSPACE" !important;
+  content: "SAPPHIRE  /  WORKSPACE" !important;
   position: static !important; display: flex !important; align-items: center !important;
   box-sizing: border-box !important; width: 100% !important; height: 42px !important;
   margin: 0 0 5px !important; padding: 0 0 0 34px !important;
   transform: none !important; border-radius: 0 !important;
-  background: url("./vault.svg?v=safe-mark-20261218") left center / 25px 25px no-repeat !important;
+  background: url("./vault.svg?v=sapphire-logo-20261220") left center / 25px 25px no-repeat !important;
   box-shadow: none !important; color: #e5e4ec !important;
   font-size: 11px !important; font-weight: 750 !important; letter-spacing: .13em !important;
 }
 :host(.vaulted-home-active) .glass-shell.vaulted-topnav-shell > .vaulted-topnav::before,
 .vaulted-topnav-shell[data-home="true"] > .vaulted-topnav::before {
-  content: "VAULTED  /  WORKSPACE" !important;
+  content: "SAPPHIRE  /  WORKSPACE" !important;
   position: static !important; display: flex !important; transform: none !important;
   width: 100% !important; height: 42px !important; margin: 0 0 5px !important;
   padding: 0 0 0 34px !important; border-radius: 0 !important;
-  background: url("./vault.svg?v=safe-mark-20261218") left center / 25px 25px no-repeat !important;
+  background: url("./vault.svg?v=sapphire-logo-20261220") left center / 25px 25px no-repeat !important;
   box-shadow: none !important; color: #e5e4ec !important;
   font-size: 11px !important; font-weight: 750 !important; letter-spacing: .13em !important;
 }
@@ -2311,7 +2311,7 @@
 .vaulted-topnav .vaulted-side-shortcuts { display: none !important; }
 
 
-/* Render the Vaulted wordmark through the React Bits glass mask. */
+/* Render the Sapphire wordmark through the React Bits glass mask. */
 .home-page .home-title { position: relative !important; isolation: isolate !important; }
 .home-page .home-title > .vaulted-logo-glass-host {
   position: absolute !important; inset: 0 !important; z-index: 3 !important;
@@ -2619,7 +2619,7 @@
   outline-offset: 2px !important;
 }
 
-/* ==== vaulted polish (20261202) ====
+/* ==== sapphire polish (20261202) ====
    One accent color taken from the invaders, a bigger greeting, and fixes for
    clipped / overlapping text. Appended last, with boosted selectors, because the
    app injects its own !important styles after this file.
@@ -2641,7 +2641,7 @@
 :host(.vaulted-home-active.vaulted-home-active) .vaulted-browser-toolbar.vaulted-browser-toolbar button:hover{background:color-mix(in srgb,var(--accent) 18%,transparent)!important;color:#fff!important}
 :host(.vaulted-home-active.vaulted-home-active) .vaulted-urlbar.vaulted-urlbar:focus-within{border-color:color-mix(in srgb,var(--accent) 70%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)!important}
 
-/* Greeting: same liquid-glass treatment as the vaulted wordmark (mounted by the
+/* Greeting: same liquid-glass treatment as the sapphire wordmark (mounted by the
    bundle, see .vaulted-greeting-glass-host below). The gradient is only a fallback
    for when the glass cannot render. 3px smaller than the first polish pass. */
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting{margin-top:20px!important;max-width:min(680px,calc(100vw - 24px))!important;padding:0!important;width:fit-content!important;font-size:clamp(15px,1.5vw + 5px,23px)!important;font-weight:650!important;line-height:1.35!important;letter-spacing:.005em!important;background-image:linear-gradient(#fff,#fff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;filter:none!important;text-shadow:none!important}
@@ -2723,7 +2723,7 @@
 @media(max-width:700px){.glass-shell.vaulted-topnav-shell>.vaulted-topnav{width:100%!important;min-width:0!important;max-width:none!important;flex-basis:auto!important}.vaulted-topnav>.vaulted-sidebar-divider:nth-child(3){flex:0 0 14px!important;min-height:14px!important}.vaulted-topnav>div[data-category]{flex:0 1 auto!important;max-height:55vh!important}.vaulted-topnav>.vaulted-sidebar-collapse{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;flex:0 0 28px!important;width:auto!important;height:28px!important;min-height:28px!important;margin:0 0 4px auto!important;padding:0 5px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:var(--text-muted)!important;font-family:inherit!important;font-size:11px!important;font-weight:500!important;line-height:1!important;cursor:pointer!important}}
 
 
-/* Apply the Lexend family to all Vaulted interface text. */
+/* Apply the Lexend family to all Sapphire interface text. */
 @font-face{font-family:Lexend;src:url("./lexend-variable-latin.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Lexend;src:url("./lexend-variable-latin-ext.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :host(#_jig29al),:host(#_jig29al) *,:host(#_jig29al) *::before,:host(#_jig29al) *::after{font-family:Lexend,system-ui,sans-serif!important}
@@ -2771,7 +2771,7 @@
 .glass-shell.vaulted-topnav-shell:not(:has(>.vaulted-topnav.vaulted-sidebar-collapsed)){grid-template-columns:118px minmax(0,1fr)!important}
 .glass-shell.vaulted-topnav-shell>.vaulted-topnav:not(.vaulted-sidebar-collapsed){width:118px!important;min-width:118px!important;max-width:118px!important;flex:0 0 118px!important;box-sizing:border-box!important;padding:10px 7px 12px!important}
 @media(max-width:700px){.glass-shell.vaulted-topnav-shell:not(:has(>.vaulted-topnav.vaulted-sidebar-collapsed)){grid-template-columns:118px minmax(0,1fr)!important}.glass-shell.vaulted-topnav-shell>.vaulted-topnav:not(.vaulted-sidebar-collapsed){width:118px!important;min-width:118px!important;max-width:118px!important;flex:0 0 118px!important}}
-/* Keep the greeting visually attached to the Vaulted wordmark as one centered lockup. */
+/* Keep the greeting visually attached to the Sapphire wordmark as one centered lockup. */
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title+.home-greeting.home-greeting{margin-top:24px!important}
 
 /* Pin collapse to the sidebar's actual lower edge instead of relying on flex spacing. */
@@ -2947,7 +2947,7 @@
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-feature-links.home-feature-links { grid-column:1!important;grid-row:4!important; }
 .home-page .home-search::before { content:none!important;display:none!important;background:none!important; }
 
-/* Give the home Vaulted wordmark the requested extra-bold weight. */
+/* Give the home Sapphire wordmark the requested extra-bold weight. */
 .home-page .home-title-text{font-weight:800!important}
 
 /* Use a theme-matched gradient fill on the Home wordmark instead of liquid glass. */
@@ -2978,15 +2978,15 @@
 /* Final wallpaper theme fill: replace earlier fixed home wordmark palettes. */
 :host(.vaulted-home-active) .home-page .home-title-text,:host(.vaulted-home-active.vaulted-home-active) .home-page .home-title-text{background:linear-gradient(180deg,color-mix(in srgb,white 24%,var(--accent)),var(--accent))!important;background-image:linear-gradient(180deg,color-mix(in srgb,white 24%,var(--accent)),var(--accent))!important;background-color:transparent!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;filter:none!important;text-shadow:none!important}
 
-/* Restore a visible two-stop accent gradient on the Vaulted home wordmark. */
+/* Restore a visible two-stop accent gradient on the Sapphire home wordmark. */
 :host(.vaulted-home-active) .home-page .home-title-text,:host(.vaulted-home-active.vaulted-home-active) .home-page .home-title-text{background-image:linear-gradient(180deg,color-mix(in srgb,white 52%,var(--accent)),color-mix(in srgb,var(--accent) 82%,#102018))!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
 
-/* Use the bundled rounded Lexend face for the Vaulted wordmark. */
+/* Use the bundled rounded Lexend face for the Sapphire wordmark. */
 :host(.vaulted-home-active) .home-page .home-title-text{font-family:Lexend,ui-sans-serif,system-ui,sans-serif!important;font-weight:900!important;letter-spacing:-.055em!important}
 
 /* Match the compact Cherri style: small vault mark, v2 tag, no greeting, subtle search field. */
 :host(.vaulted-home-active) .home-page .home-title{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;margin:0!important;padding:0!important;width:100%!important;line-height:1!important}
-:host(.vaulted-home-active) .home-page .home-title::before{content:""!important;display:block!important;flex:none!important;width:30px!important;height:30px!important;border-radius:9px!important;background:url("./vault.svg?v=safe-mark-20261218") center/contain no-repeat!important;filter:drop-shadow(0 2px 5px #0008)!important}
+:host(.vaulted-home-active) .home-page .home-title::before{content:""!important;display:block!important;flex:none!important;width:30px!important;height:30px!important;border-radius:9px!important;background:url("./vault.svg?v=sapphire-logo-20261220") center/contain no-repeat!important;filter:drop-shadow(0 2px 5px #0008)!important}
 :host(.vaulted-home-active) .home-page .home-title-text{position:relative!important;display:inline-block!important;font-size:clamp(36px,5vw,58px)!important;font-weight:900!important;line-height:1!important;letter-spacing:-.055em!important;padding:0 .42em 0 0!important}
 
 :host(.vaulted-home-active) .home-page .home-title-text::after{content:none!important;display:none!important}
@@ -3020,7 +3020,7 @@
 :host(.vaulted-home-active) .home-page .home-search .sb-input { background:transparent!important; }
 :host(.vaulted-home-active) .home-page .home-hero .vrd-home-shortcuts { display:grid!important;grid-column:1!important;grid-row:4!important;justify-self:center!important;margin:14px auto 0!important; }
 
-/* Reset legacy date pseudo-element positioning so the Vaulted mark occupies its own flex slot. */
+/* Reset legacy date pseudo-element positioning so the Sapphire mark occupies its own flex slot. */
 :host(.vaulted-home-active) .home-page .home-title::before { position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important; }
 
 /* Home wordmark is text only; omit the Vault SVG mark on the landing page. */
@@ -3070,7 +3070,7 @@
 }
 
 :host(.vaulted-home-active) .home-page .home-credit { opacity:1!important; }
-/* Match the footer credit exactly to the active Vaulted wordmark gradient. */
+/* Match the footer credit exactly to the active Sapphire wordmark gradient. */
 :host(.vaulted-home-active) .home-page .home-credit a {
   display:inline-block!important;
   background:none!important;background-image:none!important;

@@ -182,7 +182,7 @@
     const db = await loadClient();
     const body = await requestBody(init);
     if (!servedByVaulted && !["localhost", "127.0.0.1"].includes(location.hostname)) {
-      return response({ error: "Open https://vaultedd.pages.dev to sign in to Vaulted." }, 403);
+      return response({ error: "Open https://vaultedd.pages.dev to sign in to Sapphire." }, 403);
     }
     const registering = path === "/api/auth/register";
     const loggingIn = path === "/api/auth/login";
@@ -357,7 +357,7 @@
     card.setAttribute("aria-labelledby", "vaulted-announcement-title");
     card.style.cssText = `position:relative;width:min(100%,520px);padding:28px;border:1px solid color-mix(in srgb,${accent} 40%,var(--border-4,#ffffff1a));border-radius:22px;background:var(--bg-1,#111318);color:var(--bright-text,#f7f8fc);box-shadow:0 28px 90px #0009;font:500 14px/1.55 system-ui,sans-serif`;
     const label = document.createElement("div");
-    label.textContent = "VAULTED ANNOUNCEMENT";
+    label.textContent = "SAPPHIRE ANNOUNCEMENT";
     label.style.cssText = `margin-bottom:12px;color:${accent};font-size:10px;font-weight:800;letter-spacing:.15em`;
     const title = document.createElement("h2");
     title.id = "vaulted-announcement-title";
@@ -386,7 +386,7 @@
     try {
       const result = await handleAnnouncements();
       mountAnnouncementPopup(await result.json());
-    } catch (error) { console.debug("Vaulted announcements unavailable:", error?.message); }
+    } catch (error) { console.debug("Sapphire announcements unavailable:", error?.message); }
   }
   setTimeout(refreshAnnouncements, 1200);
   setInterval(() => { if (document.visibilityState === "visible") refreshAnnouncements(); }, 60_000);
@@ -467,7 +467,7 @@
       if (!data.session || document.visibilityState === 'hidden') return;
       const result = await shopRpc(db, 'vaulted_reward', { p_action: action, p_target: String(target).slice(0, 4096) });
       if (result.awarded > 0) window.dispatchEvent(new CustomEvent('vaulted:wallet', { detail: result }));
-    } catch (error) { console.debug('Vaulted credit reward unavailable:', error?.message); }
+    } catch (error) { console.debug('Sapphire credit reward unavailable:', error?.message); }
   };
   window.addEventListener('cherri:session', () => window.vaultedEarn('daily'));
   document.addEventListener('visibilitychange', () => {
@@ -710,11 +710,11 @@
     }
     if (url.pathname.startsWith("/api/auth/")) {
       try {
-        return await handleAuth(url.pathname, init) || response({ error: "Unsupported Vaulted authentication route." }, 404);
+        return await handleAuth(url.pathname, init) || response({ error: "Unsupported Sapphire authentication route." }, 404);
       } catch (error) {
         const message = error?.message;
         return response({ error: !message || /failed to fetch|networkerror|load failed/i.test(message)
-          ? "Vaulted could not connect to the account service. Reload and try again."
+          ? "Sapphire could not connect to the account service. Reload and try again."
           : message }, 503);
       }
     }
@@ -726,7 +726,7 @@
     const isProfilePath = path.startsWith("/api/users/") || path.startsWith("/api/members");
     if (isProfilePath) {
       try {
-        return await handleProfile(path, url, init) || response({ error: "Unsupported Vaulted profile route." }, 404);
+        return await handleProfile(path, url, init) || response({ error: "Unsupported Sapphire profile route." }, 404);
       } catch (error) { return response({ error: error?.message || "Could not load your profile." }, 503); }
     }
     return nativeFetch(input, init);
@@ -742,5 +742,5 @@
       window.dispatchEvent(new Event("cherri:session"));
       await syncFavorites(db, data.session.user);
     }
-  }).catch((error) => console.error("Vaulted Neon account bridge did not initialize:", error));
+  }).catch((error) => console.error("Sapphire Neon account bridge did not initialize:", error));
 })();

@@ -192,7 +192,7 @@
 
     const layer = document.createElement("div");
     layer.className = "vaulted-redesign";
-    layer.setAttribute("aria-label", "Vaulted browser");
+    layer.setAttribute("aria-label", "Sapphire browser");
     const tabBar = document.createElement("div");
     tabBar.className = "vrd-tabs";
     const tabList = document.createElement("div");
@@ -239,7 +239,7 @@
     if (splitControl) toolbar.append(makeButton(splitControl, "Split view", "vrd-button"));
     const siteNav = document.createElement("section");
     siteNav.className = "vrd-site-nav";
-    siteNav.setAttribute("aria-label", "Vaulted navigation");
+    siteNav.setAttribute("aria-label", "Sapphire navigation");
     const setNavHovered = (hovered) => siteNav.classList.toggle("vrd-hovered", hovered);
     siteNav.addEventListener("pointerenter", (event) => { if (event.pointerType !== "touch") setNavHovered(true); });
     siteNav.addEventListener("pointerleave", () => { if (!siteNav.contains(document.activeElement)) setNavHovered(false); });
@@ -255,7 +255,7 @@
     brandMark.className = "vrd-brand-mark";
     brandMark.setAttribute("aria-hidden", "true");
     const brandImage = document.createElement("img");
-    brandImage.src = "./assets/vault.svg?v=safe-mark-20261218";
+    brandImage.src = "./assets/vault.svg?v=sapphire-logo-20261220";
     brandImage.alt = "";
     brandMark.append(brandImage);
     const date = document.createElement("time");
@@ -265,7 +265,7 @@
     brandName.textContent = "Home";
     const brandWordmark = document.createElement("span");
     brandWordmark.className = "vrd-brand-wordmark";
-    brandWordmark.textContent = "vaulted";
+    brandWordmark.textContent = "sapphire";
     brand.append(brandMark, brandName, brandWordmark);
     const clock = document.createElement("time");
     clock.className = "vrd-site-clock";
@@ -289,7 +289,7 @@
     });
     const siteLinks = document.createElement("nav");
     siteLinks.className = "vrd-site-links";
-    siteLinks.setAttribute("aria-label", "Vaulted sections");
+    siteLinks.setAttribute("aria-label", "Sapphire sections");
     const homeOriginal = sourceToolbar.querySelector('[aria-label="Home"]');
     const addSiteLink = (label, original) => {
       if (!original) return;
@@ -370,7 +370,7 @@
       const title = document.createElement("h2");
       title.className = "vrd-about-title";
       title.id = "vrd-about-title";
-      title.textContent = "About Vaulted";
+      title.textContent = "About Sapphire";
       const close = document.createElement("button");
       close.className = "vrd-about-close";
       close.type = "button";
