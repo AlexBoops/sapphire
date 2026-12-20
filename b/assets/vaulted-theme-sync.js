@@ -40,6 +40,12 @@
     ui.textContent = `
       :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title.home-title,
       :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title-text.home-title-text,
+      :host(.vaulted-home-active.vaulted-home-active) #f.searchbar .sb-input::placeholder {
+        color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;
+      }
+      :host(.vaulted-home-active.vaulted-home-active) #f.searchbar .sb-search-icon {
+        color:#fff!important;stroke:#fff!important;opacity:1!important;
+      }
       :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting {
         user-select:none!important;-webkit-user-select:none!important;
       }
