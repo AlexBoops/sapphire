@@ -1,5 +1,8 @@
 (() => {
   "use strict";
+  // Background setup was retired when the home screen moved to theme-aware Particle Rays.
+  // Return before installing the old wallpaper picker or its wallpaper-driven theme overrides.
+  return;
 
   const LEGACY_SETTINGS_KEY = "cherri_settings";
   // The bundle stores settings under a hashed short key (and only falls back to the legacy key),

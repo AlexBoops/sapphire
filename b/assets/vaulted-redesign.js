@@ -30,7 +30,9 @@
     style.textContent = `
        :host([data-vaulted-redesign="active"]) > .glass-shell.vaulted-topnav-shell { position:fixed!important;inset:0!important;display:block!important;width:100vw!important;height:100dvh!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;background:transparent!important; }
        :host([data-vaulted-redesign="active"]) > .glass-shell.vaulted-topnav-shell::before,:host([data-vaulted-redesign="active"]) > .glass-shell.vaulted-topnav-shell::after { content:none!important;display:none!important;background:none!important; }
-      :host([data-vaulted-redesign="active"]) .vaulted-shell-wallpaper { position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important; }
+      :host([data-vaulted-redesign="active"]) .vaulted-shell-wallpaper,:host([data-vaulted-redesign="active"]) .vaulted-home-scene { display:none!important; }
+      :host([data-vaulted-redesign="active"]) .particle-rays-background { position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important; }
+      :host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell,:host([data-vaulted-redesign="active"]) .vaulted-page-inset,:host([data-vaulted-redesign="active"]) .vaulted-page-surface,:host([data-vaulted-redesign="active"]) .home-page { background:transparent!important; }
        :host([data-vaulted-redesign="active"]) .vaulted-page-frame { display:none!important; }
        :host([data-vaulted-redesign="active"]) .vaulted-page-frame > div { border-radius:0!important;box-shadow:none!important; }
       :host([data-vaulted-redesign="active"]) .vaulted-home-scene { position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important; }
