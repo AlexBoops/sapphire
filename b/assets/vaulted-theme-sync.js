@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  const palettes = {"midnight":{"--bg-base":"#04060f","--bg-1-base":"#070a17","--bg-2-base":"#0b0f23","--bg-3-base":"#11162e","--bg-4-base":"#181d3a","--accent":"#6ec1ff","--accent-2":"#4090c5","--accent-glow":"#6ec1ffbd","--text":"#d6dbe6","--text-muted":"#8d94a8","--bright-text":"#fff","--border":"#b4c8ff38","--border-2":"#b4c8ff24","--border-3":"#b4c8ff17","--border-4":"#b4c8ff0d"},"darker":{"--bg-base":"#000","--bg-1-base":"#010101","--bg-2-base":"#030303","--bg-3-base":"#050505","--bg-4-base":"#070707","--accent":"#ff82e8","--accent-2":"#d94dbf","--accent-glow":"#ff82e8bd","--text":"#ddd","--text-muted":"#aaa","--bright-text":"#fff","--border":"#ffffff38","--border-2":"#ffffff24","--border-3":"#ffffff17","--border-4":"#ffffff0d"},"forest":{"--bg-base":"#050a07","--bg-1-base":"#08120c","--bg-2-base":"#0c1a12","--bg-3-base":"#112318","--bg-4-base":"#182f20","--accent":"#6ee7a8","--accent-2":"#3fa472","--accent-glow":"#6ee7a8bd","--text":"#d4e5db","--text-muted":"#8aa697","--bright-text":"#f0fff5","--border":"#b4f0c838","--border-2":"#b4f0c824","--border-3":"#b4f0c817","--border-4":"#b4f0c80d"},"sunset":{"--bg-base":"#0c0604","--bg-1-base":"#11090c","--bg-2-base":"#170c08","--bg-3-base":"#1d1109","--bg-4-base":"#25160c","--accent":"#ffaa6b","--accent-2":"#c8703b","--accent-glow":"#ffaa6bbd","--text":"#ecdac9","--text-muted":"#a88a73","--bright-text":"#fff7ee","--border":"#ffdcbe38","--border-2":"#ffdcbe24","--border-3":"#ffdcbe17","--border-4":"#ffdcbe0d"},"nord":{"--bg-base":"#0d1117","--bg-1-base":"#11161e","--bg-2-base":"#161c25","--bg-3-base":"#1c232e","--bg-4-base":"#232b38","--accent":"#88c0d0","--accent-2":"#5e81ac","--accent-glow":"#88c0d0bd","--text":"#d8dee9","--text-muted":"#8a93a4","--bright-text":"#eceff4","--border":"#d8dee938","--border-2":"#d8dee924","--border-3":"#d8dee917","--border-4":"#d8dee90d"},"mono":{"--bg-base":"#000","--bg-1-base":"#060606","--bg-2-base":"#0c0c0c","--bg-3-base":"#131313","--bg-4-base":"#1c1c1c","--accent":"#e5e5e5","--accent-2":"#a3a3a3","--accent-glow":"#ffffffbd","--text":"#d4d4d4","--text-muted":"#888","--bright-text":"#fff","--border":"#ffffff38","--border-2":"#ffffff24","--border-3":"#ffffff17","--border-4":"#ffffff0d"},"light":{"--bg-base":"#fff","--bg-1-base":"#fafafa","--bg-2-base":"#f3f3f3","--bg-3-base":"#eaeaea","--bg-4-base":"#ddd","--accent":"#c63ea7","--accent-2":"#962e7f","--accent-glow":"#c63ea780","--text":"#2a2a2a","--text-muted":"#6b6b6b","--bright-text":"#000","--border":"#00000038","--border-2":"#00000024","--border-3":"#00000017","--border-4":"#00000012"},"abyss":{"--bg-base":"#02020f","--bg-1-base":"#06061a","--bg-2-base":"#0c0c28","--bg-3-base":"#131338","--bg-4-base":"#1e1d4e","--accent":"#6366f1","--accent-2":"#4f46e5","--accent-glow":"#6366f1bd","--text":"#a5b4fc","--text-muted":"#6d7fc4","--bright-text":"#e0e7ff","--border":"#6366f138","--border-2":"#6366f124","--border-3":"#6366f117","--border-4":"#6366f10d"},"matcha":{"--bg-base":"#050d07","--bg-1-base":"#0a1410","--bg-2-base":"#101c16","--bg-3-base":"#18271e","--bg-4-base":"#22362a","--accent":"#4ade80","--accent-2":"#22c55e","--accent-glow":"#4ade80bd","--text":"#86efac","--text-muted":"#5a8f6e","--bright-text":"#dcfce7","--border":"#4ade8038","--border-2":"#4ade8024","--border-3":"#4ade8017","--border-4":"#4ade800d"},"ember":{"--bg-base":"#0f0500","--bg-1-base":"#1a0800","--bg-2-base":"#250d00","--bg-3-base":"#341400","--bg-4-base":"#451d04","--accent":"#f97316","--accent-2":"#ea6c0a","--accent-glow":"#f97316bd","--text":"#fdba74","--text-muted":"#b06b3a","--bright-text":"#fff7ed","--border":"#f9731638","--border-2":"#f9731624","--border-3":"#f9731617","--border-4":"#f973160d"},"glacier":{"--bg-base":"#f0fbff","--bg-1-base":"#e0f7fe","--bg-2-base":"#baeffe","--bg-3-base":"#93e5fb","--bg-4-base":"#67d8f5","--accent":"#0891b2","--accent-2":"#0e7490","--accent-glow":"#0891b2bd","--text":"#164e63","--text-muted":"#4a7e8f","--bright-text":"#083344","--border":"#0891b238","--border-2":"#0891b224","--border-3":"#0891b217","--border-4":"#0891b20d"},"void":{"--bg-base":"#030007","--bg-1-base":"#07000f","--bg-2-base":"#0e0018","--bg-3-base":"#160024","--bg-4-base":"#200033","--accent":"#a855f7","--accent-2":"#9333ea","--accent-glow":"#a855f7bd","--text":"#d8b4fe","--text-muted":"#8b5cb8","--bright-text":"#f3e8ff","--border":"#a855f738","--border-2":"#a855f724","--border-3":"#a855f717","--border-4":"#a855f70d"},"peach":{"--bg-base":"#fff8f5","--bg-1-base":"#fff0ea","--bg-2-base":"#feddcf","--bg-3-base":"#fdc4ad","--bg-4-base":"#fba588","--accent":"#e8511a","--accent-2":"#d04010","--accent-glow":"#e8511abd","--text":"#7c2d12","--text-muted":"#a05a3a","--bright-text":"#431407","--border":"#e8511a38","--border-2":"#e8511a24","--border-3":"#e8511a17","--border-4":"#e8511a0d"},"synthwave":{"--bg-base":"#07000f","--bg-1-base":"#0f0020","--bg-2-base":"#180030","--bg-3-base":"#230042","--bg-4-base":"#300057","--accent":"#e879f9","--accent-2":"#d946ef","--accent-glow":"#e879f9bd","--text":"#f0abfc","--text-muted":"#a855c8","--bright-text":"#fae8ff","--border":"#e879f938","--border-2":"#e879f924","--border-3":"#e879f917","--border-4":"#e879f90d"},"fall":{"--bg-base":"#0d0806","--bg-1-base":"#140c08","--bg-2-base":"#1c120c","--bg-3-base":"#261911","--bg-4-base":"#322117","--accent":"#ec6a3c","--accent-2":"#b8451f","--accent-glow":"#ec6a3cbd","--text":"#e8d5b5","--text-muted":"#a88c6c","--bright-text":"#fff4e0","--border":"#ebc89638","--border-2":"#ebc89624","--border-3":"#ebc89617","--border-4":"#ebc8960d"}};
+
   const properties = [
     "--bg-base", "--bg-1-base", "--bg-2-base", "--bg-3-base", "--bg-4-base",
     "--accent", "--accent-2", "--accent-glow", "--text", "--text-muted",
@@ -33,9 +35,28 @@
     `;
     root.append(styles);
 
+    const documentPalette = document.createElement("style");
+    document.head.append(documentPalette);
+    let activePalette = "";
+    const applyPalette = () => {
+      const html = document.documentElement;
+      const id = html.dataset.theme || "";
+      if (id === activePalette) return;
+      activePalette = id;
+      const palette = palettes[id];
+      if (!palette) {
+        delete html.dataset.vaultedPalette;
+        documentPalette.textContent = "";
+        return;
+      }
+      documentPalette.textContent = `html[data-vaulted-palette] { ${properties.map(name => palette[name] ? `${name}:${palette[name]} !important;` : "").join("")} }`;
+      html.dataset.vaultedPalette = id;
+    };
+
     let pending = 0;
     const sync = () => {
       pending = 0;
+      applyPalette();
       const palette = getComputedStyle(document.documentElement);
       for (const property of properties) {
         const value = palette.getPropertyValue(property).trim();
