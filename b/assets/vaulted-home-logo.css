@@ -3086,3 +3086,26 @@
 :host(.vaulted-home-active) #f.searchbar .sb-search-icon { width:18px!important;height:18px!important; }
 :host(.vaulted-home-active) #f.searchbar .sb-kbd { min-width:22px!important;height:22px!important;border-radius:7px!important; }
 @media(max-width:600px){:host(.vaulted-home-active) #f.searchbar { min-height:46px!important;padding:4px 6px 4px 14px!important;gap:8px!important; }}
+
+
+/* Center the wordmark independently of its adjacent version badge. */
+:host(.vaulted-home-active) .home-page .home-title {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  grid-template-rows:auto!important;
+  align-items:center!important;
+  justify-content:stretch!important;
+  gap:0!important;
+}
+:host(.vaulted-home-active) .home-page .home-title .home-title-text {
+  grid-column:2!important;grid-row:1!important;
+  padding:0!important;margin:0!important;align-self:center!important;
+}
+:host(.vaulted-home-active) .home-page .home-title .home-version-badge {
+  position:static!important;inset:auto!important;transform:none!important;
+  grid-column:3!important;grid-row:1!important;
+  justify-self:start!important;align-self:center!important;
+  margin:0 0 0 10px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  line-height:1!important;
+}
