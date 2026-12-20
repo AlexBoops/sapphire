@@ -36,18 +36,32 @@
       }
     `;
     root.append(styles);
-    const greetingFont = new URL("assets/HelveticaNeue-Medium-Dl1kRXvN.woff2", document.baseURI).href;
-    const fonts = document.createElement("style");
-    fonts.textContent = `@font-face{font-family:VaultedGreeting;src:url("${greetingFont}") format("woff2");font-weight:500;font-display:swap}`;
-    document.head.append(fonts);
     const ui = document.createElement("style");
     ui.textContent = `
-      .home-page .home-title,.home-page .home-title-text,.home-page .home-greeting{user-select:none!important;-webkit-user-select:none!important}
-      .home-page .home-greeting{font-family:VaultedGreeting,Helvetica,Arial,sans-serif!important;font-weight:500!important;letter-spacing:0!important}
-      .home-page .home-title{position:relative!important;gap:0!important}
-      .home-page .home-title-text{position:relative!important;overflow:visible!important}
-      .home-page .home-title-text::after{content:"v2";position:absolute;left:calc(100% + 7px);top:12%;-webkit-text-fill-color:var(--accent)!important;font:600 10px/1.2 VaultedGreeting,Helvetica,Arial,sans-serif;letter-spacing:.04em;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:5px;padding:3px 5px;transform:rotate(-8deg);background:color-mix(in srgb,var(--bg-base) 85%,transparent);pointer-events:none;user-select:none}
-      .home-page .home-title:has(.home-title-text){width:fit-content!important;justify-self:center!important}
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title.home-title,
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title-text.home-title-text,
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting {
+        user-select:none!important;-webkit-user-select:none!important;
+      }
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting {
+        font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;
+        font-style:normal!important;font-size:16px!important;letter-spacing:0!important;
+      }
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title-text.home-title-text::after {
+        content:none!important;display:none!important;
+      }
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title-text.home-title-text {
+        padding-right:0!important;
+      }
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-version-badge {
+        display:inline-flex!important;align-items:center;justify-content:center;flex:none;
+        margin-left:9px;align-self:center;transform:translateY(-.8em);
+        padding:3px 5px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+        border-radius:4px;background:color-mix(in srgb,var(--accent) 12%,var(--bg-base));
+        color:var(--accent)!important;-webkit-text-fill-color:var(--accent)!important;
+        font:600 10px/1.1 Arial,sans-serif!important;letter-spacing:.06em!important;
+        text-shadow:none!important;user-select:none;pointer-events:none;
+      }
     `;
     root.append(ui);
 

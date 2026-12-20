@@ -98,9 +98,9 @@ void main() {
   float y = max(0., p.y);
   float hot = bell(p.x / (.079 + .08 * y)) * (.147 + .30 * smoothstep(.79, 1.58, energy));
   float scatter = .056 * smoothstep(.025, .48, y) * bell(p.x / (.18 + .09 * y));
-  vec3 chroma = mix(tint, vec3(1.), .04 + .12 * smoothstep(.0, .75, energy));
+  vec3 chroma = tint * mix(tint, vec3(1.), .40 + .5 * smoothstep(.0, .75, energy));
   vec3 rgb = energy * mix(chroma, vec3(1.), .78 * hot + scatter);
-
+  rgb.b += energy * .025 * (1. - tint.b) * (1. - smoothstep(.2, 1., energy));
   rgb = max(vec3(0.), rgb + grain * min(energy, .004));
   float alpha = max(max(rgb.r,rgb.g),rgb.b);
   if (light) {
@@ -191,8 +191,8 @@ void main() {
   focus = 1. - blur;
   power *= (.88 / (1. + 6. * blur)) * min(1., width / sigma) * pow(sigma / major, .91);
   vec3 color = mix(tint, dustColor, .60 + .40 * seed);
-  color = mix(color, vec3(1.), .09 * bell(p.x / .067) * smoothstep(.09, .32, p.y));
-  color = mix(color, vec3(1.), min(.22, .08 * power + .14 * hover * flicker));
+  color = mix(color, vec3(1.), .49 * bell(p.x / .067) * smoothstep(.09, .32, p.y));
+  color = mix(color, vec3(1.), min(.86, .32 * power + .35 * hover * flicker));
   if (light) {
     color = mix(dustColor, vec3(1.), min(1., smoothstep(.26, .63, beam) + .35 * flicker * hover));
     power *= 1.38;
@@ -453,6 +453,12 @@ const setup = () => {
     canvas.addEventListener('webglcontextlost', lost, { signal: events.signal });
     canvas.addEventListener('webglcontextrestored', restored, options);
     wake();
+    if (wakeRef.current) wakeRef.current.reset = () => {
+      time = 0; clock = 0; waveCount = 0;
+      reveal = current.current.intro ? 0 : 1;
+      pointer.active = false; pointer.strength = 0;
+      wake();
+    };
 
     return () => {
       wakeRef.current = null;
@@ -471,17 +477,108 @@ dispose = setup();
 return () => dispose?.();
 }
 
-const presets = {
-  ember: { angle: 0, originX: 0.5, spread: 1, length: 1, rayCount: 12 },
-  aurora: { angle: -0.28, originX: 0.28, rayCount: 18, spread: 1.3, length: 1.12, speed: 0.72, intensity: 0.88 },
-  ocean: { angle: 0.32, originX: 0.72, rayCount: 9, spread: 0.94, length: 1.25, speed: 0.48, intensity: 0.82, particleCount: 12000 },
-  sunset: { angle: -0.48, originX: 0.78, rayCount: 15, spread: 1.4, length: 0.9, speed: 0.84, intensity: 1.12 },
-  starlight: { angle: 0.12, originX: 0.42, rayCount: 8, spread: 1.55, length: 1.35, particleCount: 30000, speed: 0.35, particleSize: 0.8, intensity: 0.8 }
+const LOOK = {
+  color: '#ff4d3d',
+  particleColor: '#ff9270',
+  intensity: 1,
+  spread: 1,
+  length: 1,
+  originX: 0.5,
+  angle: 0,
+  rayCount: 12,
+  particleCount: 16500,
+  particleSize: 1,
+  speed: 1
 };
-const defaults = { intensity: 1, spread: 1, length: 1, originX: 0.5, angle: 0,
-  rayCount: 12, particleCount: 16500, particleSize: 1, speed: 1, sparkle: 1,
-  hoverRadius: 0.16, rippleStrength: 1, rippleSpeed: 1, intro: true,
-  introDuration: 1.6, lightMode: false };
+
+const DEFAULT_PROPS = {
+  preset: 'ember',
+  ...LOOK,
+  sparkle: 1,
+  hoverRadius: 0.16,
+  rippleStrength: 1,
+  rippleSpeed: 1,
+  intro: true,
+  introDuration: 1.6,
+  lightMode: false
+};
+
+const PRESETS = {
+  ember: {},
+  moonbeam: {
+    color: '#5487ff',
+    particleColor: '#c4e7ff',
+    spread: 0.55,
+    length: 1.65,
+    originX: 0.8,
+    angle: -36,
+    rayCount: 6,
+    particleCount: 6000,
+    particleSize: 1.2,
+    speed: 0.45
+  },
+  canopy: {
+    color: '#33d9a1',
+    particleColor: '#ffe597',
+    intensity: 0.9,
+    spread: 1.55,
+    length: 1.35,
+    originX: 0.26,
+    angle: 24,
+    rayCount: 22,
+    particleCount: 3500,
+    particleSize: 1.7,
+    speed: 0.7
+  },
+  ultraviolet: {
+    color: '#994dff',
+    particleColor: '#76eaff',
+    intensity: 1.35,
+    spread: 0.4,
+    length: 1.8,
+    rayCount: 4,
+    particleCount: 18000,
+    particleSize: 0.85,
+    speed: 1.65
+  },
+  honey: {
+    color: '#ff9e38',
+    particleColor: '#ffe6ad',
+    spread: 0.85,
+    length: 2,
+    originX: 0.08,
+    angle: 54,
+    rayCount: 9,
+    particleCount: 5000,
+    particleSize: 1.35,
+    speed: 0.55
+  },
+  frost: {
+    color: '#d3e6ff',
+    particleColor: '#ffffff',
+    intensity: 0.55,
+    spread: 2.2,
+    length: 0.7,
+    rayCount: 30,
+    particleCount: 15000,
+    particleSize: 0.9,
+    speed: 0.3
+  }
+};
+
+const LIGHT_SWAP = {
+  moonbeam: { color: '#2455d9', particleColor: '#164182' },
+  canopy: { color: '#008566', particleColor: '#936200' },
+  ultraviolet: { color: '#7821dc', particleColor: '#056997' },
+  honey: { color: '#e5650b', particleColor: '#9e4600' },
+  frost: { color: '#455877', particleColor: '#1e293b' }
+};
+
+
+const PRESET_OPTIONS = ['ember','moonbeam','canopy','ultraviolet','honey','frost'];
+const presetProps = (id, light = false) => ({
+  ...DEFAULT_PROPS, ...PRESETS[id], ...(light ? LIGHT_SWAP[id] : null)
+});
 const wait = (attempt = 0) => {
   const app = window.__vaultedShadowRoot?.querySelector('.glass-shell.vaulted-topnav-shell');
   const page = app?.querySelector(':scope > .flex.flex-col.flex-1');
@@ -508,12 +605,18 @@ const wait = (attempt = 0) => {
     accent = [hex([r, g, b]), hex([r, g, b].map(n => n + (255 - n) * 0.08))];
   };
   setAccent();
-  const readPreset = () => { try { const id = localStorage.getItem('vaulted_particle_rays_preset'); return presets[id] ? id : 'ember'; } catch { return 'ember'; } };
+  const readPreset = () => { try { const id = localStorage.getItem('vaulted_particle_rays_preset'); return PRESET_OPTIONS.includes(id) ? id : 'ember'; } catch { return 'ember'; } };
   let preset = readPreset();
+  let paletteAccent = '';
+  let colorMode = 'theme';
+  try { colorMode = localStorage.getItem('vaulted_particle_color_mode') || 'theme'; } catch {}
   const getSettings = () => {
-    const [color, particleColor] = accent;
-    return { ...defaults, ...presets[preset], color: rgb(color), particleColor: rgb(particleColor),
-      lightMode: document.documentElement.dataset.theme === 'light' };
+    const lightMode = document.documentElement.dataset.theme === 'light';
+    const props = presetProps(preset, lightMode);
+    const [color, particleColor] = colorMode === 'preset'
+      ? [props.color, props.particleColor] : accent;
+    return { ...props, color: rgb(color), particleColor: rgb(particleColor),
+      angle: props.angle * Math.PI / 180, lightMode };
   };
   const current = { current: getSettings() };
   const wakeRef = { current: null };
@@ -521,11 +624,28 @@ const wait = (attempt = 0) => {
   // The upstream effect receives the same mutable settings and wake callback as its React refs.
   const update = () => { current.current = getSettings(); wakeRef.current?.(); };
   window.addEventListener('vaulted:theme-palette-updated', event => {
-    setAccent(event.detail?.accent);
+    paletteAccent = event.detail?.accent || '';
+    if (colorMode === 'theme') { setAccent(paletteAccent); update(); }
+  });
+  window.addEventListener('vaulted:theme-selected', () => {
+    colorMode = 'theme';
+    try { localStorage.setItem('vaulted_particle_color_mode', colorMode); } catch {}
+    setAccent(paletteAccent);
     update();
   });
-  window.addEventListener('vaulted:particle-rays-preset', event => { if (presets[event.detail?.preset]) { preset = event.detail.preset; update(); } });
-  window.addEventListener('storage', () => { preset = readPreset(); update(); });
+  window.addEventListener('vaulted:particle-rays-preset', event => {
+    if (!PRESET_OPTIONS.includes(event.detail?.preset)) return;
+    preset = event.detail.preset;
+    colorMode = 'preset';
+    try { localStorage.setItem('vaulted_particle_color_mode', colorMode); } catch {}
+    update();
+    wakeRef.current?.reset?.();
+  });
+  window.addEventListener('storage', () => {
+    preset = readPreset();
+    try { colorMode = localStorage.getItem('vaulted_particle_color_mode') || 'theme'; } catch {}
+    update();
+  });
   originalMount(canvas, current, wakeRef);
 };
 wait();
