@@ -47,19 +47,25 @@
         font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important;
         font-style:normal!important;font-size:16px!important;letter-spacing:0!important;
       }
-      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title-text.home-title-text::after {
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title-text.home-title-text::before,
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title-text.home-title-text::after,
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title.home-title::before,
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title.home-title::after {
         content:none!important;display:none!important;
       }
       :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-title-text.home-title-text {
         padding-right:0!important;
       }
+      .home-version-label{display:none!important}
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-version-badge::before,
+      :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-version-badge::after{content:none!important;display:none!important}
       :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-version-badge {
         display:inline-flex!important;align-items:center;justify-content:center;flex:none;
-        margin-left:9px;align-self:center;transform:translateY(-.8em);
-        padding:3px 5px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
+        margin-left:12px;align-self:center;transform:translateY(-.65em);
+        padding:5px 8px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);
         border-radius:4px;background:color-mix(in srgb,var(--accent) 12%,var(--bg-base));
         color:var(--accent)!important;-webkit-text-fill-color:var(--accent)!important;
-        font:600 10px/1.1 Arial,sans-serif!important;letter-spacing:.06em!important;
+        font:700 15px/1.1 Arial,sans-serif!important;letter-spacing:.06em!important;
         text-shadow:none!important;user-select:none;pointer-events:none;
       }
     `;
