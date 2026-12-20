@@ -98,9 +98,9 @@ void main() {
   float y = max(0., p.y);
   float hot = bell(p.x / (.079 + .08 * y)) * (.147 + .30 * smoothstep(.79, 1.58, energy));
   float scatter = .056 * smoothstep(.025, .48, y) * bell(p.x / (.18 + .09 * y));
-  vec3 chroma = tint * mix(tint, vec3(1.), .40 + .5 * smoothstep(.0, .75, energy));
+  vec3 chroma = mix(tint, vec3(1.), .04 + .12 * smoothstep(.0, .75, energy));
   vec3 rgb = energy * mix(chroma, vec3(1.), .78 * hot + scatter);
-  rgb.b += energy * .025 * (1. - tint.b) * (1. - smoothstep(.2, 1., energy));
+
   rgb = max(vec3(0.), rgb + grain * min(energy, .004));
   float alpha = max(max(rgb.r,rgb.g),rgb.b);
   if (light) {
@@ -191,8 +191,8 @@ void main() {
   focus = 1. - blur;
   power *= (.88 / (1. + 6. * blur)) * min(1., width / sigma) * pow(sigma / major, .91);
   vec3 color = mix(tint, dustColor, .60 + .40 * seed);
-  color = mix(color, vec3(1.), .49 * bell(p.x / .067) * smoothstep(.09, .32, p.y));
-  color = mix(color, vec3(1.), min(.86, .32 * power + .35 * hover * flicker));
+  color = mix(color, vec3(1.), .09 * bell(p.x / .067) * smoothstep(.09, .32, p.y));
+  color = mix(color, vec3(1.), min(.22, .08 * power + .14 * hover * flicker));
   if (light) {
     color = mix(dustColor, vec3(1.), min(1., smoothstep(.26, .63, beam) + .35 * flicker * hover));
     power *= 1.38;
@@ -472,11 +472,11 @@ return () => dispose?.();
 }
 
 const presets = {
-  ember: {},
-  aurora: { rayCount: 18, spread: 1.2, speed: 0.72 },
-  ocean: { rayCount: 9, spread: 0.86, speed: 0.48 },
-  sunset: { rayCount: 15, spread: 1.08, speed: 0.84 },
-  starlight: { rayCount: 8, particleCount: 23000, speed: 0.35, particleSize: 1.2 }
+  ember: { angle: 0, originX: 0.5, spread: 1, length: 1, rayCount: 12 },
+  aurora: { angle: -0.28, originX: 0.28, rayCount: 18, spread: 1.3, length: 1.12, speed: 0.72, intensity: 0.88 },
+  ocean: { angle: 0.32, originX: 0.72, rayCount: 9, spread: 0.94, length: 1.25, speed: 0.48, intensity: 0.82, particleCount: 12000 },
+  sunset: { angle: -0.48, originX: 0.78, rayCount: 15, spread: 1.4, length: 0.9, speed: 0.84, intensity: 1.12 },
+  starlight: { angle: 0.12, originX: 0.42, rayCount: 8, spread: 1.55, length: 1.35, particleCount: 30000, speed: 0.35, particleSize: 0.8, intensity: 0.8 }
 };
 const defaults = { intensity: 1, spread: 1, length: 1, originX: 0.5, angle: 0,
   rayCount: 12, particleCount: 16500, particleSize: 1, speed: 1, sparkle: 1,
@@ -504,7 +504,7 @@ const wait = (attempt = 0) => {
     colorContext.fillRect(0, 0, 1, 1);
     const [r, g, b] = colorContext.getImageData(0, 0, 1, 1).data;
     const hex = values => '#' + values.map(n => Math.round(n).toString(16).padStart(2, '0')).join('');
-    return [hex([r, g, b]), hex([r, g, b].map(n => n + (255 - n) * 0.22))];
+    return [hex([r, g, b]), hex([r, g, b].map(n => n + (255 - n) * 0.08))];
   };
   const readPreset = () => { try { const id = localStorage.getItem('vaulted_particle_rays_preset'); return presets[id] ? id : 'ember'; } catch { return 'ember'; } };
   let preset = readPreset();
