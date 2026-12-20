@@ -67,6 +67,18 @@
       for (const name of ["--bg", "--bg-1", "--bg-2", "--bg-3", "--bg-4"]) {
         host.style.setProperty(name, `var(${name}-base)`, "important");
       }
+      // Shadow-root important declarations take precedence over host inline styles.
+      // Declare the selected palette in the same shadow tree as the app.
+      const values = properties.map(name => [name, palette.getPropertyValue(name).trim()]);
+      for (const name of ["--bg", "--bg-1", "--bg-2", "--bg-3", "--bg-4"]) {
+        values.push([name, `var(${name}-base)`]);
+      }
+      const declarations = values.filter(([, value]) => value).map(([name, value]) => `${name}:${value} !important;`).join("");
+      const css = `:host(#_jig29al), :host(#_jig29al.vaulted-home-active) { ${declarations} }`;
+      const paletteStyle = root.querySelector("style[data-vaulted-palette-rules]") || document.createElement("style");
+      paletteStyle.dataset.vaultedPaletteRules = "";
+      if (paletteStyle.textContent !== css) paletteStyle.textContent = css;
+      if (!paletteStyle.isConnected) root.append(paletteStyle);
       window.dispatchEvent(new Event("vaulted:theme-palette-updated"));
     };
     const schedule = () => { if (!pending) pending = requestAnimationFrame(sync); };

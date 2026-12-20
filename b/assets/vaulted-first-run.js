@@ -128,24 +128,6 @@
     }
     return wallpaperAccents.get(src);
   };
-  // Themes and accent pickers are gone: the saved theme always mirrors the wallpaper's accent.
-  const syncWallpaperAccent = () => {
-    if (overlay) return;
-    const accent = wallpaperAccent(readSettings());
-    if (accent) {
-      let raw = {};
-      try { raw = JSON.parse(localStorage.getItem(settingsKey()) || "{}") || {}; } catch { /* Rewrite below. */ }
-      const theme = raw.customTheme || {};
-      if (raw.theme !== "custom" || theme.mode !== "dark" || theme.accent !== accent || Object.keys(theme.vars || {}).length) {
-        try {
-          localStorage.setItem(settingsKey(), JSON.stringify({ ...raw, theme: "custom", customTheme: { mode: "dark", accent } }));
-          window.dispatchEvent(new CustomEvent("cherri:settings"));
-        } catch { /* The shadow-root accent below still follows the wallpaper. */ }
-      }
-    }
-    tintSidebar();
-  };
-
   const syncHomeFeatureTiles = () => {
     if (!shadow) return;
     const category = shadow.querySelector('.vaulted-topnav [data-category="Explore"]');
@@ -226,10 +208,7 @@
     if (!shadow) return;
     bindGamesUrlbarVisibility();
     if (window.__vaultedRedesignEnabled) {
-      const settings = readSettings();
-      const appAccent = document.documentElement.style.getPropertyValue("--accent").trim()
-        || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-      const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || appAccent || resolveAccent(settings));
+      const activeAccent = overlay ? state.accent : "var(--accent)";
       const homeWordmark = shadow.querySelector(".home-page .home-title-text");
       const homeTitle = shadow.querySelector(".home-page .home-title");
       const homeGreeting = shadow.querySelector(".home-page .home-greeting");
@@ -246,7 +225,7 @@
         accentRules = document.createElement("style");
         accentRules.setAttribute("data-vaulted-theme-accent", "");
       }
-      const accentCss = `${activeAccent ? `:host,:host(.vaulted-home-active){--accent:${activeAccent}!important;--accent-2:color-mix(in srgb,${activeAccent} 72%,black)!important;--accent-glow:color-mix(in srgb,${activeAccent} 32%,transparent)!important;--border:color-mix(in srgb,${activeAccent} 19%,transparent)!important;--border-2:color-mix(in srgb,${activeAccent} 14%,transparent)!important}` : ""}
+      const accentCss = `
         :host(.vaulted-home-active) .home-page .home-hero{position:fixed!important;inset:0 0 90px 0!important;box-sizing:border-box!important;width:100vw!important;height:auto!important;min-height:0!important;margin:0!important;padding:20px 18px 48px!important;transform:none!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-content:center!important;justify-items:center!important;row-gap:0!important}
         :host(.vaulted-home-active) .home-page .home-title{width:100%!important;display:flex!important;justify-content:center!important}
         :host(.vaulted-home-active) .home-page .home-title-text{display:inline-block!important;translate:0 0!important;animation:none!important}
@@ -265,12 +244,7 @@
       .find((candidate) => candidate.querySelector(":scope > .vaulted-topnav"));
     const sidebar = shell?.querySelector(":scope > .vaulted-topnav");
     if (!shell || !sidebar) return;
-    const settings = readSettings();
-    // The app bundle pins a lime :host accent with !important inside the shadow root, which beats
-    // inline host styles, so the theme accent has to be re-declared from a later shadow stylesheet.
-    const appAccent = document.documentElement.style.getPropertyValue("--accent").trim()
-      || getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-    const activeAccent = overlay ? state.accent : (wallpaperAccent(settings) || appAccent || resolveAccent(settings));
+    const activeAccent = overlay ? state.accent : "var(--accent)";
     const homeWordmark = shadow.querySelector(".home-page .home-title-text");
     const homeTitle = shadow.querySelector(".home-page .home-title");
     const homeGreeting = shadow.querySelector(".home-page .home-greeting");
@@ -288,7 +262,7 @@
       accentRules.setAttribute("data-vaulted-theme-accent", "");
     }
     if (accentRules !== shadow.lastElementChild) shadow.append(accentRules);
-    const accentCss = `${activeAccent ? `:host,:host(.vaulted-home-active){--accent:${activeAccent}!important;--accent-2:color-mix(in srgb,${activeAccent} 72%,black)!important;--accent-glow:color-mix(in srgb,${activeAccent} 32%,transparent)!important;--border:color-mix(in srgb,${activeAccent} 19%,transparent)!important;--border-2:color-mix(in srgb,${activeAccent} 14%,transparent)!important}` : ""}
+    const accentCss = `
       :host(.vaulted-home-active) .home-page .home-hero{position:fixed!important;inset:0 0 90px 0!important;box-sizing:border-box!important;width:100vw!important;height:auto!important;min-height:0!important;margin:0!important;padding:20px 18px 48px!important;transform:none!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;align-content:center!important;justify-items:center!important;row-gap:0!important}
       :host(.vaulted-home-active) .home-page .home-title{width:100%!important;display:flex!important;justify-content:center!important}
       :host(.vaulted-home-active) .home-page .home-title-text{display:inline-block!important;translate:0 0!important;animation:none!important}
@@ -543,9 +517,7 @@
     const current = readSettings();
     const next = {
       ...current,
-      theme: "custom",
-      themeDefaultVersion: 5,
-      customTheme: { ...current.customTheme, mode: "dark", accent: state.accent },
+      theme: current.theme,
       background: state.backgroundTouched ? {
         ...current.background,
         type: "image",
@@ -659,7 +631,6 @@
   }
 
   async function start() {
-    syncWallpaperAccent();
     const current = readSettings();
     const savedAccent = current.customTheme?.accent || "";
     const computedAccent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
@@ -667,23 +638,6 @@
       : /^#[\da-f]{6}$/i.test(computedAccent) ? computedAccent : WALLPAPER_ACCENTS[WALLPAPERS[0].file];
     const savedBackground = current.background?.value || "";
     state.background = WALLPAPERS.find((item) => savedBackground.endsWith(item.file)) || (savedBackground.startsWith("data:image/") ? { name: "Custom background", file: "custom", value: savedBackground, custom: true } : WALLPAPERS[0]);
-    const observer = new MutationObserver(() => {
-      if (!shadow?.querySelector(".vaulted-topnav")) return;
-      syncWallpaperAccent();
-      observer.disconnect();
-    });
-    const checkRoot = () => {
-      if (!shadow) return false;
-      if (shadow.querySelector(".vaulted-topnav")) { syncWallpaperAccent(); return true; }
-      observer.observe(shadow, { subtree: true, childList: true });
-      return false;
-    };
-    if (!checkRoot()) {
-      const timer = setInterval(() => { if (checkRoot()) clearInterval(timer); }, 100);
-      setTimeout(() => { clearInterval(timer); observer.disconnect(); }, 15000);
-    }
-    window.addEventListener("cherri:settings", () => requestAnimationFrame(syncWallpaperAccent));
-    window.addEventListener("storage", (event) => { if (event.key === settingsKey()) syncWallpaperAccent(); });
     // Preset themes switch --accent through stylesheets that may transition, so re-read once it settles.
     const accentWatcher = new MutationObserver(() => { tintSidebar(); setTimeout(tintSidebar, 450); });
     accentWatcher.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme"] });
