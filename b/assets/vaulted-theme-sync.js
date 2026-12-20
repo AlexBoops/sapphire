@@ -15,6 +15,24 @@
       return;
     }
 
+    const styles = document.createElement("style");
+    styles.textContent = `
+      :host(#_jig29al) .home-page .home-title-text {
+        background-image: linear-gradient(180deg, var(--accent-2), color-mix(in srgb, var(--accent) 72%, white)) !important;
+        background-clip: text !important;
+        -webkit-background-clip: text !important;
+        color: transparent !important;
+        -webkit-text-fill-color: transparent !important;
+      }
+      :host(#_jig29al) .home-page .home-credit a {
+        color: var(--accent) !important;
+        -webkit-text-fill-color: var(--accent) !important;
+        background: none !important;
+        text-shadow: 0 1px 3px #0009, 0 2px 6px #0005 !important;
+      }
+    `;
+    root.append(styles);
+
     let pending = 0;
     const sync = () => {
       pending = 0;
