@@ -144,6 +144,7 @@
     new ResizeObserver(resize).observe(app);
     const themeObserver = new MutationObserver(() => { readAccent(); wake(); });
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme"] });
+    window.addEventListener("vaulted:theme-palette-updated", () => { readAccent(); wake(); });
     window.addEventListener("vaulted:particle-rays-preset", (event) => setPreset(event.detail?.preset));
     window.addEventListener("storage", (event) => { if (event.key === PRESET_KEY) setPreset(getPreset()); });
     document.addEventListener("visibilitychange", () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } else wake(); });
