@@ -283,7 +283,6 @@ const setup = () => {
       if (dust) gl.deleteProgram(dust.program);
       return;
     }
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, active: false, strength: 0 };
     const rotation = new Float32Array(4);
     const waves = new Float32Array(MAX_WAVES * 4);
@@ -295,10 +294,10 @@ const setup = () => {
     let last = 0;
     let time = 0;
     let clock = 0;
-    let reveal = current.current.intro && !motion.matches ? 0 : 1;
+    let reveal = current.current.intro ? 0 : 1;
 
     const ripple = (x, y, strength) => {
-      if (strength <= 0 || motion.matches) return;
+      if (strength <= 0) return;
       if (waveCount === MAX_WAVES) {
         waves.copyWithin(0, 4);
         waveCount--;
@@ -331,11 +330,7 @@ const setup = () => {
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
       const hovering = pointer.active && s.sparkle > 0 && s.hoverRadius > 0;
-      if (motion.matches) {
-        reveal = 1;
-        waveCount = 0;
-        pointer.strength = 0;
-      } else {
+      {
         clock += dt;
         time += dt * Math.max(s.speed, 0);
         const follow = 1 - Math.exp(-dt * 22);
@@ -390,7 +385,7 @@ const setup = () => {
         );
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Math.min(100000, Math.floor(s.particleCount)));
       }
-      if (!motion.matches && (s.speed > 0 || reveal < 1 || waveCount || hovering || pointer.strength > 0.001)) {
+      if (s.speed > 0 || reveal < 1 || waveCount || hovering || pointer.strength > 0.001) {
         raf = requestAnimationFrame(frame);
       }
     };
@@ -409,7 +404,7 @@ const setup = () => {
       pointer.active = false;
     };
     const move = event => {
-      if (!visible || motion.matches) return;
+      if (!visible) return;
       const rect = canvas.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
@@ -455,7 +450,6 @@ const setup = () => {
     window.addEventListener('scroll', leave, options);
     document.documentElement.addEventListener('pointerleave', leave, options);
     document.addEventListener('visibilitychange', wake, options);
-    motion.addEventListener('change', wake, options);
     canvas.addEventListener('webglcontextlost', lost, { signal: events.signal });
     canvas.addEventListener('webglcontextrestored', restored, options);
     wake();

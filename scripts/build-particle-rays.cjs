@@ -11,7 +11,14 @@ if (start < 0 || effect < 0 || end < 0) throw Error('Unexpected upstream compone
 const shaders = source.slice(start, source.indexOf('export default function ParticleRays'));
 const body = source.slice(effect + '  useEffect(() => {\n'.length, end)
   .replace('const canvas = canvasRef.current;', '')
-  .replace('const restored = () => setGeneration(n => n + 1);', 'const restored = () => { dispose?.(); dispose = mount(canvas, current); };');
+  .replace('const restored = () => setGeneration(n => n + 1);', 'const restored = () => { dispose?.(); dispose = mount(canvas, current); };')
+  .replace("    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');\n", '')
+  .replace('current.current.intro && !motion.matches', 'current.current.intro')
+  .replace('strength <= 0 || motion.matches', 'strength <= 0')
+  .replace('      if (motion.matches) {\n        reveal = 1;\n        waveCount = 0;\n        pointer.strength = 0;\n      } else {', '      {')
+  .replace('!motion.matches && (s.speed > 0 || reveal < 1 || waveCount || hovering || pointer.strength > 0.001)', 's.speed > 0 || reveal < 1 || waveCount || hovering || pointer.strength > 0.001')
+  .replace('!visible || motion.matches', '!visible')
+  .replace("    motion.addEventListener('change', wake, options);\n", '');
 const output = `/* React Bits Particle Rays. Source and license are in particle-rays-upstream.jsx and particle-rays-LICENSE.md. */\n(() => {\n'use strict';\n${shaders}\nfunction mount(canvas, current) {\nlet dispose;\nconst setup = () => {\n${body}\n};\ndispose = setup();\nreturn () => dispose?.();\n}\n` + `
 const presets = {
   ember: {},
