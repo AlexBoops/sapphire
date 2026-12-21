@@ -189,7 +189,6 @@
       :host([data-vaulted-browser="active"]) .vrd-new-tab::after { content:"New tab";font-size:13px; }
       :host([data-vaulted-browser="active"]) .vrd-toolbar { top:0!important;height:50px!important; }
       :host([data-vaulted-browser="active"]) .vrd-browser-home { align-items:center;border:0;background:transparent;color:inherit;cursor:pointer;padding:5px;font:500 13px system-ui; }
-      @media(max-width:850px) { .vrd-home-battery { left:50%!important;top:calc(100% + 6px)!important;transform:translateX(-50%)!important; } }
       @media(max-width:600px) { :host([data-vaulted-browser="active"]) { --vrd-sidebar-width:120px; } }
     `;
     root.append(style);
@@ -624,7 +623,7 @@
     let batteryManager = null;
     const batteryLabel = document.createElement("span");
     batteryLabel.className = "vrd-home-battery";
-    batteryLabel.style.cssText = "position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:#fff;font:500 13px/1.4 VaultedSans,system-ui,sans-serif;text-shadow:0 0 3px #000c,0 1px 5px #000a;pointer-events:none";
+    batteryLabel.style.cssText = "display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:#fff;font:500 13px/1.4 VaultedSans,system-ui,sans-serif;text-shadow:0 0 3px #000c,0 1px 5px #000a;pointer-events:none";
     batteryLabel.innerHTML = '<svg width="17" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1" y="3" width="19" height="12" rx="2"/><path d="M22 7v4"/><rect class="vrd-battery-fill" x="4" y="6" width="0" height="6" rx="1" fill="currentColor" stroke="none"/></svg><span></span>';
     const batteryText = batteryLabel.querySelector("span");
     const batteryFill = batteryLabel.querySelector(".vrd-battery-fill");
@@ -643,7 +642,15 @@
     };
     const attachBattery = () => {
       const weather = pageColumn.querySelector(".vaulted-home-weather");
-      if (weather && batteryLabel.parentElement !== weather) weather.append(batteryLabel);
+      if (!weather) return;
+      weather.style.display = "flex";
+      weather.style.alignItems = "center";
+      weather.style.justifyContent = "center";
+      weather.style.flexWrap = "wrap";
+      weather.style.gap = "12px";
+      weather.style.width = "max-content";
+      weather.style.maxWidth = "calc(100% - 24px)";
+      if (batteryLabel.parentElement !== weather) weather.append(batteryLabel);
     };
     updateBattery();
     if (typeof navigator.getBattery === "function") {
