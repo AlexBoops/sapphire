@@ -5,6 +5,16 @@
 
   const swatches = {midnight:"#6ec1ff",darker:"#ff82e8",forest:"#6ee7a8",sunset:"#ffaa6b",nord:"#88c0d0",mono:"#e5e5e5",light:"#e5e5e5",abyss:"#4f46e5",matcha:"#86efac",ember:"#f97316",glacier:"#a5f3fc",void:"#f472e8",peach:"#fda4af",synthwave:"#e879f9",fall:"#ec6a3c",rosewood:"#e8798f"};
   palettes.rosewood = {"--bg-base":"#10070b","--bg-1-base":"#170a10","--bg-2-base":"#210e17","--bg-3-base":"#2c1420","--bg-4-base":"#381a29","--accent":"#e8798f","--accent-2":"#bd526c","--accent-glow":"#e8798fbd","--text":"#f0dce2","--text-muted":"#ad8793","--bright-text":"#fff7f9","--border":"#f6bfd038","--border-2":"#f6bfd024","--border-3":"#f6bfd017","--border-4":"#f6bfd00d"};
+  palettes["acid-lime"] = {"--bg-base":"#0e120e","--bg-1-base":"#161d17","--bg-2-base":"#202a21","--bg-3-base":"#2b392b","--bg-4-base":"#3a4c37","--accent":"#b5ff32","--accent-2":"#82b824","--accent-glow":"#b5ff32bd","--text":"#f2ffda","--text-muted":"#93a696","--bright-text":"#f9ffef","--border":"#b5ff3238","--border-2":"#b5ff3224","--border-3":"#b5ff3217","--border-4":"#b5ff320d"};
+  swatches["acid-lime"] = "#b5ff32";
+  palettes["laser-pink"] = {"--bg-base":"#110b12","--bg-1-base":"#1a121d","--bg-2-base":"#261a2b","--bg-3-base":"#332338","--bg-4-base":"#452f49","--accent":"#ff3da8","--accent-2":"#b82c79","--accent-glow":"#ff3da8bd","--text":"#ffdcef","--text-muted":"#9e89a8","--bright-text":"#ffeff8","--border":"#ff3da838","--border-2":"#ff3da824","--border-3":"#ff3da817","--border-4":"#ff3da80d"};
+  swatches["laser-pink"] = "#ff3da8";
+  palettes["ultraviolet"] = {"--bg-base":"#0d0c15","--bg-1-base":"#141422","--bg-2-base":"#1d1c32","--bg-3-base":"#272641","--bg-4-base":"#353256","--accent":"#9257ff","--accent-2":"#693fb8","--accent-glow":"#9257ffbd","--text":"#ebe1ff","--text-muted":"#8e8db5","--bright-text":"#f6f2ff","--border":"#9257ff38","--border-2":"#9257ff24","--border-3":"#9257ff17","--border-4":"#9257ff0d"};
+  swatches["ultraviolet"] = "#9257ff";
+  palettes["solar-gold"] = {"--bg-base":"#11100f","--bg-1-base":"#1a1a17","--bg-2-base":"#262522","--bg-3-base":"#33322c","--bg-4-base":"#454339","--accent":"#ffc43d","--accent-2":"#b88d2c","--accent-glow":"#ffc43dbd","--text":"#fff4dc","--text-muted":"#9e9d98","--bright-text":"#fffaef","--border":"#ffc43d38","--border-2":"#ffc43d24","--border-3":"#ffc43d17","--border-4":"#ffc43d0d"};
+  swatches["solar-gold"] = "#ffc43d";
+  palettes["arctic-cyan"] = {"--bg-base":"#091115","--bg-1-base":"#0e1c21","--bg-2-base":"#152831","--bg-3-base":"#1c3640","--bg-4-base":"#254854","--accent":"#28e7f1","--accent-2":"#1da6ae","--accent-glow":"#28e7f1bd","--text":"#d8fbfc","--text-muted":"#7ea2b3","--bright-text":"#eefdfe","--border":"#28e7f138","--border-2":"#28e7f124","--border-3":"#28e7f117","--border-4":"#28e7f10d"};
+  swatches["arctic-cyan"] = "#28e7f1";
   // RGB uses a constant-lightness hue cycle so colors change without flashing.
   const rgbColor = (saturation, lightness, alpha = 1) =>
     `hsl(var(--sapphire-rgb-hue, 245) ${saturation}% ${lightness}% / ${alpha})`;

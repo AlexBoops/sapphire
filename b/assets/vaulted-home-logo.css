@@ -3109,3 +3109,21 @@
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   line-height:1!important;
 }
+
+/* Keep the version badge aligned with the moving wordmark. */
+@keyframes sapphire-wordmark-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+:host(.vaulted-home-active) .home-page .home-title .home-title-text,
+:host(.vaulted-home-active) .home-page .home-title .home-version-badge {
+  align-self: center !important;
+  transform: none !important;
+  animation: sapphire-wordmark-float 3s ease-in-out infinite !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :host(.vaulted-home-active) .home-page .home-title .home-title-text,
+  :host(.vaulted-home-active) .home-page .home-title .home-version-badge {
+    animation: none !important;
+  }
+}
