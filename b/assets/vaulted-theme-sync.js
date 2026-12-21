@@ -97,16 +97,32 @@
     pageCleanup.textContent = ".home-version-label{display:none!important;visibility:hidden!important}";
     document.head.append(pageCleanup);
 
+    // One clock drives the palette and the particle renderer. CSSOM updates avoid
+    // triggering the document attribute observer on every animation frame.
     const rgbAnimation = document.createElement("style");
-    rgbAnimation.textContent = `
-      @property --sapphire-rgb-hue { syntax: "<number>"; inherits: true; initial-value: 245; }
-      @keyframes sapphire-rgb-cycle { from { --sapphire-rgb-hue: 245; } to { --sapphire-rgb-hue: 605; } }
-      html[data-vaulted-palette="rgb"] { animation: sapphire-rgb-cycle 90s linear infinite; }
-      @media (prefers-reduced-motion: reduce) {
-        html[data-vaulted-palette="rgb"] { animation: none; --sapphire-rgb-hue: 245; }
-      }
-    `;
+    rgbAnimation.textContent = 'html[data-vaulted-palette="rgb"] { --sapphire-rgb-hue: 245; }';
     document.head.append(rgbAnimation);
+    const rgbRule = rgbAnimation.sheet?.cssRules[0];
+    const reducedRgb = matchMedia("(prefers-reduced-motion: reduce)");
+    let rgbFrame = 0, rgbStart = 0, lastRgbPaint = 0;
+    const paintRgb = now => {
+      rgbFrame = 0;
+      if (activePalette !== "rgb" || reducedRgb.matches) return;
+      if (!rgbStart) rgbStart = now;
+      if (now - lastRgbPaint >= 32) {
+        const hue = (245 + (now - rgbStart) * 360 / 90000) % 360;
+        rgbRule?.style.setProperty("--sapphire-rgb-hue", String(hue));
+        lastRgbPaint = now;
+      }
+      rgbFrame = requestAnimationFrame(paintRgb);
+    };
+    const updateRgbClock = () => {
+      if (rgbFrame) cancelAnimationFrame(rgbFrame);
+      rgbFrame = 0; rgbStart = 0; lastRgbPaint = 0;
+      rgbRule?.style.setProperty("--sapphire-rgb-hue", "245");
+      if (activePalette === "rgb" && !reducedRgb.matches) rgbFrame = requestAnimationFrame(paintRgb);
+    };
+    reducedRgb.addEventListener("change", updateRgbClock);
     const documentPalette = document.createElement("style");
     document.head.append(documentPalette);
     let activePalette = "";
@@ -115,6 +131,7 @@
       const id = html.dataset.theme || "";
       if (id === activePalette) return;
       activePalette = id;
+      updateRgbClock();
       const palette = palettes[id];
       if (palette && swatches[id] && id !== "rgb") {
         const accent = swatches[id];
@@ -147,7 +164,7 @@
       }
       // Shadow-root important declarations take precedence over host inline styles.
       // Declare the selected palette in the same shadow tree as the app.
-      const values = properties.map(name => [name, id === "rgb" ? palettes.rgb[name] : palette.getPropertyValue(name).trim()]);
+      const values = properties.map(name => [name, activePalette === "rgb" ? palettes.rgb[name] : palette.getPropertyValue(name).trim()]);
       for (const name of ["--bg", "--bg-1", "--bg-2", "--bg-3", "--bg-4"]) {
         values.push([name, `var(${name}-base)`]);
       }
