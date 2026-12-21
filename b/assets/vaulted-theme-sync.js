@@ -5,6 +5,21 @@
 
   const swatches = {midnight:"#6ec1ff",darker:"#ff82e8",forest:"#6ee7a8",sunset:"#ffaa6b",nord:"#88c0d0",mono:"#e5e5e5",light:"#e5e5e5",abyss:"#4f46e5",matcha:"#86efac",ember:"#f97316",glacier:"#a5f3fc",void:"#f472e8",peach:"#fda4af",synthwave:"#e879f9",fall:"#ec6a3c",rosewood:"#e8798f"};
   palettes.rosewood = {"--bg-base":"#10070b","--bg-1-base":"#170a10","--bg-2-base":"#210e17","--bg-3-base":"#2c1420","--bg-4-base":"#381a29","--accent":"#e8798f","--accent-2":"#bd526c","--accent-glow":"#e8798fbd","--text":"#f0dce2","--text-muted":"#ad8793","--bright-text":"#fff7f9","--border":"#f6bfd038","--border-2":"#f6bfd024","--border-3":"#f6bfd017","--border-4":"#f6bfd00d"};
+  // RGB uses a constant-lightness hue cycle so colors change without flashing.
+  const rgbColor = (saturation, lightness, alpha = 1) =>
+    `hsl(var(--sapphire-rgb-hue, 245) ${saturation}% ${lightness}% / ${alpha})`;
+  palettes.rgb = {
+    "--bg-base": rgbColor(26, 5), "--bg-1-base": rgbColor(28, 8),
+    "--bg-2-base": rgbColor(29, 12), "--bg-3-base": rgbColor(30, 16),
+    "--bg-4-base": rgbColor(31, 21), "--accent": rgbColor(68, 66),
+    "--accent-2": rgbColor(60, 52), "--accent-glow": rgbColor(68, 66, .65),
+    "--text": rgbColor(36, 84), "--text-muted": rgbColor(28, 65),
+    "--bright-text": rgbColor(45, 96), "--border": rgbColor(50, 80, .22),
+    "--border-2": rgbColor(50, 80, .15), "--border-3": rgbColor(50, 80, .10),
+    "--border-4": rgbColor(50, 80, .06)
+  };
+  swatches.rgb = "#9580ed";
+
   const properties = [
     "--bg-base", "--bg-1-base", "--bg-2-base", "--bg-3-base", "--bg-4-base",
     "--accent", "--accent-2", "--accent-glow", "--text", "--text-muted",
@@ -82,6 +97,16 @@
     pageCleanup.textContent = ".home-version-label{display:none!important;visibility:hidden!important}";
     document.head.append(pageCleanup);
 
+    const rgbAnimation = document.createElement("style");
+    rgbAnimation.textContent = `
+      @property --sapphire-rgb-hue { syntax: "<number>"; inherits: true; initial-value: 245; }
+      @keyframes sapphire-rgb-cycle { from { --sapphire-rgb-hue: 245; } to { --sapphire-rgb-hue: 605; } }
+      html[data-vaulted-palette="rgb"] { animation: sapphire-rgb-cycle 90s linear infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        html[data-vaulted-palette="rgb"] { animation: none; --sapphire-rgb-hue: 245; }
+      }
+    `;
+    document.head.append(rgbAnimation);
     const documentPalette = document.createElement("style");
     document.head.append(documentPalette);
     let activePalette = "";
@@ -91,7 +116,7 @@
       if (id === activePalette) return;
       activePalette = id;
       const palette = palettes[id];
-      if (palette && swatches[id]) {
+      if (palette && swatches[id] && id !== "rgb") {
         const accent = swatches[id];
         palette["--accent"] = accent;
         palette["--accent-2"] = `color-mix(in srgb, ${accent} 72%, black)`;
@@ -122,7 +147,7 @@
       }
       // Shadow-root important declarations take precedence over host inline styles.
       // Declare the selected palette in the same shadow tree as the app.
-      const values = properties.map(name => [name, palette.getPropertyValue(name).trim()]);
+      const values = properties.map(name => [name, id === "rgb" ? palettes.rgb[name] : palette.getPropertyValue(name).trim()]);
       for (const name of ["--bg", "--bg-1", "--bg-2", "--bg-3", "--bg-4"]) {
         values.push([name, `var(${name}-base)`]);
       }

@@ -2,6 +2,15 @@
 (() => {
 'use strict';
 const MAX_WAVES = 6;
+// Constant-lightness RGB theme tint, matching the CSS palette.
+const hueTint = hue => {
+  const h = ((hue % 360) + 360) % 360 / 60;
+  const c = (1 - Math.abs(2 * .66 - 1)) * .68;
+  const x = c * (1 - Math.abs(h % 2 - 1)), m = .66 - c / 2;
+  const channels = h < 1 ? [c,x,0] : h < 2 ? [x,c,0] :
+    h < 3 ? [0,c,x] : h < 4 ? [0,x,c] : h < 5 ? [x,0,c] : [c,0,x];
+  return channels.map(n => n + m);
+};
 
 const field = `#version 300 es
 precision highp float;
@@ -319,6 +328,10 @@ const setup = () => {
         resizePending = false;
       }
       const s = current.current;
+      const rgbTheme = document.documentElement.dataset.theme === 'rgb';
+      const hue = rgbTheme ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sapphire-rgb-hue')) : NaN;
+      const tint = Number.isFinite(hue) ? hueTint(hue) : s.color;
+      const dustTint = Number.isFinite(hue) ? tint.map(n => n + (1 - n) * .08) : s.particleColor;
       const aspect = canvas.width / canvas.height;
       const width = Math.max(0.01, s.spread) * Math.min(1, Math.max(0.46, aspect));
       const height = Math.max(0.01, s.length);
@@ -360,7 +373,7 @@ const setup = () => {
         gl.uniform1f(u.reveal, reveal);
         gl.uniform1f(u.rays, Math.max(1, s.rayCount));
         gl.uniform1f(u.intensity, Math.max(0, s.intensity));
-        gl.uniform3fv(u.tint, s.color);
+        gl.uniform3fv(u.tint, tint);
         gl.uniform1i(u.light, Number(s.lightMode));
         gl.uniform1i(u.waveCount, waveCount);
         if (waveCount) gl.uniform4fv(u.waves, waves);
@@ -373,7 +386,7 @@ const setup = () => {
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.ONE, s.lightMode ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
         bind(dust);
-        gl.uniform3fv(dust.u.dustColor, s.particleColor);
+        gl.uniform3fv(dust.u.dustColor, dustTint);
         gl.uniform1f(dust.u.size, s.particleSize);
         gl.uniform1f(dust.u.clock, clock);
         gl.uniform4f(
@@ -385,7 +398,7 @@ const setup = () => {
         );
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Math.min(100000, Math.floor(s.particleCount)));
       }
-      if (s.speed > 0 || reveal < 1 || waveCount || hovering || pointer.strength > 0.001) {
+      if (s.speed > 0 || (rgbTheme && !matchMedia("(prefers-reduced-motion: reduce)").matches) || reveal < 1 || waveCount || hovering || pointer.strength > 0.001) {
         raf = requestAnimationFrame(frame);
       }
     };
