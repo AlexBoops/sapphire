@@ -296,6 +296,8 @@ const setup = () => {
     const rotation = new Float32Array(4);
     const waves = new Float32Array(MAX_WAVES * 4);
     let waveCount = 0;
+    const motionHost = canvas.parentElement;
+    const motionAllowed = () => motionHost?.dataset.vaultedBackgroundMotion !== 'paused';
     let visible = true;
     let contextLost = false;
     let resizePending = true;
@@ -323,12 +325,12 @@ const setup = () => {
         return;
       }
       lastDraw = now;
-      if (!visible || document.hidden || contextLost) return;
+      if (!visible || !motionAllowed() || document.hidden || contextLost) return;
       if (resizePending) {
         const w = canvas.clientWidth;
         const h = canvas.clientHeight;
         if (!w || !h) return;
-        const ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2000000 / (w * h)));
+        const ratio = Math.min(window.devicePixelRatio || 1, 1, Math.sqrt(1000000 / (w * h)));
         canvas.width = Math.max(1, Math.round(w * ratio));
         canvas.height = Math.max(1, Math.round(h * ratio));
         gl.viewport(0, 0, canvas.width, canvas.height);
@@ -403,15 +405,15 @@ const setup = () => {
           Math.max(0.0001, s.hoverRadius * Math.min(1, aspect)),
           pointer.strength
         );
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Math.min(100000, Math.floor(s.particleCount)));
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Math.min(4000, Math.floor(s.particleCount)));
       }
-      if (s.speed > 0 || rgbTheme || reveal < 1 || waveCount || hovering || pointer.strength > 0.001) {
+      if (s.speed > 0 || reveal < 1 || waveCount || hovering || pointer.strength > 0.001) {
         raf = requestAnimationFrame(frame);
       }
     };
 
     const wake = () => {
-      if (raf || !visible || document.hidden || contextLost) return;
+      if (raf || !visible || !motionAllowed() || document.hidden || contextLost) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -424,7 +426,9 @@ const setup = () => {
       pointer.active = false;
     };
     const move = event => {
-      if (!visible) return;
+      if (!visible || !motionAllowed()) return;
+      const settings = current.current;
+      if (!settings.sparkle && !settings.rippleStrength) return;
       const rect = canvas.getBoundingClientRect();
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
@@ -470,6 +474,15 @@ const setup = () => {
     window.addEventListener('scroll', leave, options);
     document.documentElement.addEventListener('pointerleave', leave, options);
     document.addEventListener('visibilitychange', wake, options);
+    window.addEventListener('vaulted:background-motion', () => {
+      if (!motionAllowed()) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        leave();
+      } else {
+        wake();
+      }
+    }, options);
     canvas.addEventListener('webglcontextlost', lost, { signal: events.signal });
     canvas.addEventListener('webglcontextrestored', restored, options);
     wake();
@@ -506,19 +519,19 @@ const LOOK = {
   originX: 0.5,
   angle: 0,
   rayCount: 12,
-  particleCount: 16500,
+  particleCount: 3000,
   particleSize: 1,
-  speed: 1
+  speed: 0
 };
 
 const DEFAULT_PROPS = {
   preset: 'ember',
   ...LOOK,
-  sparkle: 1,
+  sparkle: 0,
   hoverRadius: 0.16,
-  rippleStrength: 1,
+  rippleStrength: 0,
   rippleSpeed: 1,
-  intro: true,
+  intro: false,
   introDuration: 1.6,
   lightMode: false
 };
@@ -597,7 +610,7 @@ const LIGHT_SWAP = {
 
 const PRESET_OPTIONS = ['ember','moonbeam','canopy','ultraviolet','honey','frost'];
 const presetProps = (id, light = false) => ({
-  ...DEFAULT_PROPS, ...PRESETS[id], ...(light ? LIGHT_SWAP[id] : null)
+  ...DEFAULT_PROPS, ...(id === 'ember' ? null : { sparkle: 1, rippleStrength: 1, intro: true }), ...PRESETS[id], ...(light ? LIGHT_SWAP[id] : null)
 });
 const wait = (attempt = 0) => {
   const app = window.__vaultedShadowRoot?.querySelector('.glass-shell.vaulted-topnav-shell');

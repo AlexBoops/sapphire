@@ -629,6 +629,10 @@
         || pageColumn.querySelector(".vaulted-page-surface");
       const currentHome = pageColumn.querySelector(".home-page");
       const homeActive = isHomeTabActive();
+      if (app.dataset.vaultedBackgroundMotion !== (homeActive ? "active" : "paused")) {
+        app.dataset.vaultedBackgroundMotion = homeActive ? "active" : "paused";
+        window.dispatchEvent(new Event("vaulted:background-motion"));
+      }
       const urlbarHidden = root.host.classList.contains("vaulted-hide-urlbar");
       setImportant(browserHome, "display", browserMode ? "flex" : "none");
       setImportant(pageColumn, "visibility", "visible");
@@ -683,7 +687,7 @@
     applyLayout();
     let layoutFrame = 0;
     const observeLayout = () => {
-      observer.observe(app, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "style", "aria-selected"] });
+      observer.observe(app, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-selected"] });
       observer.observe(root.host, { attributes: true, attributeFilter: ["class"] });
     };
     const scheduleLayout = () => {
@@ -700,7 +704,24 @@
         }
       });
     };
-    const observer = new MutationObserver(scheduleLayout);
+    const layoutNodes = ".home-page, .vaulted-page-inset, .vaulted-page-surface";
+    const observer = new MutationObserver(records => {
+      for (const record of records) {
+        const target = record.target;
+        if (target === root.host || target === app || target === pageColumn || sourceTabs.contains(target)) {
+          scheduleLayout();
+          return;
+        }
+        if (record.type === "childList") {
+          for (const node of [...record.addedNodes, ...record.removedNodes]) {
+            if (node.nodeType === 1 && (node.matches(layoutNodes) || node.querySelector(layoutNodes))) {
+              scheduleLayout();
+              return;
+            }
+          }
+        }
+      }
+    });
     observeLayout();
     window.addEventListener("resize", scheduleLayout, { passive: true });
   });
