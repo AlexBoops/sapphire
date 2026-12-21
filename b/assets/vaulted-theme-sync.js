@@ -110,20 +110,21 @@
     let rgbFrame = 0, rgbStart = 0, lastRgbPaint = -100;
     const applyRgbColors = hue => {
       window.__sapphireRgbHue = hue;
-      for (const name of properties) {
-        const color = palettes.rgb[name]?.replace("var(--sapphire-rgb-hue, 245)", String(hue));
-        if (color) {
-          rgbDocumentRule?.style.setProperty(name, color, "important");
-          rgbShadowRule?.style.setProperty(name, color, "important");
-        }
-      }
+      const colors = properties.map(name => [name, palettes.rgb[name]?.replace("var(--sapphire-rgb-hue, 245)", String(hue))]).filter(([, color]) => color);
+      const declarations = colors.map(([name, color]) => name + ":" + color + " !important;").join("");
+      if (rgbDocumentRule) {
+        for (const [name, color] of colors) rgbDocumentRule.style.setProperty(name, color, "important");
+      } else rgbDocumentStyle.textContent = 'html[data-vaulted-palette="rgb"][data-vaulted-palette="rgb"] {' + declarations + "}";
+      if (rgbShadowRule) {
+        for (const [name, color] of colors) rgbShadowRule.style.setProperty(name, color, "important");
+      } else rgbShadowStyle.textContent = ":host(#_jig29al#_jig29al) {" + declarations + "}";
     };
     const paintRgb = now => {
       rgbFrame = 0;
-      if (activePalette !== "rgb" || reducedRgb.matches) return;
+      if (activePalette !== "rgb") return;
       if (!rgbStart) rgbStart = now;
       if (now - lastRgbPaint >= 32) {
-        applyRgbColors(Math.round((245 + (now - rgbStart) * 360 / 45000) % 360 * 10) / 10);
+        applyRgbColors(Math.round((245 + (now - rgbStart) * 360 / (reducedRgb.matches ? 60000 : 45000)) % 360 * 10) / 10);
         lastRgbPaint = now;
       }
       rgbFrame = requestAnimationFrame(paintRgb);
@@ -133,11 +134,13 @@
       rgbFrame = 0; rgbStart = 0; lastRgbPaint = -100;
       if (activePalette === "rgb") {
         applyRgbColors(245);
-        if (!reducedRgb.matches) rgbFrame = requestAnimationFrame(paintRgb);
+        rgbFrame = requestAnimationFrame(paintRgb);
       } else {
         delete window.__sapphireRgbHue;
         if (rgbDocumentRule) rgbDocumentRule.style.cssText = "";
+        else rgbDocumentStyle.textContent = 'html[data-vaulted-palette="rgb"][data-vaulted-palette="rgb"] {}';
         if (rgbShadowRule) rgbShadowRule.style.cssText = "";
+        else rgbShadowStyle.textContent = ":host(#_jig29al#_jig29al) {}";
       }
     };
     reducedRgb.addEventListener?.("change", updateRgbClock);

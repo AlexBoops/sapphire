@@ -398,7 +398,7 @@ const setup = () => {
         );
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Math.min(100000, Math.floor(s.particleCount)));
       }
-      if (s.speed > 0 || (rgbTheme && !matchMedia("(prefers-reduced-motion: reduce)").matches) || reveal < 1 || waveCount || hovering || pointer.strength > 0.001) {
+      if (s.speed > 0 || rgbTheme || reveal < 1 || waveCount || hovering || pointer.strength > 0.001) {
         raf = requestAnimationFrame(frame);
       }
     };
