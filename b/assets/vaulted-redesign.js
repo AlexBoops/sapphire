@@ -195,7 +195,7 @@
       const activeTitle = activeTab?.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
       const homeActive = !activeTitle || activeTitle === "Home" || activeTitle === "New Tab";
       const gamePlayer = root.host.classList.contains("vaulted-hide-urlbar");
-      setImportant(pageColumn, "inset", browserMode ? (homeActive ? "0px 0 0 var(--vrd-sidebar-width, 208px)" : "50px 0 0 var(--vrd-sidebar-width, 208px)") : homeActive ? "0px" : mobile ? gamePlayer ? "38px 0px 0px" : "84px 0px 0px" : gamePlayer ? "40px 0px 0px" : "90px 0px 0px");
+      setImportant(pageColumn, "inset", browserMode ? "50px 0 0 var(--vrd-sidebar-width, 208px)" : homeActive ? "0px" : mobile ? gamePlayer ? "38px 0px 0px" : "84px 0px 0px" : gamePlayer ? "40px 0px 0px" : "90px 0px 0px");
       for (const node of pageColumn.querySelectorAll(".vaulted-page-inset,.vaulted-page-surface,.vaulted-page-inset > .relative.flex.min-h-0.flex-1,.home-page")) {
         setImportant(node, "border-radius", "0");
         setImportant(node, "clip-path", "none");
@@ -349,7 +349,6 @@
       root.host.dataset.vaultedBrowser = "active";
       siteNav.classList.remove("vrd-expanded");
       brandRow.setAttribute("aria-expanded", "false");
-      sourceNewTab?.click();
       applyLayout();
     });
     siteLinks.append(browserLink);
@@ -661,10 +660,10 @@
       setImportant(browserHome, "display", browserMode ? "flex" : "none");
       setImportant(pageColumn, "visibility", "visible");
       setImportant(siteNav, "display", browserMode ? "none" : homeActive ? "flex" : "none");
-      setImportant(toolbar, "display", browserMode ? homeActive ? "none" : "flex" : homeActive || urlbarHidden ? "none" : "flex");
+      setImportant(toolbar, "display", browserMode ? "flex" : homeActive || urlbarHidden ? "none" : "flex");
       setImportant(address, "display", browserMode ? "flex" : urlbarHidden ? "none" : "flex");
       setImportant(tabBar, "display", browserMode ? "flex" : homeActive ? "none" : "flex");
-      setImportant(tabBar, "top", browserMode && !homeActive ? "50px" : "0px");
+      setImportant(tabBar, "top", browserMode ? "50px" : "0px");
       setImportant(tabBar, "bottom", browserMode ? "0px" : "auto");
       if (homeActive) setImportant(currentHome?.querySelector(".home-hero"), "inset", "0px");
       setImportant(currentPageInset, "position", "relative");
