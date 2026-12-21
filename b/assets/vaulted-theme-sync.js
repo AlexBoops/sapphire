@@ -124,7 +124,7 @@
       if (activePalette !== "rgb") return;
       if (!rgbStart) rgbStart = now;
       if (now - lastRgbPaint >= 32) {
-        applyRgbColors(Math.round((245 + (now - rgbStart) * 360 / (reducedRgb.matches ? 60000 : 45000)) % 360 * 10) / 10);
+        applyRgbColors(Math.round((245 + (now - rgbStart) * 360 / (reducedRgb.matches ? 24000 : 18000)) % 360 * 10) / 10);
         lastRgbPaint = now;
       }
       rgbFrame = requestAnimationFrame(paintRgb);
