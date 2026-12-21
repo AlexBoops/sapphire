@@ -198,7 +198,8 @@
       const activeTitle = activeTab?.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
       const homeActive = !activeTitle || activeTitle === "Home" || activeTitle === "New Tab";
       const gamePlayer = root.host.classList.contains("vaulted-hide-urlbar");
-      setImportant(pageColumn, "inset", browserMode ? "50px 0 0 var(--vrd-sidebar-width, 208px)" : homeActive ? "0px" : mobile ? gamePlayer ? "38px 0px 0px" : "84px 0px 0px" : gamePlayer ? "40px 0px 0px" : "90px 0px 0px");
+      const tabsOnHome = homeActive && sourceTabs.querySelectorAll(":scope > .vaulted-sidebar-tab").length > 1;
+      setImportant(pageColumn, "inset", browserMode ? "50px 0 0 var(--vrd-sidebar-width, 208px)" : homeActive ? (tabsOnHome ? (mobile ? "38px 0px 0px" : "40px 0px 0px") : "0px") : mobile ? gamePlayer ? "38px 0px 0px" : "84px 0px 0px" : gamePlayer ? "40px 0px 0px" : "90px 0px 0px");
       for (const node of pageColumn.querySelectorAll(".vaulted-page-inset,.vaulted-page-surface,.vaulted-page-inset > .relative.flex.min-h-0.flex-1,.home-page")) {
         setImportant(node, "border-radius", "0");
         setImportant(node, "clip-path", "none");
@@ -643,7 +644,10 @@
       const urlbarHidden = root.host.classList.contains("vaulted-hide-urlbar");
       setImportant(browserHome, "display", browserMode ? "flex" : "none");
       setImportant(pageColumn, "visibility", "visible");
+      const hasOtherTabs = sourceTabs.querySelectorAll(":scope > .vaulted-sidebar-tab").length > 1;
       setImportant(siteNav, "display", browserMode ? "none" : homeActive ? "flex" : "none");
+      if (homeActive && hasOtherTabs) setImportant(siteNav, "top", "48px");
+      else siteNav.style.removeProperty("top");
       setImportant(toolbar, "display", browserMode ? "flex" : homeActive || urlbarHidden ? "none" : "flex");
       if (browserMode) {
         setImportant(toolbar, "position", "fixed");
@@ -658,7 +662,7 @@
         for (const property of ["position", "top", "left", "right", "height", "z-index", "background", "pointer-events"]) toolbar.style.removeProperty(property);
       }
       setImportant(address, "display", browserMode ? "flex" : urlbarHidden ? "none" : "flex");
-      setImportant(tabBar, "display", browserMode ? "flex" : homeActive ? "none" : "flex");
+      setImportant(tabBar, "display", browserMode ? "flex" : homeActive && !hasOtherTabs ? "none" : "flex");
       setImportant(tabBar, "top", browserMode ? "50px" : "0px");
       setImportant(tabBar, "bottom", browserMode ? "0px" : "auto");
       if (homeActive) setImportant(currentHome?.querySelector(".home-hero"), "inset", "0px");
