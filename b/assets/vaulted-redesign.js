@@ -711,7 +711,12 @@
     };
     observeNavigation();
     const observeLayout = () => {
-      observer.observe(app, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-selected"] });
+      // Observe structure across the shell, but watch attributes only on
+      // navigation elements that can actually change the layout. Animated
+      // descendants otherwise wake the observer on every frame.
+      observer.observe(app, { subtree: true, childList: true });
+      observer.observe(pageColumn, { attributes: true, attributeFilter: ["class"] });
+      observer.observe(sourceTabs, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-selected"] });
       observer.observe(root.host, { attributes: true, attributeFilter: ["class"] });
     };
     const scheduleLayout = () => {
