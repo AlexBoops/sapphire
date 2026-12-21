@@ -174,6 +174,13 @@
        @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:0 0 84px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{top:0;bottom:auto;height:38px;padding:1px 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{top:38px;bottom:auto;height:46px;gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-tablist{max-width:calc(100% - 32px)}:host([data-vaulted-redesign="active"]) .vrd-tab{min-width:90px}:host([data-vaulted-redesign="active"]) .vrd-new-tab{width:24px;height:30px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:6px;width:150px;height:38px;padding:6px 10px;border-radius:22px}:host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered{width:calc(100vw - 18px);height:116px;padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-row{align-items:flex-start;flex-direction:column;gap:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-control{width:100%;max-width:100%}}
     `;
     style.textContent += `
+      /* The bundled theme also sets sidebar display with !important.
+         Keep the original controls mounted for delegation, while hiding their chrome. */
+      :host(#_jig29al) .glass-shell.vaulted-topnav-shell > .vaulted-topnav,
+      :host(#_jig29al) .glass-shell.vaulted-topnav-shell > .vaulted-browser-toolbar,
+      :host(#_jig29al) .glass-shell.vaulted-topnav-shell > .vaulted-sidebar-collapse {
+        display:none!important;
+      }
       :host([data-vaulted-browser="active"]) .vrd-tabs { left:0!important;right:auto!important;width:var(--vrd-sidebar-width, 208px)!important;height:auto!important;box-sizing:border-box;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:10px 8px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 85%,transparent);border-right:1px solid #8883; }
       :host([data-vaulted-browser="active"]) .vrd-tablist { order:1;flex:1 1 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;max-width:none;width:100%;height:auto;overflow-x:hidden;overflow-y:auto;gap:4px; }
       :host([data-vaulted-browser="active"]) .vrd-tab { flex:none;width:100%;min-width:0;max-width:none;height:36px;border-radius:9px;border-bottom-color:transparent; }
@@ -612,8 +619,8 @@
       setImportant(app, "width", "100vw");
       setImportant(app, "height", "100dvh");
       setImportant(app, "overflow", "hidden");
-      setImportant(sourceNav, "display", "none");
-      setImportant(sourceToolbar, "display", "none");
+      setImportant(app.querySelector(":scope > .vaulted-topnav"), "display", "none");
+      setImportant(app.querySelector(":scope > .vaulted-browser-toolbar"), "display", "none");
       setImportant(app.querySelector(":scope > .vaulted-sidebar-collapse"), "display", "none");
       setImportant(pageColumn, "position", "absolute");
       syncPagePosition();
