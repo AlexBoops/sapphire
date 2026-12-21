@@ -97,32 +97,50 @@
     pageCleanup.textContent = ".home-version-label{display:none!important;visibility:hidden!important}";
     document.head.append(pageCleanup);
 
-    // One clock drives the palette and the particle renderer. CSSOM updates avoid
-    // triggering the document attribute observer on every animation frame.
-    const rgbAnimation = document.createElement("style");
-    rgbAnimation.textContent = 'html[data-vaulted-palette="rgb"] { --sapphire-rgb-hue: 245; }';
-    document.head.append(rgbAnimation);
-    const rgbRule = rgbAnimation.sheet?.cssRules[0];
+    // Paint concrete colors into both trees from the same clock.
+    const rgbDocumentStyle = document.createElement("style");
+    rgbDocumentStyle.textContent = 'html[data-vaulted-palette="rgb"][data-vaulted-palette="rgb"] {}';
+    document.head.append(rgbDocumentStyle);
+    const rgbShadowStyle = document.createElement("style");
+    rgbShadowStyle.textContent = ":host(#_jig29al#_jig29al) {}";
+    root.append(rgbShadowStyle);
+    const rgbDocumentRule = rgbDocumentStyle.sheet?.cssRules[0];
+    const rgbShadowRule = rgbShadowStyle.sheet?.cssRules[0];
     const reducedRgb = matchMedia("(prefers-reduced-motion: reduce)");
-    let rgbFrame = 0, rgbStart = 0, lastRgbPaint = 0;
+    let rgbFrame = 0, rgbStart = 0, lastRgbPaint = -100;
+    const applyRgbColors = hue => {
+      window.__sapphireRgbHue = hue;
+      for (const name of properties) {
+        const color = palettes.rgb[name]?.replace("var(--sapphire-rgb-hue, 245)", String(hue));
+        if (color) {
+          rgbDocumentRule?.style.setProperty(name, color, "important");
+          rgbShadowRule?.style.setProperty(name, color, "important");
+        }
+      }
+    };
     const paintRgb = now => {
       rgbFrame = 0;
       if (activePalette !== "rgb" || reducedRgb.matches) return;
       if (!rgbStart) rgbStart = now;
       if (now - lastRgbPaint >= 32) {
-        const hue = (245 + (now - rgbStart) * 360 / 90000) % 360;
-        rgbRule?.style.setProperty("--sapphire-rgb-hue", String(hue));
+        applyRgbColors(Math.round((245 + (now - rgbStart) * 360 / 45000) % 360 * 10) / 10);
         lastRgbPaint = now;
       }
       rgbFrame = requestAnimationFrame(paintRgb);
     };
     const updateRgbClock = () => {
       if (rgbFrame) cancelAnimationFrame(rgbFrame);
-      rgbFrame = 0; rgbStart = 0; lastRgbPaint = 0;
-      rgbRule?.style.setProperty("--sapphire-rgb-hue", "245");
-      if (activePalette === "rgb" && !reducedRgb.matches) rgbFrame = requestAnimationFrame(paintRgb);
+      rgbFrame = 0; rgbStart = 0; lastRgbPaint = -100;
+      if (activePalette === "rgb") {
+        applyRgbColors(245);
+        if (!reducedRgb.matches) rgbFrame = requestAnimationFrame(paintRgb);
+      } else {
+        delete window.__sapphireRgbHue;
+        if (rgbDocumentRule) rgbDocumentRule.style.cssText = "";
+        if (rgbShadowRule) rgbShadowRule.style.cssText = "";
+      }
     };
-    reducedRgb.addEventListener("change", updateRgbClock);
+    reducedRgb.addEventListener?.("change", updateRgbClock);
     const documentPalette = document.createElement("style");
     document.head.append(documentPalette);
     let activePalette = "";

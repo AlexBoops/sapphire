@@ -329,7 +329,7 @@ const setup = () => {
       }
       const s = current.current;
       const rgbTheme = document.documentElement.dataset.theme === 'rgb';
-      const hue = rgbTheme ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sapphire-rgb-hue')) : NaN;
+      const hue = rgbTheme ? window.__sapphireRgbHue : NaN;
       const tint = Number.isFinite(hue) ? hueTint(hue) : s.color;
       const dustTint = Number.isFinite(hue) ? tint.map(n => n + (1 - n) * .08) : s.particleColor;
       const aspect = canvas.width / canvas.height;
