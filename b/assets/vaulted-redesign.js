@@ -681,13 +681,27 @@
 
     root.host.dataset.vaultedRedesign = "active";
     applyLayout();
-    const observer = new MutationObserver(() => {
-      applyLayout();
-      syncTabs();
-      if (root.activeElement !== addressInput) addressInput.value = sourceInput?.value || "";
-    });
-    observer.observe(app, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "style", "aria-selected"] });
-    observer.observe(root.host, { attributes: true, attributeFilter: ["class"] });
-    window.addEventListener("resize", applyLayout, { passive: true });
+    let layoutFrame = 0;
+    const observeLayout = () => {
+      observer.observe(app, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "style", "aria-selected"] });
+      observer.observe(root.host, { attributes: true, attributeFilter: ["class"] });
+    };
+    const scheduleLayout = () => {
+      if (layoutFrame) return;
+      layoutFrame = requestAnimationFrame(() => {
+        layoutFrame = 0;
+        // Layout writes must not schedule another layout pass.
+        observer.disconnect();
+        try {
+          applyLayout();
+          if (root.activeElement !== addressInput) addressInput.value = sourceInput?.value || "";
+        } finally {
+          observeLayout();
+        }
+      });
+    };
+    const observer = new MutationObserver(scheduleLayout);
+    observeLayout();
+    window.addEventListener("resize", scheduleLayout, { passive: true });
   });
 })();

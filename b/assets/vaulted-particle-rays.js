@@ -314,14 +314,21 @@ const setup = () => {
       waves.set([x, y, 0, strength], waveCount++ * 4);
     };
 
+    let lastDraw = 0;
     const frame = now => {
       raf = 0;
+      // The decorative background needs fewer updates than interactive content.
+      if (now - lastDraw < 1000 / 30 - 1) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastDraw = now;
       if (!visible || document.hidden || contextLost) return;
       if (resizePending) {
         const w = canvas.clientWidth;
         const h = canvas.clientHeight;
         if (!w || !h) return;
-        const ratio = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3200000 / (w * h)));
+        const ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(2000000 / (w * h)));
         canvas.width = Math.max(1, Math.round(w * ratio));
         canvas.height = Math.max(1, Math.round(h * ratio));
         gl.viewport(0, 0, canvas.width, canvas.height);
