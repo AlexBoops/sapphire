@@ -693,6 +693,23 @@
     root.host.dataset.vaultedRedesign = "active";
     applyLayout();
     let layoutFrame = 0;
+    const hideOriginalNavigation = () => {
+      for (const nav of app.querySelectorAll(":scope > .vaulted-topnav")) {
+        if (!nav.hidden) nav.hidden = true;
+        setImportant(nav, "display", "none");
+        setImportant(nav, "visibility", "hidden");
+      }
+    };
+    const navigationObserver = new MutationObserver(() => observeNavigation());
+    const observeNavigation = () => {
+      hideOriginalNavigation();
+      navigationObserver.disconnect();
+      navigationObserver.observe(app, { childList: true });
+      for (const nav of app.querySelectorAll(":scope > .vaulted-topnav")) {
+        navigationObserver.observe(nav, { attributes: true, attributeFilter: ["style", "hidden"] });
+      }
+    };
+    observeNavigation();
     const observeLayout = () => {
       observer.observe(app, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "aria-selected"] });
       observer.observe(root.host, { attributes: true, attributeFilter: ["class"] });
