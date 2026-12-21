@@ -22,6 +22,7 @@
   wait((root, app, sourceTabs, sourceToolbar, pageColumn) => {
     if (root.querySelector(":scope > .vaulted-redesign")) return;
 
+    let browserMode = false;
     const sourceNav = app.querySelector(":scope > .vaulted-topnav");
     const sourceNewTab = sourceTabs.querySelector(".vaulted-sidebar-heading button");
     const sourceInput = sourceToolbar.querySelector(".vaulted-urlbar input");
@@ -172,6 +173,20 @@
       @media(max-width:700px){:host([data-vaulted-redesign="active"]) .vrd-home-shortcuts{grid-template-columns:repeat(4,56px);gap:10px 8px}}
        @media(max-width:600px){:host([data-vaulted-redesign="active"]) .glass-shell.vaulted-topnav-shell > .flex.flex-col.flex-1{inset:0 0 84px!important}:host([data-vaulted-redesign="active"]) .vrd-tabs{top:0;bottom:auto;height:38px;padding:1px 6px}:host([data-vaulted-redesign="active"]) .vrd-toolbar{top:38px;bottom:auto;height:46px;gap:3px;padding:0 5px}:host([data-vaulted-redesign="active"]) .vrd-tablist{max-width:calc(100% - 32px)}:host([data-vaulted-redesign="active"]) .vrd-tab{min-width:90px}:host([data-vaulted-redesign="active"]) .vrd-new-tab{width:24px;height:30px}:host([data-vaulted-redesign="active"]) .vrd-button{width:30px;padding:0}:host([data-vaulted-redesign="active"]) .vrd-site-nav{top:6px;width:150px;height:38px;padding:6px 10px;border-radius:22px}:host([data-vaulted-redesign="active"]) .vrd-site-nav:hover,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-expanded,:host([data-vaulted-redesign="active"]) .vrd-site-nav.vrd-hovered{width:calc(100vw - 18px);height:116px;padding:8px 8px 10px;border-radius:21px}:host([data-vaulted-redesign="active"]) .vrd-site-link{flex-basis:49px;min-width:46px;font-size:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-row{align-items:flex-start;flex-direction:column;gap:9px}:host([data-vaulted-redesign="active"]) .vrd-settings-control{width:100%;max-width:100%}}
     `;
+    style.textContent += `
+      :host([data-vaulted-browser="active"]) .vrd-tabs { top:50px!important;left:0!important;right:auto!important;bottom:0!important;width:var(--vrd-sidebar-width, 208px)!important;height:auto!important;box-sizing:border-box;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:10px 8px;background:color-mix(in srgb,var(--bg-1-base,#10141b) 85%,transparent);border-right:1px solid #8883; }
+      :host([data-vaulted-browser="active"]) .vrd-tablist { order:1;flex:1 1 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;max-width:none;width:100%;height:auto;overflow-x:hidden;overflow-y:auto;gap:4px; }
+      :host([data-vaulted-browser="active"]) .vrd-tab { flex:none;width:100%;min-width:0;max-width:none;height:36px;border-radius:9px;border-bottom-color:transparent; }
+      :host([data-vaulted-browser="active"]) .vrd-tab-main { min-width:0;flex:1; }
+      :host([data-vaulted-browser="active"]) .vrd-new-tab { width:100%;justify-content:flex-start;padding:0 10px;background:#8882; }
+      :host([data-vaulted-browser="active"]) .vrd-new-tab::after { content:"New tab";font-size:13px; }
+      :host([data-vaulted-browser="active"]) .vrd-toolbar { top:0!important;height:50px!important; }
+      :host([data-vaulted-browser="active"]) .vrd-browser-home { align-items:center;border:0;background:transparent;color:inherit;cursor:pointer;padding:5px;font:500 13px system-ui; }
+      :host([data-vaulted-browser="active"]) .vrd-browser-blank { position:absolute;top:50px;left:var(--vrd-sidebar-width, 208px);right:0;bottom:0;z-index:2;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--bright-text,#fff);background:var(--bg-1-base,#10141b);pointer-events:auto; }
+      :host([data-vaulted-browser="active"]) .vrd-browser-blank h1 { margin:0;font:600 26px system-ui; }
+      :host([data-vaulted-browser="active"]) .vrd-browser-blank button { width:min(480px,80%);padding:13px 18px;border:1px solid #8885;border-radius:24px;background:#8882;color:inherit;text-align:left;cursor:text;font:14px system-ui; }
+      @media(max-width:600px) { :host([data-vaulted-browser="active"]) { --vrd-sidebar-width:120px; } }
+    `;
     root.append(style);
     const syncPagePosition = () => {
       const mobile = window.matchMedia("(max-width:600px)").matches;
@@ -179,7 +194,7 @@
       const activeTitle = activeTab?.querySelector(".vaulted-sidebar-tab-title")?.textContent?.trim();
       const homeActive = !activeTitle || activeTitle === "Home" || activeTitle === "New Tab";
       const gamePlayer = root.host.classList.contains("vaulted-hide-urlbar");
-      setImportant(pageColumn, "inset", homeActive ? "0px" : mobile ? gamePlayer ? "38px 0px 0px" : "84px 0px 0px" : gamePlayer ? "40px 0px 0px" : "90px 0px 0px");
+      setImportant(pageColumn, "inset", browserMode ? "50px 0 0 var(--vrd-sidebar-width, 208px)" : homeActive ? "0px" : mobile ? gamePlayer ? "38px 0px 0px" : "84px 0px 0px" : gamePlayer ? "40px 0px 0px" : "90px 0px 0px");
       for (const node of pageColumn.querySelectorAll(".vaulted-page-inset,.vaulted-page-surface,.vaulted-page-inset > .relative.flex.min-h-0.flex-1,.home-page")) {
         setImportant(node, "border-radius", "0");
         setImportant(node, "clip-path", "none");
@@ -322,6 +337,21 @@
       siteLinks.append(button);
     };
     addSiteLink("Home", homeOriginal);
+    const browserLink = document.createElement("button");
+    browserLink.type = "button";
+    browserLink.className = "vrd-site-link";
+    browserLink.dataset.vrdNav = "browser";
+    browserLink.setAttribute("aria-label", "Browser");
+    browserLink.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Browser</span>';
+    browserLink.addEventListener("click", () => {
+      browserMode = true;
+      root.host.dataset.vaultedBrowser = "active";
+      siteNav.classList.remove("vrd-expanded");
+      brandRow.setAttribute("aria-expanded", "false");
+      sourceNewTab?.click();
+      applyLayout();
+    });
+    siteLinks.append(browserLink);
     const featureButtons = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")];
     for (const original of featureButtons) {
       const label = (original.querySelector("span")?.textContent || original.getAttribute("aria-label") || original.title).trim();
@@ -331,7 +361,27 @@
     aboutTemplate.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>';
     addSiteLink("About", aboutTemplate);
     siteNav.append(brandRow, siteLinks);
-    layer.append(tabBar, toolbar, siteNav);
+    const browserHome = document.createElement("button");
+    browserHome.type = "button";
+    browserHome.className = "vrd-browser-home";
+    browserHome.textContent = "Home";
+    browserHome.addEventListener("click", () => {
+      browserMode = false;
+      delete root.host.dataset.vaultedBrowser;
+      homeOriginal?.click();
+      applyLayout();
+    });
+    const browserBlank = document.createElement("div");
+    browserBlank.className = "vrd-browser-blank";
+    const blankTitle = document.createElement("h1");
+    blankTitle.textContent = "New tab";
+    const blankSearch = document.createElement("button");
+    blankSearch.type = "button";
+    blankSearch.textContent = "Search or enter URL";
+    blankSearch.addEventListener("click", () => { addressInput.focus(); addressInput.select(); });
+    browserBlank.append(blankTitle, blankSearch);
+    tabBar.prepend(browserHome, newTab);
+    layer.append(tabBar, toolbar, siteNav, browserBlank);
     root.append(layer);
 
     const originalSettingsButton = [...sourceNav.querySelectorAll(".vaulted-nav-item > button")].find((button) => (button.querySelector("span")?.textContent || button.getAttribute("aria-label") || button.title).trim().toLowerCase() === "settings");
@@ -593,12 +643,15 @@
       const currentHome = pageColumn.querySelector(".home-page");
       const homeActive = isHomeTabActive();
       const urlbarHidden = root.host.classList.contains("vaulted-hide-urlbar");
-      setImportant(siteNav, "display", homeActive ? "flex" : "none");
-      setImportant(toolbar, "display", homeActive || urlbarHidden ? "none" : "flex");
-      setImportant(address, "display", urlbarHidden ? "none" : "flex");
-      setImportant(tabBar, "display", homeActive ? "none" : "flex");
-      setImportant(tabBar, "top", "0px");
-      setImportant(tabBar, "bottom", "auto");
+      setImportant(browserBlank, "display", browserMode && homeActive ? "flex" : "none");
+      setImportant(browserHome, "display", browserMode ? "flex" : "none");
+      setImportant(pageColumn, "visibility", browserMode && homeActive ? "hidden" : "visible");
+      setImportant(siteNav, "display", browserMode ? "none" : homeActive ? "flex" : "none");
+      setImportant(toolbar, "display", browserMode ? "flex" : homeActive || urlbarHidden ? "none" : "flex");
+      setImportant(address, "display", browserMode ? "flex" : urlbarHidden ? "none" : "flex");
+      setImportant(tabBar, "display", browserMode ? "flex" : homeActive ? "none" : "flex");
+      setImportant(tabBar, "top", browserMode ? "50px" : "0px");
+      setImportant(tabBar, "bottom", browserMode ? "0px" : "auto");
       if (homeActive) setImportant(currentHome?.querySelector(".home-hero"), "inset", "0px");
       setImportant(currentPageInset, "position", "relative");
       setImportant(currentPageInset, "inset", "auto");
