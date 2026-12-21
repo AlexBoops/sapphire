@@ -105,6 +105,7 @@
       :host([data-vaulted-redesign="active"]) .vrd-site-link > span { color:color-mix(in srgb,var(--bright-text,#fff) 78%,transparent); }
       :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="home"]:is(:hover,:focus-visible,:active) svg { color:#fb923c; }
       :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="games"]:is(:hover,:focus-visible,:active) svg { color:#ef4444; }
+      :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="browser"]:is(:hover,:focus-visible,:active) svg { color:#22d3ee; }
       :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="apps"]:is(:hover,:focus-visible,:active) svg { color:#a78bfa; }
       :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="solar-ai"]:is(:hover,:focus-visible,:active) svg { color:#facc15; }
       :host([data-vaulted-redesign="active"]) .vrd-site-link[data-vrd-nav="extensions"]:is(:hover,:focus-visible,:active) svg { color:#34d399; }
