@@ -182,10 +182,6 @@
       :host([data-vaulted-browser="active"]) .vrd-new-tab::after { content:"New tab";font-size:13px; }
       :host([data-vaulted-browser="active"]) .vrd-toolbar { top:0!important;height:50px!important; }
       :host([data-vaulted-browser="active"]) .vrd-browser-home { align-items:center;border:0;background:transparent;color:inherit;cursor:pointer;padding:5px;font:500 13px system-ui; }
-      :host([data-vaulted-browser-home="active"]) .home-page .home-search { display:none!important; }
-      :host([data-vaulted-browser-home="active"]) .vrd-browser-search { display:flex;order:3;box-sizing:border-box;width:min(520px,calc(100% - 32px));margin:12px auto;pointer-events:auto; }
-      :host([data-vaulted-browser-home="active"]) .vrd-browser-search input { box-sizing:border-box;width:100%;height:46px;padding:0 18px;border:1px solid #8886;border-radius:24px;background:var(--bg-2-base,#24212c);color:var(--bright-text,#fff);font:500 15px system-ui;outline:none; }
-      :host([data-vaulted-browser-home="active"]) .vrd-browser-search input:focus { border-color:var(--accent,#9ca8ff); }
       @media(max-width:600px) { :host([data-vaulted-browser="active"]) { --vrd-sidebar-width:120px; } }
     `;
     root.append(style);
@@ -370,21 +366,6 @@
       delete root.host.dataset.vaultedBrowser;
       homeOriginal?.click();
       applyLayout();
-    });
-    const browserSearch = document.createElement("form");
-    browserSearch.className = "vrd-browser-search";
-    const browserSearchInput = document.createElement("input");
-    browserSearchInput.type = "search";
-    browserSearchInput.placeholder = "Search or enter URL";
-    browserSearchInput.setAttribute("aria-label", "Search or enter URL");
-    browserSearch.append(browserSearchInput);
-    browserSearch.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const value = browserSearchInput.value.trim();
-      if (!value) return;
-      addressInput.value = value;
-      submitAddress();
-      browserSearchInput.value = "";
     });
     tabBar.prepend(browserHome, newTab);
     layer.append(tabBar, toolbar, siteNav);
@@ -649,18 +630,22 @@
       const currentHome = pageColumn.querySelector(".home-page");
       const homeActive = isHomeTabActive();
       const urlbarHidden = root.host.classList.contains("vaulted-hide-urlbar");
-      if (browserMode && homeActive) {
-        root.host.dataset.vaultedBrowserHome = "active";
-        const search = currentHome?.querySelector(".home-search");
-        if (search && browserSearch.parentNode !== search.parentNode) search.before(browserSearch);
-      } else {
-        delete root.host.dataset.vaultedBrowserHome;
-        browserSearch.remove();
-      }
       setImportant(browserHome, "display", browserMode ? "flex" : "none");
       setImportant(pageColumn, "visibility", "visible");
       setImportant(siteNav, "display", browserMode ? "none" : homeActive ? "flex" : "none");
       setImportant(toolbar, "display", browserMode ? "flex" : homeActive || urlbarHidden ? "none" : "flex");
+      if (browserMode) {
+        setImportant(toolbar, "position", "fixed");
+        setImportant(toolbar, "top", "0px");
+        setImportant(toolbar, "left", "0px");
+        setImportant(toolbar, "right", "0px");
+        setImportant(toolbar, "height", "50px");
+        setImportant(toolbar, "z-index", "2147483000");
+        setImportant(toolbar, "background", "var(--bg-1-base, #17141e)");
+        setImportant(toolbar, "pointer-events", "auto");
+      } else {
+        for (const property of ["position", "top", "left", "right", "height", "z-index", "background", "pointer-events"]) toolbar.style.removeProperty(property);
+      }
       setImportant(address, "display", browserMode ? "flex" : urlbarHidden ? "none" : "flex");
       setImportant(tabBar, "display", browserMode ? "flex" : homeActive ? "none" : "flex");
       setImportant(tabBar, "top", browserMode ? "50px" : "0px");
