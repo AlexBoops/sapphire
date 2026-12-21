@@ -189,6 +189,7 @@
       :host([data-vaulted-browser="active"]) .vrd-new-tab::after { content:"New tab";font-size:13px; }
       :host([data-vaulted-browser="active"]) .vrd-toolbar { top:0!important;height:50px!important; }
       :host([data-vaulted-browser="active"]) .vrd-browser-home { align-items:center;border:0;background:transparent;color:inherit;cursor:pointer;padding:5px;font:500 13px system-ui; }
+      @media(max-width:850px) { .vrd-home-battery { left:50%!important;top:calc(100% + 6px)!important;transform:translateX(-50%)!important; } }
       @media(max-width:600px) { :host([data-vaulted-browser="active"]) { --vrd-sidebar-width:120px; } }
     `;
     root.append(style);
@@ -619,6 +620,39 @@
     });
     addressInput.addEventListener("focus", () => { addressInput.value = sourceInput?.value || ""; });
 
+
+    let batteryManager = null;
+    const batteryLabel = document.createElement("span");
+    batteryLabel.className = "vrd-home-battery";
+    batteryLabel.style.cssText = "position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;color:#fff;font:500 13px/1.4 VaultedSans,system-ui,sans-serif;text-shadow:0 0 3px #000c,0 1px 5px #000a;pointer-events:none";
+    batteryLabel.innerHTML = '<svg width="17" height="14" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1" y="3" width="19" height="12" rx="2"/><path d="M22 7v4"/><rect class="vrd-battery-fill" x="4" y="6" width="0" height="6" rx="1" fill="currentColor" stroke="none"/></svg><span></span>';
+    const batteryText = batteryLabel.querySelector("span");
+    const batteryFill = batteryLabel.querySelector(".vrd-battery-fill");
+    const updateBattery = () => {
+      if (!batteryManager || !Number.isFinite(batteryManager.level)) {
+        batteryText.textContent = "Battery unavailable or using desktop";
+        batteryFill.setAttribute("width", "0");
+        return;
+      }
+      const percent = Math.round(batteryManager.level * 100);
+      batteryFill.setAttribute("width", String(13 * batteryManager.level));
+      const seconds = batteryManager.dischargingTime;
+      const minutes = Math.ceil(seconds / 60);
+      const remaining = Number.isFinite(seconds) && seconds >= 0 ? Math.floor(minutes / 60) + ":" + String(minutes % 60).padStart(2, "0") + " left" : "time unavailable";
+      batteryText.textContent = percent + "% · " + (batteryManager.charging ? "Charging" : remaining);
+    };
+    const attachBattery = () => {
+      const weather = pageColumn.querySelector(".vaulted-home-weather");
+      if (weather && batteryLabel.parentElement !== weather) weather.append(batteryLabel);
+    };
+    updateBattery();
+    if (typeof navigator.getBattery === "function") {
+      navigator.getBattery().then(manager => {
+        batteryManager = manager;
+        for (const event of ["levelchange", "chargingchange", "dischargingtimechange"]) manager.addEventListener(event, updateBattery);
+        updateBattery();
+      }).catch(updateBattery);
+    }
     const applyLayout = () => {
       setImportant(root.host, "position", "fixed");
       setImportant(root.host, "inset", "0");
@@ -703,6 +737,7 @@
       setImportant(currentHome, "min-height", "0");
       setImportant(currentHome, "overflow", "hidden");
       ensureHomeShortcuts();
+      attachBattery();
       syncTabs();
     };
 
@@ -749,7 +784,7 @@
         }
       });
     };
-    const layoutNodes = ".home-page, .vaulted-page-inset, .vaulted-page-surface";
+    const layoutNodes = ".home-page, .vaulted-page-inset, .vaulted-page-surface, .vaulted-home-weather, .vrd-home-battery";
     const observer = new MutationObserver(records => {
       for (const record of records) {
         const target = record.target;
