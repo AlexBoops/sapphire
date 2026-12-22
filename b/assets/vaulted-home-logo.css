@@ -3129,3 +3129,23 @@
 }
 
 .vault-games-library.games-page .vault-games-search { border:0!important; background:transparent!important; box-shadow:none!important; outline:0!important; padding:0!important; border-radius:0!important; }
+
+/* Final Games layout contract: keep the original card dimensions while using the
+   full content width. These rules intentionally come last so legacy theme
+   overrides cannot collapse the grid or recreate the nested search box. */
+.vault-games-library.games-page { max-width:none!important; width:100%!important; }
+.vault-games-library.games-page .vault-games-grid {
+  grid-template-columns:repeat(11,minmax(0,1fr))!important;
+  gap:14px!important;
+  width:100%!important;
+}
+.vault-games-library.games-page .vault-game-motion-wrapper,
+.vault-games-library.games-page .vault-game-card { aspect-ratio:1/1!important; }
+.vault-games-library.games-page .vault-games-search-shell {
+  height:48px!important; border-radius:9999px!important; background:transparent!important;
+  box-shadow:none!important; padding:0!important;
+}
+.vault-games-library.games-page .vault-games-search {
+  border:0!important; background:transparent!important; box-shadow:none!important;
+  outline:0!important; padding:0!important; border-radius:0!important;
+}
