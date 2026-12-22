@@ -17,6 +17,8 @@
         transform: translate(-50%, -50%) !important;
         width: max-content;
       }
+      .vault-games-search { border: 0 !important; background: transparent !important; box-shadow: none !important; outline: none !important; padding: 0 !important; border-radius: 0 !important; }
+      .vault-games-search-shell { border-radius: 9999px !important; }
       img[src*="assets/vault.svg"] {
         content: var(--sapphire-logo-image) !important;
         filter: none !important;
