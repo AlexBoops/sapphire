@@ -10,6 +10,16 @@
     if (!root || styled.has(root)) return;
     const style = document.createElement("style");
     style.textContent = `
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav .vrd-site-brand-row {
+        position: relative;
+      }
+      :host([data-vaulted-redesign="active"]) .vrd-site-nav .vrd-site-brand-row .vrd-site-brand {
+        position: absolute !important;
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: max-content;
+      }
       img[src*="assets/vault.svg"] {
         content: var(--sapphire-logo-image) !important;
         filter: none !important;
