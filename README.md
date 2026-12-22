@@ -1,6 +1,6 @@
-![Vaulted](https://cdn.discordapp.com/splashes/1550907136677249034/15ab7154094d0f3dc5e65b275b1da6b0.jpg?size=2048&quot)
+![Sapphire](https://cdn.discordapp.com/splashes/1550907136677249034/15ab7154094d0f3dc5e65b275b1da6b0.jpg?size=2048&quot)
 
-Vaulted is a static web application built with react. This repository contains the site's source files, deployment configuration, and supporting infrastructure.
+Sapphire is a static web application built with react. This repository contains the site's source files, deployment configuration, and supporting infrastructure.
 
 The application and its bundled assets, including scripts, stylesheets, fonts, and images, are located in `b/`.
 
@@ -8,7 +8,7 @@ The application and its bundled assets, including scripts, stylesheets, fonts, a
 
 ### Cloudflare Workers
 
-Vaulted is configured to run on Cloudflare Workers using static assets.
+Sapphire is configured to run on Cloudflare Workers using static assets.
 
 The repository includes a `wrangler.toml` configuration that serves the contents of `b/` from the Worker root and enables Single Page Application routing.
 
@@ -37,7 +37,7 @@ The application communicates with the service through a same-origin `/movies-api
 
 ## Database & Authentication
 
-Vaulted uses **Neon Managed Better Auth** and the Neon Data API, connected to the production branch.
+Sapphire uses **Neon Managed Better Auth** and the Neon Data API, connected to the production branch.
 
 ### Authentication configuration
 
@@ -54,7 +54,7 @@ Email verification must remain optional to support the synthetic email addresses
 
 ### Database migration
 
-After installing the base Vaulted database schema:
+After installing the base Sapphire database schema:
 
 1. Execute [`neon/vaulted-account-cutover.sql`](neon/vaulted-account-cutover.sql).
 2. Refresh the Neon Data API schema cache.
@@ -97,9 +97,9 @@ This grants access to the owner panel for the `xander` account.
 
 The previous jsDelivr-hosted SVG entry point remains available:
 
-[Open the Vaulted SVG entry point](https://cdn.jsdelivr.net/gh/BombedByXander/svg@main/index.svg)
+[Open the Sapphire SVG entry point](https://cdn.jsdelivr.net/gh/BombedByXander/svg@main/index.svg)
 
-The SVG acts as the entry point for the signed loader, which subsequently initializes the Vaulted application.
+The SVG acts as the entry point for the signed loader, which subsequently initializes the Sapphire application.
 
 The application relies on external network services for certain features.
 
@@ -119,4 +119,4 @@ The existing jsDelivr release automation operates independently of Cloudflare Wo
 
 ---
 
-**Vaulted is actively under development.** Deployment configurations, integrations, and application features may change as the project evolves.
+**Sapphire is actively under development.** Deployment configurations, integrations, and application features may change as the project evolves.
