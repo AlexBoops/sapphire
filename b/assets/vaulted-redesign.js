@@ -404,7 +404,7 @@
       const credits = [
         ["Xander", "Owner", "https://slidesum.cash/"], ["CheddarOS", "Contributor", "https://cheddarware.win/"],
         ["Rafael", "Contributor"], ["Jacob", "Co-owner"], ["Proxy engine", "Proxy"], ["OpenRouter", "AI Provider"],
-        ["api.navy", "AI Provider (Alt)"], ["Games", "GH vaulted/Games"], ["GN Math", "Game Source 1"],
+        ["api.navy", "AI Provider (Alt)"], ["Games", "Sapphire Games"], ["GN Math", "Game Source 1"],
         ["Truffled", "Game Source 2"], ["UGS", "Game Source 3"], ["CKV", "Game Source 4"],
         ["Seraph", "Game Source 5"], ["GMShelf", "Game Source 6"], ["Discord", "Shop Assets"],
         ["Extensions", "GH x8rr/sapphire"], ["Cherri", "Huge inspirations"], ["Achroma", "Huge inspirations"],
