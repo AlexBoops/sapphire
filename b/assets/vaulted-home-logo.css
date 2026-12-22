@@ -3177,3 +3177,27 @@
   .vault-games-library.games-page .vault-games-toolbar > .vault-games-title,
   .vault-games-library.games-page .vault-games-toolbar > div { grid-column:1!important; grid-row:auto!important; }
 }
+
+/* Use the viewport rather than the old max-w-7xl shell. */
+.vault-games-library.games-page {
+  width:calc(100vw - 32px)!important;
+  max-width:none!important;
+  margin-left:16px!important;
+  margin-right:16px!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+.vault-games-library.games-page .vault-games-toolbar > div {
+  position:relative!important;
+  display:flex!important;
+  justify-content:flex-end!important;
+  gap:8px!important;
+}
+.vault-games-library.games-page .vault-games-search-shell {
+  position:absolute!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:min(420px,42%)!important;
+  min-width:280px!important;
+}
+.vault-games-library.games-page .vault-games-tabs { margin-left:0!important; }
