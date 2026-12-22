@@ -3009,7 +3009,7 @@
 
 
 /* Match the virtualized Games grid to the available width and use square artwork tiles. */
-.vault-games-library.games-page .vault-games-grid { grid-template-columns: repeat(11,minmax(0,1fr)) !important; gap: 14px !important; }
+.vault-games-library.games-page { max-width:none !important; width:100% !important; box-sizing:border-box !important; padding-left:clamp(24px,4vw,72px) !important; padding-right:clamp(24px,4vw,72px) !important; }\n.vault-games-library.games-page .vault-games-toolbar { width:100% !important; }\n.vault-games-library.games-page .vault-games-grid { grid-template-columns: repeat(11,minmax(0,1fr)) !important; gap: 14px !important; }
 .vault-games-library.games-page .vault-game-motion-wrapper,
 .vault-games-library.games-page .vault-game-card { aspect-ratio: 1 !important; }
 
