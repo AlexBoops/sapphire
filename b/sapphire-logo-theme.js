@@ -10,10 +10,7 @@
     if (!root || styled.has(root)) return;
     const style = document.createElement("style");
     style.textContent = `
-      :host([data-vaulted-redesign="active"]) .vrd-site-nav .vrd-site-brand-row {
-        position: relative;
-      }
-      :host([data-vaulted-redesign="active"]) .vrd-site-nav .vrd-site-brand-row .vrd-site-brand {
+      :host([data-vaulted-redesign="active"]) :is(.vrd-site-nav:hover, .vrd-site-nav.vrd-expanded, .vrd-site-nav.vrd-hovered) .vrd-site-brand-row .vrd-site-brand {
         position: absolute !important;
         left: 50% !important;
         top: 50% !important;
