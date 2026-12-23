@@ -2760,6 +2760,14 @@
 }
 .home-page .home-status-row-widget:has(.home-time-card) .home-clock-meta:nth-of-type(1) { left:0!important; text-align:left!important; }
 .home-page .home-status-row-widget:has(.home-time-card) .home-clock-meta:nth-of-type(2) { right:0!important; text-align:right!important; }
+
+.home-page .home-status-row-widget:has(.home-time-card) { display:none!important; }
+.home-page .home-widgets-row { position:absolute!important; top:18px!important; left:24px!important; right:24px!important; width:auto!important; height:24px!important; margin:0!important; padding:0!important; display:block!important; z-index:20!important; pointer-events:none!important; }
+.home-page .home-widgets-row .home-time-card { position:relative!important; width:100%!important; height:24px!important; min-height:0!important; padding:0!important; border:0!important; background:transparent!important; box-shadow:none!important; }
+.home-page .home-widgets-row .home-clock-time,.home-page .home-widgets-row .home-analog-clock { display:none!important; }
+.home-page .home-widgets-row .home-clock-meta { position:absolute!important; top:0!important; margin:0!important; padding:0!important; border:0!important; width:auto!important; white-space:nowrap!important; font-size:12px!important; }
+.home-page .home-widgets-row .home-clock-meta:nth-of-type(1) { left:0!important; }
+.home-page .home-widgets-row .home-clock-meta:nth-of-type(2) { right:0!important; }
 .glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-sidebar-collapsed{flex:0 0 72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;box-sizing:border-box!important;padding:10px 6px!important;gap:4px!important;overflow-x:hidden!important}
 .vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-collapse{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:40px!important;height:36px!important;min-height:36px!important;margin:auto auto 4px!important;padding:0!important;border:1px solid color-mix(in srgb,var(--bright-text) 10%,transparent)!important;border-radius:9px!important;background:color-mix(in srgb,var(--bright-text) 4%,transparent)!important;color:var(--text-muted)!important}
 .vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-collapse span{display:none!important}
