@@ -2729,6 +2729,7 @@
 :host(#_jig29al),:host(#_jig29al) *,:host(#_jig29al) *::before,:host(#_jig29al) *::after{font-family:Lexend,system-ui,sans-serif!important}
 
 :host(.vaulted-home-active.vaulted-home-active) .home-page.home-page .home-greeting.home-greeting{font-size:calc(clamp(15px,1.5vw + 5px,23px) - 7px)!important}
+:host(.vaulted-home-active) .home-page .home-greeting { transform:translateY(3px)!important; }
 
 /* Replace the floating clock card with a live date/time above the home wordmark. */
 .home-page .home-status-row-widget:has(.home-time-card){display:none!important}
