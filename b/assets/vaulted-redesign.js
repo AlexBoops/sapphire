@@ -651,6 +651,20 @@
       weather.style.gap = "12px";
       weather.style.width = "max-content";
       weather.style.maxWidth = "calc(100% - 24px)";
+      setImportant(weather, "position", "fixed");
+      setImportant(weather, "top", "20px");
+      setImportant(weather, "left", "24px");
+      setImportant(weather, "right", "24px");
+      setImportant(weather, "width", "auto");
+      setImportant(weather, "max-width", "none");
+      setImportant(weather, "height", "24px");
+      setImportant(weather, "margin", "0");
+      const weatherButton = weather.querySelector(":scope > button");
+      if (weatherButton) { setImportant(weatherButton, "position", "absolute"); setImportant(weatherButton, "left", "0"); setImportant(weatherButton, "top", "0"); setImportant(weatherButton, "margin", "0"); }
+      setImportant(batteryLabel, "position", "absolute");
+      setImportant(batteryLabel, "right", "0");
+      setImportant(batteryLabel, "top", "0");
+      setImportant(batteryLabel, "margin", "0");
       if (batteryLabel.parentElement !== weather) weather.append(batteryLabel);
     };
     updateBattery();
