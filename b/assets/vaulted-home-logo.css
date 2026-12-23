@@ -3219,3 +3219,24 @@
 .home-page .home-clock .home-clock-meta:nth-of-type(3) { grid-column:3!important; grid-row:1!important; justify-self:end!important; text-align:right!important; }
 .home-page .home-clock .home-clock-meta:nth-of-type(3)::before { display:none!important; }
 .home-page .home-title,.home-page .home-greeting,.home-page .home-search { position:relative!important; z-index:2!important; }
+
+/* The live home component uses home-widgets-row/home-time-card (not
+   home-clock). Put its weather and battery fields in the top corners. */
+.home-page .home-widgets-row {
+  position:absolute!important; top:18px!important; left:24px!important; right:24px!important;
+  width:auto!important; margin:0!important; padding:0!important; display:block!important;
+  pointer-events:none!important; z-index:5!important;
+}
+.home-page .home-time-card {
+  position:static!important; width:100%!important; min-width:0!important; margin:0!important;
+  padding:0!important; border:0!important; background:transparent!important; box-shadow:none!important;
+  display:block!important;
+}
+.home-page .home-time-card .home-clock-time { display:none!important; }
+.home-page .home-time-card .home-clock-meta {
+  position:absolute!important; top:0!important; margin:0!important; padding:0!important;
+  border:0!important; width:auto!important; font-size:12px!important; line-height:1.4!important;
+}
+.home-page .home-time-card .home-clock-meta:nth-of-type(1) { left:0!important; text-align:left!important; }
+.home-page .home-time-card .home-clock-meta:nth-of-type(2) { right:0!important; text-align:right!important; }
+.home-page .home-time-card .home-analog-clock { display:none!important; }
