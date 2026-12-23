@@ -2738,6 +2738,28 @@
 
 /* Keep the collapsed rail narrow at every viewport size. */
 .glass-shell.vaulted-topnav-shell:has(>.vaulted-topnav.vaulted-sidebar-collapsed){grid-template-columns:72px minmax(0,1fr)!important}
+
+/* Keep the complete live weather block at top-left and battery block at
+   top-right. The prior rule hid this widget entirely. */
+.home-page .home-status-row-widget:has(.home-time-card) {
+  display:block!important; position:absolute!important; top:18px!important;
+  left:24px!important; right:24px!important; width:auto!important; height:40px!important;
+  margin:0!important; z-index:20!important; pointer-events:none!important;
+}
+.home-page .home-status-row-widget:has(.home-time-card) .home-time-card {
+  position:relative!important; width:100%!important; height:40px!important;
+  min-height:0!important; padding:0!important; border:0!important; background:transparent!important;
+  box-shadow:none!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+}
+.home-page .home-status-row-widget:has(.home-time-card) .home-clock-time,
+.home-page .home-status-row-widget:has(.home-time-card) .home-analog-clock { display:none!important; }
+.home-page .home-status-row-widget:has(.home-time-card) .home-clock-meta {
+  position:absolute!important; top:0!important; margin:0!important; padding:0!important;
+  width:auto!important; border:0!important; white-space:nowrap!important;
+  font-size:12px!important; line-height:18px!important;
+}
+.home-page .home-status-row-widget:has(.home-time-card) .home-clock-meta:nth-of-type(1) { left:0!important; text-align:left!important; }
+.home-page .home-status-row-widget:has(.home-time-card) .home-clock-meta:nth-of-type(2) { right:0!important; text-align:right!important; }
 .glass-shell.vaulted-topnav-shell>.vaulted-topnav.vaulted-sidebar-collapsed{flex:0 0 72px!important;width:72px!important;min-width:72px!important;max-width:72px!important;box-sizing:border-box!important;padding:10px 6px!important;gap:4px!important;overflow-x:hidden!important}
 .vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-collapse{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:40px!important;height:36px!important;min-height:36px!important;margin:auto auto 4px!important;padding:0!important;border:1px solid color-mix(in srgb,var(--bright-text) 10%,transparent)!important;border-radius:9px!important;background:color-mix(in srgb,var(--bright-text) 4%,transparent)!important;color:var(--text-muted)!important}
 .vaulted-topnav.vaulted-sidebar-collapsed>.vaulted-sidebar-collapse span{display:none!important}
