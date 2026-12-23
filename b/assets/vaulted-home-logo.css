@@ -3201,3 +3201,21 @@
   min-width:280px!important;
 }
 .vault-games-library.games-page .vault-games-tabs { margin-left:0!important; }
+
+/* Home status bar: weather at upper-left, charging/battery at upper-right,
+   while the Sapphire greeting and search remain centered in the hero. */
+.home-page .home-hero { position:relative!important; justify-content:center!important; align-items:center!important; }
+.home-page .home-clock {
+  position:absolute!important; top:18px!important; left:24px!important; right:24px!important;
+  bottom:auto!important; width:auto!important; min-height:0!important; padding:0!important;
+  display:grid!important; grid-template-columns:1fr auto 1fr!important; align-items:start!important;
+  border:0!important; border-radius:0!important; background:transparent!important;
+  box-shadow:none!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+}
+.home-page .home-clock::before { display:none!important; }
+.home-page .home-clock-time { grid-column:2!important; grid-row:1!important; font-size:14px!important; opacity:.7!important; }
+.home-page .home-clock .home-clock-meta { margin:0!important; padding:0!important; border:0!important; width:auto!important; font-size:12px!important; }
+.home-page .home-clock .home-clock-meta:nth-of-type(2) { grid-column:1!important; grid-row:1!important; justify-self:start!important; text-align:left!important; }
+.home-page .home-clock .home-clock-meta:nth-of-type(3) { grid-column:3!important; grid-row:1!important; justify-self:end!important; text-align:right!important; }
+.home-page .home-clock .home-clock-meta:nth-of-type(3)::before { display:none!important; }
+.home-page .home-title,.home-page .home-greeting,.home-page .home-search { position:relative!important; z-index:2!important; }
