@@ -3058,11 +3058,6 @@
 
 @media(max-width:700px){.vault-games-library.games-page .vault-games-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,116px),1fr))!important}}
 
-/* Emergency render guard: keep the home surface visible if a cached shell
-   leaves the host layout in a hidden/fixed state. */
-:host(#_jig29al) .home-page { display:block!important; visibility:visible!important; opacity:1!important; }
-:host(#_jig29al) .home-page .home-hero { visibility:visible!important; opacity:1!important; }
-
 /* Animate the visible home search field itself, including touch/focus interactions. */
 :host(.vaulted-home-active) #f.searchbar {
   transform-origin:center!important;
@@ -3206,4 +3201,3 @@
   min-width:280px!important;
 }
 .vault-games-library.games-page .vault-games-tabs { margin-left:0!important; }
-
