@@ -182,6 +182,36 @@
             }
           } catch (error) {}
         }
+        var parentCrossOrigin = false;
+        if (window.parent !== window) {
+          try {
+            void window.parent.document;
+          } catch (error) {
+            parentCrossOrigin = true;
+          }
+        }
+        if (parentCrossOrigin) {
+          var realParent = window.parent;
+          var safeParent = new Proxy({}, {
+            get: function (target, prop) {
+              try {
+                var value = Reflect.get(realParent, prop);
+                return typeof value === "function" ? value.bind(realParent) : value;
+              } catch (error) {
+                return undefined;
+              }
+            },
+            set: function (target, prop, value) {
+              try {
+                realParent[prop] = value;
+              } catch (error) {}
+              return true;
+            },
+          });
+          try {
+            Object.defineProperty(window, "parent", { configurable: true, enumerable: true, get: function () { return safeParent; }, set: function () {} });
+          } catch (error) {}
+        }
         if (!restricted || typeof window.fetch !== "function") return;
         var nativeFetch = window.fetch.bind(window);
         var stubFor = function (input) {
