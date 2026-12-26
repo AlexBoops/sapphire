@@ -182,28 +182,21 @@
             }
           } catch (error) {}
         }
-        var parentCrossOrigin = false;
         if (window.parent !== window) {
-          try {
-            void window.parent.document;
-          } catch (error) {
-            parentCrossOrigin = true;
-          }
-        }
-        if (parentCrossOrigin) {
           var realParent = window.parent;
           var safeParent = new Proxy({}, {
             get: function (target, prop) {
+              var value;
               try {
-                var value = Reflect.get(realParent, prop);
-                return typeof value === "function" ? value.bind(realParent) : value;
+                value = Reflect.get(realParent, prop);
               } catch (error) {
-                if (prop === "__cherriNavigate") {
-                  var navigate = window.__cherriNavigate;
-                  return typeof navigate === "function" ? navigate.bind(window) : undefined;
-                }
-                return undefined;
+                value = undefined;
               }
+              if (prop === "__cherriNavigate" && typeof value !== "function") {
+                var navigate = window.__cherriNavigate;
+                return typeof navigate === "function" ? navigate.bind(window) : undefined;
+              }
+              return typeof value === "function" ? value.bind(realParent) : value;
             },
             set: function (target, prop, value) {
               try {
