@@ -2,7 +2,244 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>window.__SW_FILE__="9byt8m-v4.js?v=wisp-mercury-primary-20261221-force1",window.__swRegistration=navigator.serviceWorker?navigator.serviceWorker.register(window.__SW_FILE__,{updateViaCache:"none"}).catch(function(r){return console.error("[sw] registration failed:",r),null}):Promise.resolve(null);</script>
+    <script>window.__SW_FILE__="9byt8m-v4.js?v=wisp-mercury-primary-20261221-force1",window.__swRegistration=function(){try{return window.isSecureContext!==false&&window.origin!=="null"&&location.origin!=="null"&&location.protocol!=="file:"&&location.protocol!=="blob:"&&navigator.serviceWorker?navigator.serviceWorker.register(window.__SW_FILE__,{updateViaCache:"none"}).catch(function(){return null}):Promise.resolve(null)}catch(e){return Promise.resolve(null)}}();</script>
+    <script>
+      (function () {
+        var restricted = false;
+        try {
+          restricted = window.origin === "null" || location.origin === "null" || location.protocol === "file:" || location.protocol === "blob:";
+        } catch (error) {
+          restricted = true;
+        }
+        try {
+          window.__vaultedRestricted = restricted;
+        } catch (error) {}
+        if (restricted) {
+          var createMemoryStorage = function () {
+            var data = Object.create(null);
+            var api = {
+              getItem: function (key) { key = String(key); return key in data ? data[key] : null; },
+              setItem: function (key, value) { data[String(key)] = String(value); },
+              removeItem: function (key) { delete data[String(key)]; },
+              clear: function () { data = Object.create(null); },
+              key: function (index) { var keys = Object.keys(data); return index >= 0 && index < keys.length ? keys[index] : null; },
+            };
+            return new Proxy(api, {
+              get: function (target, prop) {
+                if (prop === "length") return Object.keys(data).length;
+                if (typeof prop === "string" && prop in data) return data[prop];
+                return target[prop];
+              },
+              set: function (target, prop, value) {
+                if (typeof prop === "string" && typeof target[prop] !== "function") { data[prop] = String(value); return true; }
+                target[prop] = value;
+                return true;
+              },
+              deleteProperty: function (target, prop) { if (typeof prop === "string") delete data[prop]; return true; },
+              has: function (target, prop) { return prop === "length" || prop in target || (typeof prop === "string" && prop in data); },
+              ownKeys: function () { return Object.keys(data); },
+              getOwnPropertyDescriptor: function (target, prop) {
+                if (typeof prop === "string" && prop in data) return { value: data[prop], writable: true, enumerable: true, configurable: true };
+                return Object.getOwnPropertyDescriptor(target, prop);
+              },
+            });
+          };
+          var localStore = null, sessionStore = null, localBroken = false, sessionBroken = false, cookieBroken = false, indexedDBBroken = false;
+          try { void window.localStorage; } catch (error) { localBroken = true; }
+          try { void window.sessionStorage; } catch (error) { sessionBroken = true; }
+          try { void document.cookie; } catch (error) { cookieBroken = true; }
+          try { void window.indexedDB; } catch (error) { indexedDBBroken = true; }
+          if (indexedDBBroken) {
+            try {
+              Object.defineProperty(window, "indexedDB", { configurable: true, get: function () { return undefined; } });
+            } catch (error) {}
+          }
+          try {
+            if (window.origin === "null" && location.protocol !== "file:" && window.indexedDB && typeof IDBFactory === "function" && IDBFactory.prototype && typeof IDBFactory.prototype.databases === "function") {
+              Object.defineProperty(IDBFactory.prototype, "databases", {
+                configurable: true,
+                writable: true,
+                value: function () { return Promise.resolve([]); },
+              });
+            }
+          } catch (error) {}
+          if (localBroken) {
+            try {
+              Object.defineProperty(window, "localStorage", { configurable: true, get: function () { return localStore || (localStore = createMemoryStorage()); } });
+            } catch (error) {}
+          }
+          if (sessionBroken) {
+            try {
+              Object.defineProperty(window, "sessionStorage", { configurable: true, get: function () { return sessionStore || (sessionStore = createMemoryStorage()); } });
+            } catch (error) {}
+          }
+          if (cookieBroken) {
+            try {
+              var cookieDescriptor = Object.getOwnPropertyDescriptor(Document.prototype, "cookie");
+              if (cookieDescriptor && typeof cookieDescriptor.get === "function" && typeof cookieDescriptor.set === "function") {
+                var cookieJar = Object.create(null);
+                Object.defineProperty(Document.prototype, "cookie", {
+                  configurable: true,
+                  enumerable: cookieDescriptor.enumerable,
+                  get: function () {
+                    try { return cookieDescriptor.get.call(this); } catch (error) {
+                      return Object.keys(cookieJar).map(function (name) { return name + "=" + cookieJar[name]; }).join("; ");
+                    }
+                  },
+                  set: function (value) {
+                    try { cookieDescriptor.set.call(this, value); } catch (error) {
+                      var pair = String(value).split(";")[0];
+                      var index = pair.indexOf("=");
+                      if (index > 0) { var name = pair.slice(0, index).trim(); cookieJar[name] = pair.slice(index + 1).trim(); }
+                    }
+                  },
+                });
+              }
+            } catch (error) {}
+          }
+          try {
+            if (window.crypto && typeof window.crypto.randomUUID !== "function") {
+              var randomUUID = function () {
+                var bytes = new Uint8Array(16);
+                window.crypto.getRandomValues(bytes);
+                bytes[6] = (bytes[6] & 15) | 64;
+                bytes[8] = (bytes[8] & 63) | 128;
+                var hex = "";
+                for (var i = 0; i < 16; i++) hex += (bytes[i] + 256).toString(16).slice(1);
+                return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+              };
+              try { window.crypto.randomUUID = randomUUID; } catch (error) {}
+              if (typeof window.crypto.randomUUID !== "function") {
+                try { Object.defineProperty(Crypto.prototype, "randomUUID", { value: randomUUID, configurable: true, writable: true }); } catch (error) {}
+              }
+            }
+          } catch (error) {}
+        }
+        try {
+          if (/^(about|data|blob):$/.test(location.protocol)) {
+            var base = document.createElement("base");
+            base.href = "https://rawcdn.githack.com/AlexBoops/sapphire/main/b/";
+            (document.head || document.documentElement).appendChild(base);
+          }
+        } catch (error) {}
+        var historyObject = window.history;
+        if (historyObject) {
+          ["pushState", "replaceState"].forEach(function (name) {
+            var nativeMethod = historyObject[name];
+            if (typeof nativeMethod !== "function") return;
+            try {
+              historyObject[name] = function () {
+                try {
+                  return nativeMethod.apply(this, arguments);
+                } catch (error) {
+                  if (!restricted) throw error;
+                }
+              };
+            } catch (error) {}
+          });
+        }
+        if (restricted) {
+          try {
+            var serviceWorkerDescriptor = Object.getOwnPropertyDescriptor(Navigator.prototype, "serviceWorker");
+            if (serviceWorkerDescriptor && typeof serviceWorkerDescriptor.get === "function") {
+              Object.defineProperty(Navigator.prototype, "serviceWorker", {
+                configurable: true,
+                enumerable: serviceWorkerDescriptor.enumerable,
+                get: function () {
+                  try {
+                    return serviceWorkerDescriptor.get.call(this);
+                  } catch (error) {
+                    return undefined;
+                  }
+                },
+              });
+            }
+          } catch (error) {}
+          try {
+            var NativeURL = window.URL;
+            if (typeof NativeURL === "function") {
+              var FallbackURL = function (url, base) {
+                try {
+                  return arguments.length > 1 ? new NativeURL(url, base) : new NativeURL(url);
+                } catch (error) {
+                  if (arguments.length > 1) {
+                    try {
+                      return new NativeURL(url, document.baseURI);
+                    } catch (fallbackError) {}
+                  }
+                  throw error;
+                }
+              };
+              FallbackURL.prototype = NativeURL.prototype;
+              ["canParse", "parse", "createObjectURL", "revokeObjectURL"].forEach(function (name) {
+                if (typeof NativeURL[name] === "function") {
+                  FallbackURL[name] = function () {
+                    return NativeURL[name].apply(NativeURL, arguments);
+                  };
+                }
+              });
+              window.URL = FallbackURL;
+            }
+          } catch (error) {}
+        }
+        if (!restricted || typeof window.fetch !== "function") return;
+        var nativeFetch = window.fetch.bind(window);
+        var stubFor = function (input) {
+          var raw = typeof input === "string" ? input : input && typeof input.url === "string" ? input.url : String(input || "");
+          var lower = raw.toLowerCase();
+          if (/(^|\/)api\/presence\/heartbeat(?:[\/?#]|$)/.test(lower)) return { body: { online: [], idle: [] }, status: 200 };
+          if (/(^|\/)api\/device\/hello(?:[\/?#]|$)/.test(lower)) return { body: {}, status: 200 };
+          if (lower.indexOf("neonauth.") !== -1 || /\/neondb\/auth(?:[\/?#]|$)/.test(lower)) return { body: { session: null, user: null }, status: 401 };
+          return null;
+        };
+        var rewriteAsset = function (input) {
+          var raw = typeof input === "string" ? input : input && typeof input.url === "string" ? input.url : "";
+          if (!raw || /^[a-z][a-z0-9+.-]*:/i.test(raw) || raw.indexOf("//") === 0) return null;
+          var base = window.__vaultedAssets;
+          if (typeof base !== "string" || !/^https?:\/\//i.test(base)) return null;
+          var path = raw.replace(/^\.?\//, "");
+          if (!/^(?:assets|cfvi4|6m9rd)\//i.test(path) && !/^favicon\.svg(?:[?#]|$)/i.test(path)) return null;
+          var target = base.replace(/\/?$/, "/") + path;
+          if (typeof input === "string") return target;
+          try {
+            return new Request(target, input);
+          } catch (error) {
+            return target;
+          }
+        };
+        var wrapFetch = function (fn) {
+          return function (input, init) {
+            var stub = stubFor(input);
+            if (stub) {
+              return Promise.resolve(
+                new Response(JSON.stringify(stub.body), {
+                  status: stub.status,
+                  headers: { "Content-Type": "application/json; charset=utf-8" },
+                })
+              );
+            }
+            var rewritten = rewriteAsset(input);
+            if (rewritten) return fn.call(window, rewritten, init);
+            return fn.call(window, input, init);
+          };
+        };
+        var currentFetch = wrapFetch(nativeFetch);
+        try {
+          Object.defineProperty(window, "fetch", {
+            configurable: true,
+            enumerable: true,
+            get: function () {
+              return currentFetch;
+            },
+            set: function (value) {
+              if (typeof value === "function") currentFetch = wrapFetch(value);
+            },
+          });
+        } catch (error) {
+          window.fetch = currentFetch;
+        }
+      })();
+    </script>
 
     <link rel="icon" type="image/svg+xml" href="assets/vault.svg?v=sapphire-logo-20261220" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -41,7 +278,7 @@
       @media(prefers-reduced-motion:reduce){:host *,:host *::before,:host *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}:host([data-vaulted-redesign="active"]) .vrd-site-nav,:host([data-vaulted-redesign="active"]) .vrd-site-nav *,:host .home-page .home-search,:host .home-page .home-search::before,:host(.vaulted-home-active) #f.searchbar{transition-duration:.52s!important}}
     </style>
     <script>try{localStorage.removeItem("vaulted-aiden-mode")}catch{}</script>
-    <script>(function(){var nativeAttachShadow=Element.prototype.attachShadow;Element.prototype.attachShadow=function(options){var root=nativeAttachShadow.call(this,options);if(this.id==="_jig29al"){window.__vaultedShadowRoot=root}return root}})();window.__vaultedStartApp = function(){(function(r){var d="vaulted_cdn_down",h=document,j=(r.cdn.match(/@([^/]+)\/$/)||[])[1]||"",_=r.cdn?[r.cdn].concat(r.mirrors.map(function(e){return e.replace("{ref}",j)})):[],o=[""],l="";function y(){try{var e=JSON.parse(localStorage.getItem(d)||"null");if(e&&e.down&&Date.now()-e.at<r.ttl)return e}catch{}return{at:Date.now(),down:[]}}function w(e){var t=_.indexOf(e);if(!(t<0)){var n=y();n.down.indexOf(t)<0&&n.down.push(t);var s=JSON.stringify(n);try{localStorage.setItem(d,s)}catch{}try{caches.open("vaulted-shell").then(function(i){return i.put(new URL("cdn-down",location.href).href,new Response(s))})}catch{}}}function k(e){w(e),o=o.filter(function(t){return t!==e}),l===e&&(l=o[0]),window.__vaultedAssets=l}function v(e,t,n,s,i){var m=l,u=h.createElement(e);for(var S in s)u[S]=s[S];(e==="script"||s.as==="script")&&(u.fetchPriority="high"),m&&n&&(u.integrity=n,u.crossOrigin="anonymous"),u.onload=function(){i&&i()},u.onerror=function(){u.remove(),m?(k(m),v(e,t,n,s,i)):i&&i()},u[e==="link"?"href":"src"]=m+t,h.head.appendChild(u)}function g(e){e>=r.js.length||v("script",r.js[e][0],r.js[e][1],{},function(){g(e+1)})}function O(){l=o[0],window.__vaultedAssets=l;var e;for(e=0;e<r.css.length;e++)v("link",r.css[e][0],r.css[e][1],{rel:"stylesheet"});for(e=0;e<r.js.length;e++)v("link",r.js[e][0],r.js[e][1],{rel:"preload",as:"script"});h.readyState==="loading"?h.addEventListener("DOMContentLoaded",function(){g(0)}):g(0)}function x(){var e=navigator.serviceWorker;if(!(!r.latest||e&&e.controller)){try{if(Date.now()-Number(localStorage.getItem(d+"_reload"))<6e5)return}catch{return}fetch(r.latest,{cache:"no-store"}).then(function(t){return t.ok?t.text():r.stamp}).then(function(t){if(t.trim()!==r.stamp){try{localStorage.setItem(d+"_reload",String(Date.now()))}catch{}return fetch(location.href,{cache:"reload"}).then(function(){location.reload()})}}).catch(function(){})}}var D=y().down,a=_.filter(function(e,t){return D.indexOf(t)<0});if(!a.length)return O();setTimeout(x,3e3);var b=new AbortController,c=a.map(function(){return 0}),f=!1;function p(e){if(!f){for(var t=0;t<a.length;t++){if(c[t]===0&&!e)return;if(c[t]===1)break}if(f=!0,e)for(t=0;t<a.length;t++)c[t]!==1&&w(a[t]);o=a.filter(function(n,s){return c[s]===1}).concat([""]),O()}}setTimeout(function(){if(!f)p(!0);else for(var e=0;e<a.length;e++)c[e]!==1&&w(a[e]);b.abort()},r.wait),a.forEach(function(e,t){fetch(e+r.probe,{signal:b.signal,cache:"no-store"}).then(function(n){return n.ok?n.text():""}).then(function(n){if(c[t]=/^[0-9a-f]{16}$/.test(n.trim())?1:2,!f)return p(!1);c[t]===1&&o.indexOf(e)<0&&o.splice(o.length-1,0,e)},function(){c[t]=2,f||p(!1)})})})({"cdn":"","mirrors":[],"probe":"build.txt","latest":"build.txt","stamp":"2026122200000002","wait":2500,"ttl":21600000,"css":[["assets/vaulted-home-logo.css?v=status-corners-20261222-1","sha384-nYBAFglvEwflhu0zm3e3EG9N9yWZ6zulj6nHY1EvOiSP3o8g2koFCZiANTnyj2AZ"]],"js":[["cfvi4/szst2w-20261214.js","sha384-SNsIBjxsAlV3sh7/ThJJ+FfTT0DyjCoLSMrwabSFy6FBmv9LlKY4cxwngnxSaMQO"],["6m9rd/ybnwpk-20261214.js","sha384-udf3fPyrzTfBnzUauwtG4ODo+qlGpL+1zYA/cPINdwMaMhqrmJIbYwPKBoP7psZE"],["assets/vaulted-neon-accounts.js?v=sapphire-20261220", "sha384-eCUqeAglaQFp1XE7SJQl9qzpIF1Dvwn+LvuWyppOpSQiPMYFaNkkcEPn/DWf5bqf"],["assets/apps-catalog.js","sha384-HnpHn8CB+aftqmzWCPQUi2LE5o2J2klFrEcfczDYTtlHt9k45GF8Agzcq+N2D/QP"],["assets/vaulted-language.js?v=sapphire-20261220", "sha384-6Wb/AWOePPBovh1RXNvj82ZJWrourvmfp+By8USXsPK2RwE4tmoSO5IVUpxqLE9k"],["assets/diaz-mode.js?v=integrity-19","sha384-d4n7+1dh48GJCzR8WHElcdnRKjR7G/qEbhY/gkU6NGq25U1148zeWcW8ZHcSqte9"],["assets/reactbits-surfaces.js?v=home-glass-14","sha384-l/78zI3/IAzIEdVjeTpB4Hd8TUS3CrPfuYAxZVUvn3vh+E7bU8i1y1rQIXIaQdOu"],["assets/solar-screen-assistant.js?v=sapphire-20261220", "sha384-c2idJFhsjnO0mE+s7Qri3lfl+O4Cc15nqZOAdf5xgL18qAr4XsT3UhCBKhSm+WA1"],["assets/vaulted-first-run.js?v=sapphire-20261220", "sha384-iCMRNxeH13XrOzt887IHpzW/uKL3w9B+NHU+qE6WT/bUFxvpw5EClX9wGaoPTbF8"],["assets/vaulted-redesign.js?v=browser-hover-20261221", "sha384-v8xgxo+A7jy6dDvyTA5U47MycQmPlROz8L8ANTFDPaPYaisC3GI9q3ntaN6a2rFJ"],["assets/vaulted-theme-sync.js?v=vivid-themes-20261221", "sha384-+zxndamy3rNAsxz81oFOZ/ez2imMynYrA+WhzMmkmxNF+VVDo9onBN0rJTPqJ7Q/"],["assets/vaulted-particle-rays.js?v=rgb-motion-20261220", "sha384-6Oke2Xekh+4jNj5mwlzwPFB2zzs4Cj59BP7tCXoxi18s6Krjo7LeqFZlfYImGz6a"],["assets/bundle-vaulted-home-apps-20261029.js?v=games-grid-20261221-3", "sha384-o2x+tZvvXzw7lh+b8D5hm44WahWIA3M1K4dUMPD/xh1eva9Xq42nqc8S2jKerMu5"]]});};</script>
+    <script>(function(){var nativeAttachShadow=Element.prototype.attachShadow;Element.prototype.attachShadow=function(options){var root=nativeAttachShadow.call(this,options);if(this.id==="_jig29al"){window.__vaultedShadowRoot=root}return root}})();window.__vaultedStartApp = function(){(function(r){var d="vaulted_cdn_down",h=document,j=r.ref||(r.cdn.match(/@([^/]+)\//)||[])[1]||"main",P=function(){try{return window.origin!=="null"&&location.origin!=="null"&&/^https?:$/.test(location.protocol)}catch(e){return!1}}(),_=r.cdn?[r.cdn].concat(r.mirrors.map(function(e){return e.replace("{ref}",j)})):[],o=[""],l="";function y(){try{var e=JSON.parse(localStorage.getItem(d)||"null");if(e&&e.down&&Date.now()-e.at<r.ttl)return e}catch{}return{at:Date.now(),down:[]}}function w(e){var t=_.indexOf(e);if(!(t<0)){var n=y();n.down.indexOf(t)<0&&n.down.push(t);var s=JSON.stringify(n);try{localStorage.setItem(d,s)}catch{}try{caches.open("vaulted-shell").then(function(i){return i.put(new URL("cdn-down",location.href).href,new Response(s))}).catch(function(){})}catch{}}}function k(e){w(e),o=o.filter(function(t){return t!==e}),l===e&&(l=o[0]),window.__vaultedAssets=l}function v(e,t,n,s,i){if(l==null)return i&&i();var m=l,u=h.createElement(e);for(var S in s)u[S]=s[S];(e==="script"||s.as==="script")&&(u.fetchPriority="high"),m&&n&&(u.integrity=n,u.crossOrigin="anonymous"),u.onload=function(){i&&i()},u.onerror=function(){u.remove();var r=m!=null;r&&k(m),r&&l!=null?v(e,t,n,s,i):i&&i()},u[e==="link"?"href":"src"]=m+t,h.head.appendChild(u)}function g(e){e>=r.js.length||v("script",r.js[e][0],r.js[e][1],{},function(){g(e+1)})}function O(){l=o[0],window.__vaultedAssets=l;var e;for(e=0;e<r.css.length;e++)v("link",r.css[e][0],r.css[e][1],{rel:"stylesheet"});for(e=0;e<r.js.length;e++)v("link",r.js[e][0],r.js[e][1],{rel:"preload",as:"script"});h.readyState==="loading"?h.addEventListener("DOMContentLoaded",function(){g(0)}):g(0)}function x(){var e;try{e=navigator.serviceWorker}catch(t){return}if(!(!r.latest||e&&e.controller)){try{if(Date.now()-Number(localStorage.getItem(d+"_reload"))<6e5)return}catch{return}fetch(l+r.latest,{cache:"no-store"}).then(function(t){return t.ok?t.text():r.stamp}).then(function(t){if(t.trim()!==r.stamp){try{localStorage.setItem(d+"_reload",String(Date.now()))}catch{}return fetch(location.href,{cache:"reload"}).then(function(){location.reload()})}}).catch(function(){})}}var D=y().down,a=(P?[""]:[]).concat(_.filter(function(e,t){return D.indexOf(t)<0}));if(!a.length)return O();setTimeout(x,3e3);var b=new AbortController,c=a.map(function(){return 0}),f=!1;function p(e){if(!f){for(var t=0;t<a.length;t++){if(c[t]===0&&!e)return;if(c[t]===1)break}if(f=!0,e)for(t=0;t<a.length;t++)c[t]!==1&&w(a[t]);o=a.filter(function(n,s){return c[s]===1}).concat([""]),O()}}setTimeout(function(){if(!f)p(!0);else for(var e=0;e<a.length;e++)c[e]!==1&&w(a[e]);b.abort()},r.wait),a.forEach(function(e,t){fetch(e+r.probe,{signal:b.signal,cache:"no-store"}).then(function(n){return n.ok?n.text():""}).then(function(n){if(c[t]=/^[0-9a-f]{16}$/.test(n.trim())?1:2,!f)return p(!1);c[t]===1&&o.indexOf(e)<0&&o.splice(o.length-1,0,e)},function(){c[t]=2,f||p(!1)})})})({"cdn":"https://rawcdn.githack.com/AlexBoops/sapphire/main/b/","mirrors":["https://raw.githack.com/AlexBoops/sapphire/{ref}/b/","https://cdn.statically.io/gh/AlexBoops/sapphire@{ref}/b/","https://cdn.jsdelivr.net/gh/AlexBoops/sapphire@{ref}/b/","https://fastly.jsdelivr.net/gh/AlexBoops/sapphire@{ref}/b/"],"ref":"main","probe":"build.txt","latest":"build.txt","stamp":"2026122200000002","wait":2500,"ttl":21600000,"css":[["assets/vaulted-home-logo.css?v=status-corners-20261222-1","sha384-dR72WQD8XIUtGhQiYgQq6bc5kw8T4o+0y17PC/ioECsRezhf3cKQRORlfl512tgN"]],"js":[["cfvi4/szst2w-20261214.js","sha384-SNsIBjxsAlV3sh7/ThJJ+FfTT0DyjCoLSMrwabSFy6FBmv9LlKY4cxwngnxSaMQO"],["6m9rd/ybnwpk-20261214.js","sha384-udf3fPyrzTfBnzUauwtG4ODo+qlGpL+1zYA/cPINdwMaMhqrmJIbYwPKBoP7psZE"],["assets/vaulted-neon-accounts.js?v=sapphire-20261220", "sha384-eCUqeAglaQFp1XE7SJQl9qzpIF1Dvwn+LvuWyppOpSQiPMYFaNkkcEPn/DWf5bqf"],["assets/apps-catalog.js","sha384-HnpHn8CB+aftqmzWCPQUi2LE5o2J2klFrEcfczDYTtlHt9k45GF8Agzcq+N2D/QP"],["assets/vaulted-language.js?v=sapphire-20261220", "sha384-6Wb/AWOePPBovh1RXNvj82ZJWrourvmfp+By8USXsPK2RwE4tmoSO5IVUpxqLE9k"],["assets/diaz-mode.js?v=integrity-19","sha384-d4n7+1dh48GJCzR8WHElcdnRKjR7G/qEbhY/gkU6NGq25U1148zeWcW8ZHcSqte9"],["assets/reactbits-surfaces.js?v=home-glass-14","sha384-l/78zI3/IAzIEdVjeTpB4Hd8TUS3CrPfuYAxZVUvn3vh+E7bU8i1y1rQIXIaQdOu"],["assets/solar-screen-assistant.js?v=sapphire-20261220", "sha384-c2idJFhsjnO0mE+s7Qri3lfl+O4Cc15nqZOAdf5xgL18qAr4XsT3UhCBKhSm+WA1"],["assets/vaulted-first-run.js?v=sapphire-20261220", "sha384-iCMRNxeH13XrOzt887IHpzW/uKL3w9B+NHU+qE6WT/bUFxvpw5EClX9wGaoPTbF8"],["assets/vaulted-redesign.js?v=browser-hover-20261221", "sha384-nUOwrX83/KGVEy0WPFG4QbM2jTNiMRJPVMW3FwCh80u7/PoST2Sovr2tJl9ffsp2"],["assets/vaulted-theme-sync.js?v=vivid-themes-20261221", "sha384-+zxndamy3rNAsxz81oFOZ/ez2imMynYrA+WhzMmkmxNF+VVDo9onBN0rJTPqJ7Q/"],["assets/vaulted-particle-rays.js?v=rgb-motion-20261220", "sha384-ONsatjm5LAa3KvrRrCGXH+Pi6x3WkGw+/ElLh4T4UMq0A7ZSHGDMh1M40F0H5Unt"],["assets/bundle-vaulted-home-apps-20261029.js?v=games-grid-20261221-3", "sha384-KqV72tJgWSkTNXV+ZRqZ7UZ5KUIw0QeABGA/6ietx60sPK3i/SpGvRF5xaZjsPDD"]]});};</script>
   <script defer src="./sapphire-logo-theme.js"></script>
   </head>
   <body>

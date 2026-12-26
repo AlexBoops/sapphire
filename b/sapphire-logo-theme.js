@@ -1,6 +1,8 @@
 (() => {
   const styled = new WeakSet();
   const logoUrl = new URL("./assets/vault.svg", document.baseURI).href;
+  const restrictedLogo = (() => { try { return typeof window.__vaultedRestricted === "boolean" ? window.__vaultedRestricted : (window.origin === "null" || location.origin === "null" || location.protocol === "file:" || location.protocol === "blob:"); } catch { return true; } })();
+  let logoAttempt = "", logoLoading = false;
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 1;
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -77,7 +79,21 @@
     if (icon) icon.href = data;
   }
 
+  function loadLogo(url) {
+    logoAttempt = url;
+    logoLoading = true;
+    fetch(url).then(r => r.ok ? r.text() : Promise.reject(new Error("logo"))).then(svg => {
+      originalLogo = svg;
+      lastAccent = undefined;
+      update();
+    }).catch(() => {}).finally(() => { logoLoading = false; });
+  }
   function update() {
+    if (!originalLogo && !logoLoading) {
+      const base = typeof window.__vaultedAssets === "string" ? window.__vaultedAssets : "";
+      const url = base ? base + "assets/vault.svg" : (restrictedLogo ? "" : logoUrl);
+      if (url && url !== logoAttempt) loadLogo(url);
+    }
     const shadow = window.__vaultedShadowRoot;
     styleRoot(document);
     styleRoot(shadow);
@@ -92,11 +108,6 @@
       shadow.host.style.setProperty("--sapphire-logo-image", document.documentElement.style.getPropertyValue("--sapphire-logo-image"));
     }
   }
-  fetch(logoUrl).then(r => r.text()).then(svg => {
-    originalLogo = svg;
-    lastAccent = undefined;
-    update();
-  }).catch(() => {});
   update();
   setInterval(update, 500);
 })();

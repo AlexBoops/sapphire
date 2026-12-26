@@ -4,14 +4,27 @@
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="./b/assets/vault.svg?v=safe-mark-20261218" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0; url=./b/index.html" />
     <title>Sapphire</title>
-    <link rel="canonical" href="https://bombedbyxander.github.io/svg/b/index.html" />
     <script>
-      window.location.replace(new URL("./b/index.html", document.baseURI));
+      (function () {
+        var live = "https://sapphiree.pages.dev/b/index.html";
+        var target = live;
+        try {
+          var host = location.hostname.toLowerCase();
+          var local = new URL("./b/index.html", location.href);
+          var protocol = location.protocol;
+          var rawCdn = /(^|\.)(jsdelivr\.net|githack\.com|statically\.io|githubusercontent\.com)$/.test(host);
+          var usable = protocol === "file:" || (/^https?:$/.test(protocol) && location.origin !== "null");
+          if (usable && !rawCdn) target = local.href;
+        } catch (error) {}
+        try {
+          location.replace(target);
+        } catch (error) {}
+      })();
     </script>
   </head>
   <body>
     <p><a href="./b/index.html">Open Sapphire</a></p>
+    <p><a href="https://sapphiree.pages.dev/b/index.html">Open Sapphire on the live site</a></p>
   </body>
 </html>
