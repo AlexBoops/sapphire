@@ -198,6 +198,10 @@
                 var value = Reflect.get(realParent, prop);
                 return typeof value === "function" ? value.bind(realParent) : value;
               } catch (error) {
+                if (prop === "__cherriNavigate") {
+                  var navigate = window.__cherriNavigate;
+                  return typeof navigate === "function" ? navigate.bind(window) : undefined;
+                }
                 return undefined;
               }
             },
